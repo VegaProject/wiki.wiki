@@ -1,0 +1,325 @@
+# A Network Managed Autonomous Decision-Making Agent
+
+Before you read make sure to check out this cool video of birds taking advantage of decentralized decision-making in the sky:
+
+https://www.youtube.com/watch?v=V-mCuFYfJdI
+
+## Table of Contents
+- [Introduction](#introduction)
+	 - [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
+	 - [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
+	 - [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
+	 - [Resistance Is Futile](#resistance-is-futile)
+	 - [Token](#the-vega-fund-token)
+- [Technical](#technical)
+	 - [Offers](#offers---decision-making-framework)
+	 - [Continuous Decision Rewards](#continuous-decision-rewards)
+	 - [Shelling Points](#shelling-points)
+- [Applications](#applications)
+	 - [Information Marketplace](#information-marketplace)
+	 - [Decision Marketplace](#decision-marketplace)
+	 - [Diversification Mechanism](#diversification-mechanism)
+	 - [Subscription Service](#subscription-service)
+	 - [An Autonomous CEO](#an-autonomous-ceo)
+- [Misc](#misc)
+	 - [Token Specification](#token-specification)
+	 - [Standard Scripts](#standard-scripts)
+- [Conclusion](#conclusion)
+	 
+# Introduction
+
+## The Vega Project – Disrupting the Hierarchical Governance Paradigm
+
+The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up the group.  The Vega system runs on the Ethereum network, using smart contracts to: (a) enable each participant to make proposals to the group, (b) enable each participant to make choices with respect to proposals that have been made by other participants, and (c) track the impact of each participant’s decisions on the achievement of the group’s objectives over time.  At its core, Vega is a system which utilizes distributed ledger technology (aka blockchain) – essentially database software running on the global, decentralized and distributed Ethereum computing platform – along with consensus rules and a carefully designed incentive structure in order to enable individuals to apply swarm intelligence to the pursuit of their shared objectives, harnessing the wisdom of the crowd to make decisions as a group for the purpose of maximizing the benefits to the individual participants.  Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives which are clearly and unambiguously defined, precise metrics for assessing the group’s performance in achieving its objectives, and effective incentive structures which properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
+
+
+## The Vega Fund – Reinventing Investment Pooling
+
+The initial application of Vega is the Vega Fund (the “Fund”), which is an actively-managed, but autonomous and decentralized (crowd-managed), investment fund focused on investments exclusively in the crypto/blockchain asset class.  In essence, the Vega Fund is a collection of software elements which enable individual participants to commit capital (initially to be committed in the form of Ether – ETH) into a shared capital pool which will then be held as an Ethereum smart-contract.  Capital committed to the Vega Fund will be invested in various on-chain assets (such as cryptocurrencies and other blockchain-based tokens issued by third parties), with all investment decisions being based upon the independent voting of participants in the Fund.  The Vega Fund software embodies a set of transaction protocols, group decision-making rules, and incentive structures which, all combined, create a platform for effective pooling of investments, enabling individual investors to achieve superior investment returns for capital invested in the blockchain asset class, an asset class which is currently very difficult for individual investors to access successfully.
+
+Participants in the Vega Fund choose to commit their capital to the Fund and, thereby, delegate investment authority to the decentralized group decision-making rules because each participant in the Fund benefits from: (a) global, 24x7 deal sourcing (providing access to investment opportunities which otherwise would not be available), (b) the collective wisdom of the group for due diligence (taking advantage of a worldwide knowledge base, as well as the combined research and analysis efforts of all the other participants, who have skin in the game and whose economic interests are well aligned, and (c) the diversification of risk which results from the group’s pooling of capital and sharing in a wide variety of separate, independent investments.
+
+
+
+## Digital Democracy with Accountability and a Meritocracy Overlay	
+
+Each participant in the Vega Fund shares in the investment returns of the Fund based upon the participant’s prorata share of the Fund’s total capital (passive returns provided to all participants), but more importantly, each participant also has the opportunity to earn additional incentive rewards in exchange for active participation in the Fund which contributes to the group’s overall investment success. Participants are not required to be active.  However, incentive rewards are available to participants who choose to be active based upon three types of contributions:  
+
+(a) creation of investment proposals which are made available to the group (with rewards and penalties issued upon the investment's actual returns)
+
+(b) voting on investment proposals (with tracking of each participant’s historical “return on decision” for each vote, such that the participant’s voting rewards – which incidentally can be either positive or negative -- are proportionate to the impact of the participant’s investment decisions (as expressed by the participant’s votes on investment proposals) on the group’s aggregate investment performance; and
+
+(c) provision of performance-tracking services rendered to the group (functioning as an oracle for periodic valuation of Fund assets).  
+
+[Notes regarding the structure of incentives for active participants:
+
+The Fund will specify the required format and other parameters for investment proposals which can be submitted for group consideration.  Also, In order to discourage low-quality proposals, the Fund will likely impose some sort of economic penalty upon participants who make proposals that are ultimately disapproved by the group.
+
+It is intended that participants will receive positive rewards for having voted to approve investment proposals that turn out to be good investments for the group, as well as for having voted to disapprove investment proposals that turn out to be poor investments for the group (or would have turned out to have been poor investments had they been approved by the group).  
+
+Also, an active participant’s voting rewards will be negative in cases where the participant voted to approve an investment proposal that turns out to be a poor investment for the group, or when the participant voted to disapprove an investment that turns out to be good investment for the group (or would have turned out to have been a good investment if it had been approved by the group).  
+
+In other words, the intent is to have the participant rewarded for having expressed good investment judgment, insight, and wisdom (as revealed by subsequent actual market returns) for each investment decision, regardless whether the participant’s vote corresponded to the decision of the group or not.  This is a critical element of the incentive structure, since it rewards independent thinking, regardless of the popularity of each decision.  Independent thinking is essential to the “wisdom of the crowd” concept actually working in practice.  
+
+As a side note, for each investment decision, the system must not allow individual participants to see the votes of the other participants until the voting period for the investment decision has closed (i.e., blind voting is required in order to the avoid the adverse influence of “group think”). 
+
+Voting rewards will be based on calculations of return-on-decision, but the rewards may be implemented through block rewards that are issued probabilistically in a manner similar to what is contemplated under proof-of-stake.
+
+Additionally, the intent is that voting weight will be continuously adjusted based upon each participant’s relative return-on-decision track record over time.  Thus the intent is not only to reward individuals who make better intellectual contributions to the group (thereby encouraging them to share their wisdom), but also to give greater weight to the ideas of those who demonstrate over time that they make better decisions on average, while continuing to benefit from the ideas of the entirety of the group.  In other words, the Vega Fund’s investment decisions are not just popularity contests decided by simple democratic majority votes which result in a string of investment decisions which merely follow the latest extraordinary popular delusion and the madness of crowds.  Vega can be thought of as democracy with accountability, and with an overlay of meritocracy which benefits not just those who demonstrate the merit but all of the participants together, even those who just tag along on the coattails of their wiser co-participants.
+
+Since the Ethereum blockchain has no built-in mechanism for determining the value of the Fund’s assets, in order for the Fund to track return-on-decision for the active participants, the Fund requires a reliable outside data feed which regularly updates the Fund’s valuation data.  Vega intends to use the Fund’s own participants as distributed oracles for this purpose, using the concept of Schelling Points, with oracles receiving incentive rewards to report values to the Fund, while being exposed to potential penalties in the event of any inaccurate valuation reporting (as indicated by valuations which are outside a reasonable range around the average values reported by all the oracles).  See “Schelling Coin:  A Minimal-Trust Universal Data Feed”, Vitalik Buterin, March 28, 2014.]
+
+The incentive structure embodied in the Vega Fund contract encourages participants:  (a) to actively search for attractive investment opportunities and to make those opportunities available to the Fund; (b) to perform independent research and analysis which contributes to the collective wisdom of the group, enabling the Fund to make wise investment decisions which benefit all the participants jointly; and (c) to collect, validate, and record valuation data in order to enable the Fund to accurately measure its overall performance and the “return on decision” over time for each decision-action of each active participant, so that the collective wisdom of the Fund can improve over time by continuous adjustment of voting weights to reflect proven investment performance of individual participants.
+
+In addition, the incentive structure discourages individual participants from taking actions which are counter-productive to the group’s common interests (such as creating unattractive investment proposals, casting votes for which there is negative return-on-decision over time, and inaccurate reporting of Fund asset values).  Also, it should be mentioned that Vega intends to make all incentive rules dynamic, with rates of incentive rewards and penalties being adjustable through proposals made by Fund participants, subject to approval by the group.  Finally, it should be noted that the initial coding may provide for various voting thresholds which are permanent, so that certain incentive arrangements require greater consensus before modification of rules can take place (for example, some types of proposals may be approved based on only a weighted-majority, while other types of proposals may require two-thirds or a higher rate of approval).
+
+
+## Resistance is Futile
+
+In some ways, the Vega Fund is like a traditional hedge fund, mutual fund, or venture capital fund.  However, with the Vega Fund, the centralized, exclusive, restricted and opaque model of the traditional fund industry is replaced with an alternative investment model that is completely reversed.  The Vega Fund is a decentralized, open, and transparent investment platform -- available to anyone who has access to the internet, anywhere, any time.  Also the Vega Fund eliminates the “manager risk” and the “counterparty risk” inherent in traditional fund investing, because with the Vega Fund there is no centralized fund manager, and there is no centralized custody of capital.  With the Vega Fund, the Fund “manager” is the collective mind of the participants, acting through an open source Ethereum contract, and the Fund’s capital is held only on the public Ethereum blockchain.
+ 
+There are other initiatives underway in the crypto space which, on first pass, may seem similar to the Vega Fund because, like the Vega Fund, they are focused on pooling capital for investment in crypto assets (Blockchain Capital and Polychain Capital being two examples).  However, in Vega’s view these other initiatives are conceptually misguided.  They seek to invest in an asset class which is fundamentally all about decentralization, and yet they are themselves structured around centralized control. 
+
+[Note:  Of course, Vega may also be considered in some ways to be like the D.A.O., except that the Vega Fund’s decision-making and incentive structures are substantially different.]
+
+Vega believes that, over time, the hive mind of the Vega Fund will prove superior as an allocator of capital when compared to any individual fund manager or small group of investment professionals.  In the Vega Fund, a myriad of participants will be assimilated, each adding his/her own distinctiveness, and the contributions of the many will be harnessed to serve the interests of the hive.  Vega expects that the Vega Fund will not only produce superior returns for participants, but will also demonstrate the viability of Vega’s approach to decentralized management, paving the way for the Vega system to be used in other funds focused on different asset classes, as well as in various additional applications beyond financial investing, potentially disrupting centralized approaches to management in a variety of fields.
+
+Btw, to be clear, Vega is not focused on disrupting Polychain.  In fact, we are rooting for Polychain.  We want to disrupt Vanguard and Fidelity.
+
+## The Vega Fund Token
+
+Participants in the Vega Fund access the Fund through ownership of one or more Vega Fund Tokens (“VFT”).  Vega Fund Tokens will be available to select investors in a pre-sale (which will be open only to the initial developers and other parties directly involved in facilitating the subsequent initial token launch), and will be available to other investors through an initial token launch which will be announced in advance and will open at a pre-set date and time, as well as through secondary markets.  (Vega expects that, after the initial token launch, VFT will be available on established cryptocurrency exchanges such as Coinbase, ShapeShift, Poloniex, Kraken, etc.) 
+
+All purchases of VFT in both the pre-sale and the initial token offering will be made by transfer of ETH from each investor directly to the autonomous Vega Token Ethereum Contract (the “Contract”), and the issuer of all Vega Tokens will be that same Contract.  100% of the capital paid into the Contract will be committed to the Fund.  No capital paid into the Contract during the pre-sale or the initial token sale will be paid out to any developer or promoter in connection with the capital raise.
+
+[Note that the project developers do not intend to be issuers or sellers of tokens during the pre-sale or the initial token launch.  The initial developers intend to be purchasers of tokens from the Contract, just like the other purchasers who purchase tokens in the initial token launch.]
+
+
+# Technical
+##  Offers - Decision-making Framework
+Vega executes actions through proposal offers "Offers". These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. The protocol defines the core offer types as _Common, Allocate, Request, Creation, Metric, Rewards, Quorum, Creators Deposit, Finders Fee ._ Each offer has different input fields because they are used to make different kinds of decisions. Offers are what can be understood as a kind of decision-making framework, that drives the action of Vega. Offers have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_. There are three categories of offers, *Helper, Financial, and Structural*.
+
+#### Offer states
+
+[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
+
+
+
+- **Pending:** an offer that has not yet reached its expiration.
+- **Failed:** an offer that has not received enough tokens to reach the minimum quorum.
+- **Approved:** an offer that has met the quorum and received more positive votes than negative.
+- **Denied:** an offer that has met the quorum and received more negative votes than positive.
+- **Executed:** an offer that has been approved and its actions are completed.
+
+#### Helper
+**Common**
+The following fields of the Common offer are used in every core offer type. All core offers require a Common offer to be part of the offer. This means that every core offer will include a name, description, and duration. The duration of every core offer must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in block numbers). The reason behind this design is that in the event a bad actor creates an offer, participants to have a great enough time period to deny the offer before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Name | A way to identify the title of the offer. | `bytes32` |
+| Description | Any string, and or an IPFS path, URL, etc. | `string` |
+| Duration | Time the offer will be available for. Must be a minimum of ~7 days, and a maximum of ~30 days (calculated in block numbers) | `uint` |
+
+
+#### Financial
+**Allocation**
+Allocation offers send tokens held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or credit contract for example.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Contract | The contract the tokens will be sent to. | `address` | 
+| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
+| Amount | The number of tokens to send. | `uint` |
+
+**Request**
+Request Offers are used to allow other contracts or accounts hire Vega. Tokens used in a request offer give Vega the right to all of their features defined by their contract, however, Vega cannot spend them in through an allocation offer. You can think of these offers as almost the reverse of an allocation offer. They give Vega the right to manage tokens on behalf of another entity, in exchange for some kind of contract.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Contract | The contract the tokens will be sent to. | `address` | 
+| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
+| Amount | Defines a number of tokens to send. | `uint` |
+
+
+**Creation**
+Creation offers are used to distribute more Vega Tokens via a Dutch auction model.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Amount | Defines the amount of new Vega Tokens to create. | `uint` |
+
+#### Structural
+
+**Metric**
+Metric offers are used to establish the desired outcome of the network, used to establish the reporting and rewards of Vega.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Metric | Defines the new metric. | `bytes32` |
+
+**Rewards**
+Rewards offers are used to set when or how often a rewards event takes place.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Event | Sets when and how often decision reward events take place based on a block count. | `uint` |
+| Reporting | Sets the total available fee for all reporters during an event. | `uint` |
+| Vesting Event | Defines how often a vesting event occurs. | `uint` |
+| Vesting | Sets the vesting percentage that occurs at each event. | `uint` |
+| Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal. | `uint` |
+
+
+**Quorum**
+Quorum offers are used to establish the minimum amount of tokens needed to execute an offer.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Quorum | Defines the new quorum. | `uint` |
+
+**Creators Deposit**
+Creators Deposit offers establish the required deposit amount for an offer to be created.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Deposit | Defines the new deposit amount. | `uint` |
+
+**Finders Fee**
+Finders Fee offers establish the reward a finder should receive for an offer that is approved.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Fee | Defines the new finders fee. | `uint` |
+| Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
+
+
+
+
+
+## Continuous Decision Rewards
+Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for the decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because it provides a great incentive for voters to find ways to become informed about an uncertain event through inciting a motivational drive and involving a monetary risk and reward. You can think of voting in Vega more like betting. You are forced to take risk and earn rewards based on the outcome of the market. 
+
+
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
+
+
+**Voting Process**
+
+**1. Deposit**
+First, a participant deposits tokens into a voting contract.
+`deposit(uint _tokens)`
+
+**2. Vote**
+Once tokens are deposited, a participant may vote for or against any pending offer by proving the ID of the offer, with how many tokens allocated, the position of support and a hash used to make the voting blind.
+`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+**3. Withdrawal**
+To collect the tokens deposited and any tokens gained from Decision Rewards can be transferred by creating a withdrawal transaction. 
+`withdrawal(address _who, uint _tokens)`
+
+
+The following table shows how voting rewards are calculated:
+
+| Step | Formula | Data Type |
+| ------------- | ------------- | ------------- | 
+| 1 | `Vote Multiple = 1 / (Tokens / Total Tokens)` | `uint`|
+| 2 | `Position = Support  ("Approve", "deny")` | `bool` |
+| 3 | `Offer Multiple (Position) = Offer Return (Position)  / Total Offer Return (Position)`  | `uint` |
+| 4 | `Vested Percentage = Vote Multiple * Offer Multiple` | `uint` |
+
+
+Voting penalties and rewards are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles. Each vesting cycle period is defined in the Rewards Offer. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
+
+| Token Issuance Rate |
+| ------------- |
+| 3 VFT Per Block |
+
+
+## Shelling Points
+Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
+
+"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
+
+The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for their to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
+
+| Range |
+| ------------- |
+| 25th - 75th Percentile |
+
+
+| Value |
+| ------------- |
+| Average of all reports in range. |
+
+**Reporting Process**
+
+**1.** Reporters submit a value hash for a given offer, during the first 100 blocks of the reporting period.
+`sha3(10000000, 0x0125) = 153a3b..`
+
+**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
+`Value = 10000000`
+
+**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
+`Valid Value = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+
+**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
+
+**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
+
+- Users are randomly assigned the offers they are allowed to report on: this prevents collusion attacks.
+- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
+- Every address that reported within the allowed range is able to collect reporting rewards. 
+- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
+
+
+
+# Applications
+
+## Information Marketplace
+-  **An individual sells information to Vega and in return receives Vega tokens:**
+A good way to understand a powerful use of Vega is to make a comparison to the relationship of user-driven news feeds like Twitter and Reddit to centralized news agencies like CNN. Today news corporations look to Twitter and Reddit to get the news, but it was not long ago where people needed specialists to find the news because there was no way to distribute information quickly on a large scale. In the same way, news agencies have been disrupted by frameworks like Twitter, centralized hedge funds will no longer be able to maintain their edge on market information if a system creates a way for anyone in the world to provide market information in exchange for a reward. 
+
+
+## Decision Marketplace
+- **Traders work for Vega:**
+A trader no longer needs to raise their own capital to recognize the value of their expertise in decisions. By participating in Vega they are able to capitalize on the value of his or her decisions.
+- **Companies form just for the purpose of voting on Vega:**
+A company could form to solely focus on earning revenue by voting on Vega. In the same way, companies have formed around the practice of mining.
+
+## Diversification Mechanism
+- **Someone looking for exposure to a diversified class of on-chain assets purchases Vega tokens:**
+An individual that is seeking exposure to a broad array of on-chain assets on Ethereum could participate in Vega instead of a centralized fund. Vega will provide the individual exposure at a cheaper cost both in terms of risk and fees.
+
+## Subscription Service
+- **A fund decides to hire Vega to manage 50% of their fund:**
+A fund manager decides to place a "Request" offer to Vega which would give Vega the right to manage 50% of the fund's assets in exchange for a 5% performance fee paid to Vega for the management services performed.
+
+## An Autonomous CEO
+- **A company decides to run their own instance of Vega as a way to make decisions about what to do within their organization:**
+A group of co-workers at a company decide that their CEOs decisions could be better made if they were able to derive knowledge and input from everyone within their company. These workers set up their own local internal Ethereum network, and deploy Vega contracts on the network. They establish a metric by creating a metric offer to say "We are going to reward people that make decisions that benefit the company in terms of how productive a proposal causes the company to be." "Productivity" is measured from 0 being unproductive to 10 being very productive. Now that every co-worker knows what the desired goal is they can start to allocate tokens to what they believe are productive and unproductive decisions. At the end of say a year each co-worker is forced to report on the "Productivity" of each executed proposal. If they are within the same range of what others report they are eligible for token rewards, if they are outside of that range they will not be able to receive token rewards. Once those calculations are made, Vega figures out the value of each co-workers decisions in terms of productivity. The company decides that at the end of the year as an incentive for participating in the decision making process Vega tokens would be exchangeable for an extra bonus. It turned out that productivity increased so much during the year they leveraged Vega as their autonomous CEO, that the company decided through Vega to let the CEO look for another company to lead.
+
+
+# Misc.
+
+## Token Specification
+| Category | Monetary Policy |
+| ------------- | ------------- |
+| Total supply | Non-fixed |
+| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
+| Divisibility | 18 decimal points |
+| Issuance methods | Creation and Credit offers, Finders Fees, Continuous Decision Rewards |
+| Destruction methods | Proxy contracts |
+
+## Standard Scripts
+
+**Outsource Scripts**
+Outsource scripts are used for if a company or person wants to hire Vega as a management service. One example is if a hedge fund wants to let Vega manage a portion of their assets. A standard script would make it easy for a non-technical team to hire Vega without doing any coding.
+
+**Reporting Scripts**
+Reporting scripts are standard scripts used to help oracle reporters easily get setup reporting data to Vega.
+
+# Conclusion
+
+Vega was originally conceived as a kind of public utility that would allow individuals from all over the globe to be able to participate in the management of a completely decentralized organization. What is most interesting about Vega is that the organization has no centralized authority. Vega is both everywhere and nowhere. It is the idea that an organization can be invisible in a physical sense, but at the same time permeates every societal structure and physical region we know. Each participant acting in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management. We believe that the properties of the Vega Fund could create one of the largest funding bases in the world.
+
+© 2017 Vega
