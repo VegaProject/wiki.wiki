@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=V-mCuFYfJdI
 	 - [Resistance Is Futile](#resistance-is-futile)
 	 - [Token](#the-vega-fund-token)
 - [Technical](#technical)
-	 - [Offers](#offers---decision-making-framework)
+	 - [Proposals](#proposals---decision-making-framework)
 	 - [Continuous Decision Rewards](#continuous-decision-rewards)
 	 - [Shelling Points](#shelling-points)
 - [Applications](#applications)
