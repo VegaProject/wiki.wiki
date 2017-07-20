@@ -84,8 +84,6 @@ There are other initiatives underway in the crypto space which, on first pass, m
 
 Vega believes that, over time, the hive mind of the Vega Fund will prove superior as an allocator of capital when compared to any individual fund manager or small group of investment professionals.  In the Vega Fund, a myriad of participants will be assimilated, each adding his/her own distinctiveness, and the contributions of the many will be harnessed to serve the interests of the hive.  Vega expects that the Vega Fund will not only produce superior returns for participants, but will also demonstrate the viability of Vega’s approach to decentralized management, paving the way for the Vega system to be used in other funds focused on different asset classes, as well as in various additional applications beyond financial investing, potentially disrupting centralized approaches to management in a variety of fields.
 
-Btw, to be clear, Vega is not focused on disrupting Polychain.  In fact, we are rooting for Polychain.  We want to disrupt Vanguard and Fidelity.
-
 ## The Vega Fund Token
 
 Participants in the Vega Fund access the Fund through ownership of one or more Vega Fund Tokens (“VFT”).  Vega Fund Tokens will be available to select investors in a pre-sale (which will be open only to the initial developers and other parties directly involved in facilitating the subsequent initial token launch), and will be available to other investors through an initial token launch which will be announced in advance and will open at a pre-set date and time, as well as through secondary markets.  (Vega expects that, after the initial token launch, VFT will be available on established cryptocurrency exchanges such as Coinbase, ShapeShift, Poloniex, Kraken, etc.) 
@@ -96,24 +94,25 @@ All purchases of VFT in both the pre-sale and the initial token offering will be
 
 
 # Technical
-##  Offers - Decision-making Framework
-Vega executes actions through proposal offers "Offers". These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. The protocol defines the core offer types as _Common, Allocate, Request, Creation, Metric, Rewards, Quorum, Creators Deposit, Finders Fee ._ Each offer has different input fields because they are used to make different kinds of decisions. Offers are what can be understood as a kind of decision-making framework, that drives the action of Vega. Offers have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_. There are three categories of offers, *Helper, Financial, and Structural*.
+##  Proposals - Decision-making Framework
+Vega executes actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. The system defines the core proposals types as _Common, Allocate, Request, Creation, Metric, Rewards, Quorum, Deposits, Finders Fee ._ Each proposals has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. Proposals have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_. There are three categories of proposals, *Helper, Financial, and Structural*.
 
-#### Offer states
+#### Proposal states
 
 [![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
 
-
-
-- **Pending:** an offer that has not yet reached its expiration.
-- **Failed:** an offer that has not received enough tokens to reach the minimum quorum.
-- **Approved:** an offer that has met the quorum and received more positive votes than negative.
-- **Denied:** an offer that has met the quorum and received more negative votes than positive.
-- **Executed:** an offer that has been approved and its actions are completed.
+- **Pending:** a proposal that has not yet reached its expiration.
+- **Failed:** a proposal that has not received enough tokens to reach the minimum quorum.
+- **Approved:** a proposal that has met the quorum and received more positive votes than negative.
+- **Denied:** a proposal that has met the quorum and received more negative votes than positive.
+- **Executed:** a proposal that has been approved and its actions are completed.
 
 #### Helper
-**Common**
-The following fields of the Common offer are used in every core offer type. All core offers require a Common offer to be part of the offer. This means that every core offer will include a name, description, and duration. The duration of every core offer must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in block numbers). The reason behind this design is that in the event a bad actor creates an offer, participants to have a great enough time period to deny the offer before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
+Helper proposals are proposals that help other proposals. They help define common data that is needed in more than one proposal.
+
+**Common proposal**
+All core proposals inhearit the common proposal. This means that every core proposal will include a name, description, and duration. The duration of every core proposal must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
+
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -123,6 +122,8 @@ The following fields of the Common offer are used in every core offer type. All 
 
 
 #### Financial
+Financial proposals are used to drive financial action within Vega. They are intended to be simple on purpose and only impose a few types of data input. The reason for the simplicity around these proposals, is to be able to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example an "Allocation" proposal could actually send tokens to an options contract, or even and exchange contract. 
+
 **Allocation**
 Allocation offers send tokens held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or credit contract for example.
 
@@ -150,6 +151,7 @@ Creation offers are used to distribute more Vega Tokens via a Dutch auction mode
 | Amount | Defines the amount of new Vega Tokens to create. | `uint` |
 
 #### Structural
+Structural proposals have to do with the structure of Vega. These are used to make decisions regarding internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change, therefore there must be defined proposals to allow for this change. An example of why this is important could be in a situation where the Metric established is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency. The metric in this case should change because if Bitcoin is no longer desired than proposal value should not be based on it.
 
 **Metric**
 Metric offers are used to establish the desired outcome of the network, used to establish the reporting and rewards of Vega.
@@ -177,8 +179,8 @@ Quorum offers are used to establish the minimum amount of tokens needed to execu
 | ------------- | ------------- | ------------- |
 | Quorum | Defines the new quorum. | `uint` |
 
-**Creators Deposit**
-Creators Deposit offers establish the required deposit amount for an offer to be created.
+**Deposit**
+Deposit offers establish the required deposit amount for an offer to be created.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -191,9 +193,6 @@ Finders Fee offers establish the reward a finder should receive for an offer tha
 | ------------- | ------------- | ------------- |
 | Fee | Defines the new finders fee. | `uint` |
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
-
-
-
 
 
 ## Continuous Decision Rewards
@@ -319,7 +318,8 @@ Outsource scripts are used for if a company or person wants to hire Vega as a ma
 Reporting scripts are standard scripts used to help oracle reporters easily get setup reporting data to Vega.
 
 # Conclusion
+_A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
 
-Vega was originally conceived as a kind of public utility that would allow individuals from all over the globe to be able to participate in the management of a completely decentralized organization. What is most interesting about Vega is that the organization has no centralized authority. Vega is both everywhere and nowhere. It is the idea that an organization can be invisible in a physical sense, but at the same time permeates every societal structure and physical region we know. Each participant acting in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management. We believe that the properties of the Vega Fund could create one of the largest funding bases in the world.
+Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a compleatly decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority or single point of failure. In a sense you can think of Vega as this group that exsits both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical apprearance, however actually manifests itself in every societal structure and region of the population with connected to the internet.
 
 © 2017 Vega
