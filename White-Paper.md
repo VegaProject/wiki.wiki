@@ -111,7 +111,7 @@ Vega executes actions through proposals. These actions might include, creating a
 Helper proposals are proposals that help other proposals. They help define common data that is needed in more than one proposal.
 
 **Common proposal**
-All core proposals inhearit the common proposal. This means that every core proposal will include a name, description, and duration. The duration of every core proposal must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
+All core proposals inherit the common proposal. This means that every core proposal will include a name, description, and duration. The duration of every core proposal must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
 
 
 | Field | Description | Data Type |
