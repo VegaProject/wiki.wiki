@@ -122,10 +122,10 @@ All core proposals inhearit the common proposal. This means that every core prop
 
 
 #### Financial
-Financial proposals are used to drive financial action within Vega. They are intended to be simple on purpose and only impose a few types of data input. The reason for the simplicity around these proposals, is to be able to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example an "Allocation" proposal could actually send tokens to an options contract, or even and exchange contract. 
+Financial proposals are used to drive financial action within Vega. They are intended to be simple on purpose and only impose a few types of data input. The reason for the simplicity around these proposals, is to be able to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract or token launch contract. 
 
-**Allocation**
-Allocation offers send tokens held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or credit contract for example.
+**Allocation proposal**
+Allocation proposals send tokens held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or lending contract for example.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -133,8 +133,8 @@ Allocation offers send tokens held by Vega to another contract or address. This 
 | Token | The token used in the transaction. If not defined default to Ether. | `address` | 
 | Amount | The number of tokens to send. | `uint` |
 
-**Request**
-Request Offers are used to allow other contracts or accounts hire Vega. Tokens used in a request offer give Vega the right to all of their features defined by their contract, however, Vega cannot spend them in through an allocation offer. You can think of these offers as almost the reverse of an allocation offer. They give Vega the right to manage tokens on behalf of another entity, in exchange for some kind of contract.
+**Request proposal**
+Request proposals are used to allow other contracts or accounts hire Vega. Tokens used in a request proposal give Vega the right to all of their features defined by their contract, however, Vega cannot spend them through an Allocation proposal. You can think of these proposals as almost the reverse of an Allocation proposal. They give Vega the right to manage tokens on behalf of another entity, in exchange for some kind of contract.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -143,25 +143,26 @@ Request Offers are used to allow other contracts or accounts hire Vega. Tokens u
 | Amount | Defines a number of tokens to send. | `uint` |
 
 
-**Creation**
-Creation offers are used to distribute more Vega Tokens via a Dutch auction model.
+**Creation proposal**
+Creation proposals are used to distribute more Vega Tokens.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
+| Contract | The contract the tokens will be sent to. | `address` | 
 | Amount | Defines the amount of new Vega Tokens to create. | `uint` |
 
 #### Structural
-Structural proposals have to do with the structure of Vega. These are used to make decisions regarding internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change, therefore there must be defined proposals to allow for this change. An example of why this is important could be in a situation where the Metric established is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency. The metric in this case should change because if Bitcoin is no longer desired than proposal value should not be based on it.
+Structural proposals have to do with the structure of Vega. These proposals are used to make decisions regarding topics such as internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change, therefore there must be defined proposals to allow for this change. An example of why this is important could be in a situation where the Metric established is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency. The metric, in this case, should change because if Bitcoin is no longer desired than proposal value should not be based on it.
 
-**Metric**
-Metric offers are used to establish the desired outcome of the network, used to establish the reporting and rewards of Vega.
+**Metric proposal**
+Metric proposals are used to establish the desired outcome of the group (the objective).
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
 | Metric | Defines the new metric. | `bytes32` |
 
-**Rewards**
-Rewards offers are used to set when or how often a rewards event takes place.
+**Rewards proposal**
+Rewards proposals are used to establish rules around incentive rewards.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -172,22 +173,22 @@ Rewards offers are used to set when or how often a rewards event takes place.
 | Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal. | `uint` |
 
 
-**Quorum**
-Quorum offers are used to establish the minimum amount of tokens needed to execute an offer.
+**Quorum proposal**
+Quorum proposals are used to establish the minimum amount of tokens needed to execute an offer.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
 | Quorum | Defines the new quorum. | `uint` |
 
-**Deposit**
-Deposit offers establish the required deposit amount for an offer to be created.
+**Deposit proposal**
+Deposit proposals establish the required deposit amount for a core proposal to be created.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
 | Deposit | Defines the new deposit amount. | `uint` |
 
-**Finders Fee**
-Finders Fee offers establish the reward a finder should receive for an offer that is approved.
+**Finders Fee proposal**
+Finders Fee proposals establish the reward a finder should receive for a proposal that is approved.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -196,7 +197,7 @@ Finders Fee offers establish the reward a finder should receive for an offer tha
 
 
 ## Continuous Decision Rewards
-Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for the decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because it provides a great incentive for voters to find ways to become informed about an uncertain event through inciting a motivational drive and involving a monetary risk and reward. You can think of voting in Vega more like betting. You are forced to take risk and earn rewards based on the outcome of the market. 
+Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for the decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because it provides a great incentive for voters to find ways to become informed about an uncertain event through inciting a motivational drive and involving a monetary risk and reward. You can think of voting in Vega more like betting. You are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. 
 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
@@ -239,7 +240,7 @@ Shelling points or sometimes called focal points in game theory describe a solut
 
 "Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
 
-The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for their to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
+The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
 
 | Range |
 | ------------- |
@@ -252,20 +253,20 @@ The idea of using shelling points in various blockchain projects is not new. Thi
 
 **Reporting Process**
 
-**1.** Reporters submit a value hash for a given offer, during the first 100 blocks of the reporting period.
+**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
 `sha3(10000000, 0x0125) = 153a3b..`
 
 **2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
-`Value = 10000000`
+`value = 10000000`
 
 **3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
-`Valid Value = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
 
 **4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
 
 **5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
 
-- Users are randomly assigned the offers they are allowed to report on: this prevents collusion attacks.
+- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
 - Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
 - Every address that reported within the allowed range is able to collect reporting rewards. 
 - Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
@@ -320,6 +321,6 @@ Reporting scripts are standard scripts used to help oracle reporters easily get 
 # Conclusion
 _A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
 
-Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a compleatly decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority or single point of failure. In a sense you can think of Vega as this group that exsits both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical apprearance, however actually manifests itself in every societal structure and region of the population with connected to the internet.
+Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a compleatly decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority and single point of failure. In a sense you can think of Vega as this group that exsits both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical apprearance, however actually manifests itself in every societal structure and region of the population connected to the internet.
 
 © 2017 Vega
