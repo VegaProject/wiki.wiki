@@ -222,10 +222,15 @@ The following table shows how voting rewards are calculated:
 
 | Step | Formula | Data Type |
 | ------------- | ------------- | ------------- | 
-| 1 | `Vote Multiple = 1 / (Tokens / Total Tokens)` | `uint`|
-| 2 | `Position = Support  ("Approve", "deny")` | `bool` |
-| 3 | `Offer Multiple (Position) = Offer Return (Position)  / Total Offer Return (Position)`  | `uint` |
-| 4 | `Vested Percentage = Vote Multiple * Offer Multiple` | `uint` |
+|  | `votePosition = ("Approve", "deny")` | `bool` |
+|  | `Vote Multiple (Approve) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
+|  | `Vote Multiple (Deny) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
+|  | `OfferPosition = ("Gain", "Loss")` | `bool` |
+|  | `Offer Multiple (Gain) = Offer Return (Gain)  / Total Offer Return (Gain)`  | `uint` |
+|  | `Offer Multiple (Loss) = Offer Return (Loss)  / Total Offer Return (Loss)`  | `uint` |
+|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Offer Multiple (Gain)` | `uint` |
+|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Offer Multiple (Loss)` | `uint` |
+
 
 
 Voting penalties and rewards are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles. Each vesting cycle period is defined in the Rewards Offer. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
