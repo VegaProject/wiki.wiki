@@ -94,8 +94,7 @@ All purchases of VFT in both the pre-sale and the initial token offering will be
 Vega executes actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. The system defines the core proposals types as _Common, Allocate, Request, Creation, Metric, Rewards, Quorum, Deposits, Finders Fee ._ Each proposals has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. Proposals have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_. There are three categories of proposals, *Helper, Financial, and Structural*.
 
 #### Proposal states
-
-// note on pending: make it a process box
+// change to once it has been expired, ask if the proposal is pending than do nothing
 [![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
 
 - **Pending:** a proposal that has not yet reached its expiration.
