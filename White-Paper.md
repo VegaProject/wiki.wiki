@@ -95,6 +95,7 @@ Vega executes actions through proposals. These actions might include, creating a
 
 #### Proposal states
 
+// note on pending: make it a process box
 [![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
 
 - **Pending:** a proposal that has not yet reached its expiration.
