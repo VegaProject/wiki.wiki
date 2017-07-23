@@ -1,9 +1,5 @@
 # A Network Managed Autonomous Decision-Making Agent
 
-Before you read make sure to check out this cool video of birds taking advantage of decentralized decision-making in the sky:
-
-https://www.youtube.com/watch?v=V-mCuFYfJdI
-
 ## Table of Contents
 - [Introduction](#introduction)
 	 - [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
