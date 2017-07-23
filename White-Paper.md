@@ -219,8 +219,8 @@ The following table shows how voting rewards are calculated:
 | Step | Formula | Data Type |
 | ------------- | ------------- | ------------- | 
 |  | `votePosition = ("Approve", "deny")` | `bool` |
-|  | `Vote Multiple (Approve) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
-|  | `Vote Multiple (Deny) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
+|  | `Vote Multiple (Approve) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
+|  | `Vote Multiple (Deny) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
 |  | `OfferPosition = ("Gain", "Loss")` | `bool` |
 |  | `Offer Multiple (Gain) = Offer Return (Gain)  / Total Offer Return (Gain)`  | `uint` |
 |  | `Offer Multiple (Loss) = Offer Return (Loss)  / Total Offer Return (Loss)`  | `uint` |
