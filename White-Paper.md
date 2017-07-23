@@ -229,7 +229,7 @@ The following table shows how voting rewards are calculated:
 
 
 
-Voting penalties and rewards are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles. Each vesting cycle period is defined in the Rewards Offer. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
+Voting penalties and rewards are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
 
 | Token Issuance Rate |
 | ------------- |
