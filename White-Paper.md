@@ -80,7 +80,7 @@ There are other initiatives underway in the crypto space which, on first pass, m
 
 Vega believes that, over time, the hive mind of the Vega Fund will prove superior as an allocator of capital when compared to any individual fund manager or small group of investment professionals.  In the Vega Fund, a myriad of participants will be assimilated, each adding his/her own distinctiveness, and the contributions of the many will be harnessed to serve the interests of the hive.  Vega expects that the Vega Fund will not only produce superior returns for participants, but will also demonstrate the viability of Vega’s approach to decentralized management, paving the way for the Vega system to be used in other funds focused on different asset classes, as well as in various additional applications beyond financial investing, potentially disrupting centralized approaches to management in a variety of fields.
 
-## The Vega Fund Token
+# The Vega Fund Token
 
 Participants in the Vega Fund access the Fund through ownership of one or more Vega Fund Tokens (“VFT”).  Vega Fund Tokens will be available to select investors in a pre-sale (which will be open only to the initial developers and other parties directly involved in facilitating the subsequent initial token launch), and will be available to other investors through an initial token launch which will be announced in advance and will open at a pre-set date and time, as well as through secondary markets.  (Vega expects that, after the initial token launch, VFT will be available on established cryptocurrency exchanges such as Coinbase, ShapeShift, Poloniex, Kraken, etc.) 
 
@@ -91,23 +91,10 @@ All purchases of VFT in both the pre-sale and the initial token offering will be
 
 # Technical
 ##  Proposals - Decision-making Framework
-Vega executes actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. The system defines the core proposals types as _Common, Allocate, Request, Creation, Metric, Rewards, Quorum, Deposits, Finders Fee ._ Each proposals has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. Proposals have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_. There are three categories of proposals, *Helper, Financial, and Structural*.
+Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals, *Financial, and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
 
-#### Proposal states
-// change to once it has been expired, ask if the proposal is pending than do nothing
-[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
-
-- **Pending:** a proposal that has not yet reached its expiration.
-- **Failed:** a proposal that has not received enough tokens to reach the minimum quorum.
-- **Approved:** a proposal that has met the quorum and received more positive votes than negative.
-- **Denied:** a proposal that has met the quorum and received more negative votes than positive.
-- **Executed:** a proposal that has been approved and its actions are completed.
-
-#### Helper
-Helper proposals are proposals that help other proposals. They help define common data that is needed in more than one proposal.
-
-**Common proposal**
-All core proposals inherit the common proposal. This means that every core proposal will include a name, description, and duration. The duration of every core proposal must be in a pending state for a minimum of a ~7 days and at a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. The reason why there is a maximum duration of 30 days is so decisions are forced to be made on a swift basis.
+### Base Proposal Structure
+All proposal types inherit a set of common elements. This means that every core proposal will include a name, description, and duration. The duration of any core proposal is it's pending state, which must last for a minimum of ~7 days to a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. Correspondingly, decisions should to be made on a reasonably swift basis, so a maximum duration of 30 days is imposed. 
 
 
 | Field | Description | Data Type |
@@ -117,11 +104,24 @@ All core proposals inherit the common proposal. This means that every core propo
 | Duration | Time the offer will be available for. Must be a minimum of ~7 days, and a maximum of ~30 days (calculated in block numbers) | `uint` |
 
 
+
+#### Proposal states
+Proposals have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_.
+// change to once it has been expired, ask if the proposal is pending than do nothing
+[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
+
+- **Pending:** a proposal that has not yet reached its expiration, and therefore has yet to be processed.
+- **Failed:** a proposal that has not received enough tokens to reach the minimum quorum.
+- **Approved:** a proposal that has met the quorum and received more positive votes than negative, but not yet executed.
+- **Denied:** a proposal that has met the quorum and received more negative votes than positive, and therefore will not be executed.
+- **Executed:** a proposal that has been _Approved_ and its actions are completed.
+
+### Proposal Types
 #### Financial
-Financial proposals are used to drive financial action within Vega. They are intended to be simple on purpose and only impose a few types of data input. The reason for the simplicity around these proposals, is to be able to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract or token launch contract. 
+Financial proposals are used to drive financial action within Vega. They are intended to be simple and only impose a few types of data input. The reason for the simplicity around these proposals is the ability to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract or token launch contract. 
 
 **Allocation proposal**
-Allocation proposals send tokens held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or lending contract for example.
+Allocation proposals send assets (tokens) held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or lending contract for example.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -138,17 +138,8 @@ Request proposals are used to allow other contracts or accounts hire Vega. Token
 | Token | The token used in the transaction. If not defined default to Ether. | `address` | 
 | Amount | Defines a number of tokens to send. | `uint` |
 
-
-**Creation proposal**
-Creation proposals are used to distribute more Vega Tokens.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Contract | The contract the tokens will be sent to. | `address` | 
-| Amount | Defines the amount of new Vega Tokens to create. | `uint` |
-
 #### Structural
-Structural proposals have to do with the structure of Vega. These proposals are used to make decisions regarding topics such as internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change, therefore there must be defined proposals to allow for this change. An example of why this is important could be in a situation where the Metric established is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency. The metric, in this case, should change because if Bitcoin is no longer desired than proposal value should not be based on it.
+Structural proposals are used to redefine and improve the structure of Vega Fund. These proposals are used to make decisions regarding topics such as internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change given that launched code is permanent, therefore there must be predefined proposals to allow for this change. For example: in a situation where the initially established metric is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency, the metric can be changed to accurately reflect the new market situation.
 
 **Metric proposal**
 Metric proposals are used to establish the desired outcome of the group (the objective).
@@ -193,11 +184,12 @@ Finders Fee proposals establish the reward a finder should receive for a proposa
 
 
 ## Continuous Decision Rewards
-Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for the decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because it provides a great incentive for voters to find ways to become informed about an uncertain event through inciting a motivational drive and involving a monetary risk and reward. You can think of voting in Vega more like betting. You are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. 
+Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega more like betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
-
+ 
+ The above diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
 
 **Voting Process**
 
@@ -218,18 +210,18 @@ The following table shows how voting rewards are calculated:
 
 | Step | Formula | Data Type |
 | ------------- | ------------- | ------------- | 
-|  | `Vote Position = ("Approve", "deny")` | `bool` |
+|  | `Vote Position = ("Approve", "Deny")` | `bool` |
 |  | `Vote Multiple (Approve) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
 |  | `Vote Multiple (Deny) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
 |  | `Proposal Outcome = ("Gain", "Loss")` | `bool` |
-|  | `Offer Multiple (Gain) = Offer Return (Gain)  / Total Offer Return (Gain)`  | `uint` |
-|  | `Offer Multiple (Loss) = Offer Return (Loss)  / Total Offer Return (Loss)`  | `uint` |
-|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Offer Multiple (Gain)` | `uint` |
-|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Offer Multiple (Loss)` | `uint` |
+|  | `Proposal Multiple (Gain) = Proposal Return (Gain)  / Total Proposal Return (Gain)`  | `uint` |
+|  | `Proposal Multiple (Loss) = Proposal Return (Loss)  / Total Proposal Return (Loss)`  | `uint` |
+|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Proposal Multiple (Gain)` | `uint` |
+|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Proposal Multiple (Loss)` | `uint` |
 
 
 
-Voting penalties and rewards are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
+Voting rewards and penalties are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
 
 | Token Issuance Rate |
 | ------------- |
