@@ -26,7 +26,7 @@
 
 ## The Vega Project – Disrupting the Hierarchical Governance Paradigm
 
-The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up the group.  The Vega system runs on the Ethereum network, using smart contracts to: (a) enable each participant to make proposals to the group, (b) enable each participant to make choices with respect to proposals that have been made by other participants, and (c) track the impact of each participant’s decisions on the achievement of the group’s objectives over time.  At its core, Vega is a system which utilizes distributed ledger technology (aka blockchain) – essentially database software running on the global, decentralized and distributed Ethereum computing platform – along with consensus rules and a carefully designed incentive structure in order to enable individuals to apply swarm intelligence to the pursuit of their shared objectives, harnessing the wisdom of the crowd to make decisions as a group for the purpose of maximizing the benefits to the individual participants.  Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives which are clearly and unambiguously defined, precise metrics for assessing the group’s performance in achieving its objectives, and effective incentive structures which properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
+The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up the group.  The Vega system runs on the Ethereum network, using smart contracts to: (a) enable each participant to introduce proposals to the group, (b) enable each participant to make choices with respect to proposals that have been made by other participants, and (c) track the impact of each participant’s decisions on the achievement of the group’s objectives over time.  At its core, Vega is a system which utilizes distributed ledger technology (aka blockchain) – essentially database software running on the global, decentralized and distributed Ethereum computing platform – along with consensus rules and a carefully designed incentive structure in order to enable individuals to apply swarm intelligence to the pursuit of their shared objectives, harnessing the wisdom of the crowd to make decisions as a group for the purpose of maximizing the benefits to the individual participants.  Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives which are clearly and unambiguously defined, precise metrics for assessing the group’s performance in achieving its objectives, and effective incentive structures which properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
 
 
 ## The Vega Fund – Reinventing Investment Pooling
@@ -91,7 +91,7 @@ All purchases of VFT in both the pre-sale and the initial token offering will be
 
 # Technical
 ##  Proposals - Decision-making Framework
-Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals, *Financial, and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
+Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals: *Financial and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
 
 ### Base Proposal Structure
 All proposal types inherit a set of common elements. This means that every core proposal will include a name, description, and duration. The duration of any core proposal is it's pending state, which must last for a minimum of ~7 days to a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. Correspondingly, decisions should to be made on a reasonably swift basis, so a maximum duration of 30 days is imposed. 
@@ -105,9 +105,9 @@ All proposal types inherit a set of common elements. This means that every core 
 
 
 
-#### Proposal states
-Proposals have five possible states, _Pending, Failed, Approved, Denied, and Execuuted_.
-// change to once it has been expired, ask if the proposal is pending than do nothing
+#### Proposal States
+Proposals have five possible states, _Pending, Failed, Approved, Denied, and Executed_.
+
 [![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
 
 - **Pending:** a proposal that has not yet reached its expiration, and therefore has yet to be processed.
@@ -118,10 +118,10 @@ Proposals have five possible states, _Pending, Failed, Approved, Denied, and Exe
 
 ### Proposal Types
 #### Financial
-Financial proposals are used to drive financial action within Vega. They are intended to be simple and only impose a few types of data input. The reason for the simplicity around these proposals is the ability to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract or token launch contract. 
+Financial proposals are used to drive financial action within Vega. They are intended to be simple and only impose a few types of data input. The reason for the simplicity around these proposals is the ability to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract, or token launch contract. 
 
 **Allocation proposal**
-Allocation proposals send assets (tokens) held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange or lending contract for example.
+Allocation proposals send assets (tokens) held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange, or lending contract for example.
 
 | Field | Description | Data Type |
 | ------------- | ------------- | ------------- |
@@ -184,12 +184,11 @@ Finders Fee proposals establish the reward a finder should receive for a proposa
 
 
 ## Continuous Decision Rewards
-Rewarding active participants is done through the process of what is called "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega more like betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
+Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
+The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
- 
- The above diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
 
 **Voting Process**
 
