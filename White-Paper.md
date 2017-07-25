@@ -42,7 +42,7 @@ Each participant in the Vega Fund shares in the investment returns of the Fund b
 
 (a) creating of investment proposals which are made available to the group, through with rewards and penalties based upon the proposal's actual returns;
 
-(b) voting on investment proposals, also through rewards and penalties based on the proposal's returns.
+(b) voting on investment proposals, also through rewards and penalties based on the proposal's returns;
 
 (c) providing of performance-tracking services rendered to the group in the form of data reporting on the Fund's assets, through payment for these services.  
 
@@ -69,7 +69,7 @@ The incentive structure embodied in the Vega Fund contract encourages participan
 In addition, the incentive structure discourages individual participants from taking actions which are counter-productive to the group’s common interests (such as creating unattractive investment proposals, casting votes for which there is negative return-on-decision over time, and inaccurate reporting of Fund asset values).  Also, it should be mentioned that Vega intends to make all incentive rules dynamic, with rates of incentive rewards and penalties being adjustable through proposals made by Fund participants, subject to approval by the group.  Finally, it should be noted that the initial coding may provide for various voting thresholds which are permanent, so that certain incentive arrangements require greater consensus before modification of rules can take place (for example, some types of proposals may be approved based on only a weighted-majority, while other types of proposals may require two-thirds or a higher rate of approval).
 
 
-##Vega Open - The Real Power of The Fund
+##Vega Open - Expaning The Power of the Fund
 
 
 ## Resistance is Futile
