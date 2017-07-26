@@ -273,6 +273,195 @@ Finders Fee proposals establish the reward a finder should receive for a proposa
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
 
 
+<<<<<<< HEAD
+=======
+## Continuous Decision Rewards
+Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalties based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
+
+The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitability of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a positive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
+
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
+
+**Voting Process**
+
+**1. Deposit**
+First, a participant deposits tokens into a voting contract.
+`deposit(uint _tokens)`
+
+**2. Vote**
+Once tokens are deposited, a participant may vote for or against any pending offer by proving the ID of the offer, with how many tokens allocated, the position of support and a hash used to make the voting blind.
+`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+**3. Withdrawal**
+To collect the tokens deposited and any tokens gained from Decision Rewards can be transferred by creating a withdrawal transaction. 
+`withdrawal(address _who, uint _tokens)`
+
+#### Formal specification of Continuous Decision Rewards
+
+V<sub>m</sub> = Vote Multiple
+
+T<sub>a</sub> = Approved Tokens
+
+T<sub>d</sub> = Denied Tokens
+
+T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
+
+| Description | Formula | 
+| ------------- | ------------- | 
+| Vote Multiple of Approved Tokens | V<sub>m</sub> (T<sub>a</sub>) = 1 ÷ [(T<sub>a</sub>) ÷ (T<sub>t</sub>)]|
+| Vote Multiple of Denied Tokens | V<sub>m</sub> (T<sub>d</sub>) = 1 ÷ [(T<sub>d</sub>) ÷ (T<sub>t</sub>)]|
+
+C<sub>v</sub> = Current Value
+
+P<sub>c</sub> = Proposal Cost
+
+P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
+
+ROD = Return On Decision = (P<sub>r</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
+
+O<sub>p</sub> = Outcome Positive
+
+O<sub>n</sub> = Outcome Negative
+
+| Description | Formula | 
+| ------------- | ------------- | 
+| Get O<sub>p</sub> | `if (ROD > 0): return true; if (ROD == 0): return undefined` |
+| Get O<sub>n</sub> | `if (ROD < 0): return true; if (ROD == 0): return undefined` |
+
+
+
+
+T<sub>b</sub> = Token Balance
+
+T<sub>r</sub> = Token Rewards (can be positive or negative)
+
+
+
+| Description | Formula | 
+| ------------- | ------------- | 
+| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = [T<sub>b</sub>] * [V<sub>m</sub> (T<sub>a</sub>)] * [ROD]|
+| Token Rewards of "ToDeny" voter | T<sub>r</sub> (ToDeny) = [T<sub>b</sub>] * [V<sub>m</sub> (T<sub>d</sub>)] * [ROD]|
+
+
+Payout of tokens = tokens paid to a voting address
+
+New tokens minted = a number of tokens minted for a given rewards event.
+
+Payout of tokens = New tokens minted * T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub> (address)] 
+
+
+
+#### Example of Continuous Decision Rewards
+
+
+
+T<sub>a</sub> = Approved Tokens = 75
+
+T<sub>d</sub> = Denied Tokens = 7
+
+
+T<sub>t</sub> = Total Tokens = 75 + 7 = 82
+
+
+| Description | Formula | 
+| ------------- | ------------- | 
+| Vote Multiple of Approved Tokens | V<sub>m</sub> (75) = 1 ÷ (75 ÷ 82) = 1.093333334 |
+| Vote Multiple of Denied Tokens | V<sub>m</sub> (7) = 1 ÷ (7 ÷ 82) = 11.714285667 |
+
+
+C<sub>v</sub> = Current Value = 15,000
+
+P<sub>c</sub> = Proposal Cost = 3,500
+
+P<sub>r</sub> = Proposal Return = 15,000 - 3,500 = 11,500
+
+ROD = (11,500 - 3,500) / 3,500 = 2.285714286
+
+O<sub>p</sub> = Outcome Positive = True
+
+O<sub>n</sub> = Outcome Negative = False
+
+User A T<sub>b</sub> = 5 = ToApprove
+
+User B T<sub>b</sub> = 5 = ToDeny
+
+
+| Description | Formula | 
+| ------------- | ------------- | 
+| Token Rewards of "ToApprove" voter | T<sub>r</sub> (User A) = [5] * [1.093333334] * [2.285714286] =  12.4952.. |
+| Token Rewards of "ToDeny" voter | T<sub>r</sub> (User B) = [5] * [11.714285667] * [2.285714286] = 133.8776..|
+
+Because the outcome was positive the voters in the "ToApprove" group will receive positive rewards, while the voters in the "ToDeny" group will receive negative rewards. Therefore using User A & B as the example, the following would be what each user would receive in token rewards:
+
+User A T<sub>r</sub> = +12.4952
+
+User B T<sub>r</sub> = -5
+
+While each user could have a greater balance than they used to vote, i.e. they could have more voting tokens than 5 each, let's assume for simplicity that each user used their total tokens to vote in this example. We can now calculate User A & B will have after the fact at this current state in time:
+
+User A = 12.4952 Tokens Rewards
+
+User B = 0 Tokens Rewards
+
+You could imagine that the same calculations were performed in a scenario where there was a negative outcome of 11,500, in that scenario the following would be the payout for User A & B:
+
+
+User A = 0 Tokens Rewards
+
+User B = 133.8776 Tokens Rewards
+
+Sticking with the example that 11,500 was a positive return we can then calculate how many tokens will be paid out if there was a total of 150,000 total token rewards issued among various voters, and during this reward event 600,000 tokens will be minted for the purpose of issuing rewards. We would use the following calculation to find just how many tokens User A would realize:
+
+12.4952 / 150,000 = 0.000083301
+
+0.000083301 * 600,000 = 49.9808
+
+49.9808 tokens would be given to User A
+
+| Token Issuance Rate |
+| ------------- |
+| 3 VFT Per Block |
+
+
+## Shelling Points
+Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
+
+"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
+
+The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
+
+| Range |
+| ------------- |
+| 25th - 75th Percentile |
+
+
+| Value |
+| ------------- |
+| Average of all reports in range. |
+
+**Reporting Process**
+
+**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
+`sha3(10000000, 0x0125) = 153a3b..`
+
+**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
+`value = 10000000`
+
+**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
+`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+
+**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
+
+**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
+
+- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
+- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
+- Every address that reported within the allowed range is able to collect reporting rewards. 
+- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
+
+
+
+>>>>>>> f61223e95bc5f9b4a82fed4a5bc03cbe556b50a6
 # Applications
 
 ## Information Marketplace
