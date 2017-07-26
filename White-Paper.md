@@ -69,6 +69,7 @@ In addition, the incentive structure discourages individual participants from ta
 
 ### Vega Open - Expaning The Power of the Fund
 
+[placeholder section]
 
 ### Resistance is Futile
 
@@ -246,44 +247,6 @@ Sticking with the example that 11,500 was a positive return we can then calculat
 | Token Issuance Rate |
 | ------------- |
 | 3 VFT Per Block |
-
-
-## Shelling Points
-Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
-
-"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
-
-The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
-
-| Range |
-| ------------- |
-| 25th - 75th Percentile |
-
-
-| Value |
-| ------------- |
-| Average of all reports in range. |
-
-**Reporting Process**
-
-**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
-`sha3(10000000, 0x0125) = 153a3b..`
-
-**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
-`value = 10000000`
-
-**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
-`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
-
-**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
-
-**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
-
-- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
-- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
-- Every address that reported within the allowed range is able to collect reporting rewards. 
-- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
-
 
 ## Decentralized Oracle -- Information Gathering Framework
 Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
