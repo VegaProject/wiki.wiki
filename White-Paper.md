@@ -100,181 +100,6 @@ All purchases of VFT in both the pre-sale and the initial token launch will be m
 
 # The Vega Fund -- Technical
 
-## Continuous Decision Rewards -- Active Participation Framework
-Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
-
-The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
-
-[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
-
-**Voting Process**
-
-**1. Deposit**
-First, a participant deposits tokens into a voting contract.
-`deposit(uint _tokens)`
-
-**2. Vote**
-Once tokens are deposited, a participant may vote for or against any pending offer by proving the ID of the offer, with how many tokens allocated, the position of support and a hash used to make the voting blind.
-`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
-
-**3. Withdrawal**
-To collect the tokens deposited and any tokens gained from Decision Rewards can be transferred by creating a withdrawal transaction. 
-`withdrawal(address _who, uint _tokens)`
-
-
-The following table shows how voting rewards are calculated:
-
-| Step | Formula | Data Type |
-| ------------- | ------------- | ------------- | 
-|  | `Vote Position = ("Approve", "Deny")` | `bool` |
-|  | `Vote Multiple (Approve) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
-|  | `Vote Multiple (Deny) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
-|  | `Proposal Outcome = ("Gain", "Loss")` | `bool` |
-|  | `Proposal Multiple (Gain) = Proposal Return (Gain)  / Total Proposal Return (Gain)`  | `uint` |
-|  | `Proposal Multiple (Loss) = Proposal Return (Loss)  / Total Proposal Return (Loss)`  | `uint` |
-|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Proposal Multiple (Gain)` | `uint` |
-|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Proposal Multiple (Loss)` | `uint` |
-
-
-
-Voting rewards and penalties are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
-
-| Token Issuance Rate |
-| ------------- |
-| 3 VFT Per Block |
-
-
-## Decentralized Oracle -- Information Gathering Framework
-Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
-
-"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
-
-The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
-
-| Range |
-| ------------- |
-| 25th - 75th Percentile |
-
-
-| Value |
-| ------------- |
-| Average of all reports in range. |
-
-**Reporting Process**
-
-**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
-`sha3(10000000, 0x0125) = 153a3b..`
-
-**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
-`value = 10000000`
-
-**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
-`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
-
-**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
-
-**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
-
-- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
-- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
-- Every address that reported within the allowed range is able to collect reporting rewards. 
-- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
-
-##  Proposals - Decision-Making Framework
-Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals: *Financial and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
-
-### Base Proposal Structure
-All proposal types inherit a set of common elements. This means that every core proposal will include a name, description, and duration. The duration of any core proposal is it's pending state, which must last for a minimum of ~7 days to a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. Correspondingly, decisions should to be made on a reasonably swift basis, so a maximum duration of 30 days is imposed. 
-
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Name | A way to identify the title of the offer. | `bytes32` |
-| Description | Any string, and or an IPFS path, URL, etc. | `string` |
-| Duration | Time the offer will be available for. Must be a minimum of ~7 days, and a maximum of ~30 days (calculated in block numbers) | `uint` |
-
-
-
-#### Proposal States
-Proposals have five possible states: _Pending, Failed, Approved, Denied, and Executed_.
-
-[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
-
-- **Pending:** a proposal that has not yet reached its expiration, and therefore has yet to be processed.
-- **Failed:** a proposal that has not received enough tokens to reach the minimum quorum.
-- **Approved:** a proposal that has met the quorum and received more positive votes than negative, but not yet executed.
-- **Denied:** a proposal that has met the quorum and received more negative votes than positive, and therefore will not be executed.
-- **Executed:** a proposal that has been _Approved_ and its actions are completed.
-
-### Proposal Types
-#### Financial
-Financial proposals are used to drive financial action within Vega. They are intended to be simple and only impose a few types of data input. The reason for the simplicity around these proposals is the ability to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract, or token launch contract. 
-
-**Allocation proposal**
-Allocation proposals send assets (tokens) held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange, or lending contract for example.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Contract | The contract the tokens will be sent to. | `address` | 
-| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
-| Amount | The number of tokens to send. | `uint` |
-
-**Request proposal**
-Request proposals are used to allow other contracts or accounts hire Vega. Tokens used in a request proposal give Vega the right to all of their features defined by their contract, however, Vega cannot spend them through an Allocation proposal. You can think of these proposals as almost the reverse of an Allocation proposal. They give Vega the right to manage tokens on behalf of another entity, in exchange for some kind of contract.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Contract | The contract the tokens will be sent to. | `address` | 
-| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
-| Amount | Defines a number of tokens to send. | `uint` |
-
-#### Structural
-Structural proposals are used to redefine and improve the structure of Vega Fund. These proposals are used to make decisions regarding topics such as internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change given that launched code is permanent, therefore there must be predefined proposals to allow for this change. For example: in a situation where the initially established metric is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency, the metric can be changed to accurately reflect the new market situation.
-
-**Metric proposal**
-Metric proposals are used to establish the desired outcome of the group (the objective).
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Metric | Defines the new metric. | `bytes32` |
-
-**Rewards proposal**
-Rewards proposals are used to establish rules around incentive rewards.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Event | Sets when and how often decision reward events take place based on a block count. | `uint` |
-| Reporting | Sets the total available fee for all reporters during an event. | `uint` |
-| Vesting Event | Defines how often a vesting event occurs. | `uint` |
-| Vesting | Sets the vesting percentage that occurs at each event. | `uint` |
-| Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal. | `uint` |
-
-
-**Quorum proposal**
-Quorum proposals are used to establish the minimum amount of tokens needed to execute an offer.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Quorum | Defines the new quorum. | `uint` |
-
-**Deposit proposal**
-Deposit proposals establish the required deposit amount for a core proposal to be created.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Deposit | Defines the new deposit amount. | `uint` |
-
-**Finders Fee proposal**
-Finders Fee proposals establish the reward a finder should receive for a proposal that is approved.
-
-| Field | Description | Data Type |
-| ------------- | ------------- | ------------- |
-| Fee | Defines the new finders fee. | `uint` |
-| Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
-
-
-<<<<<<< HEAD
-=======
 ## Continuous Decision Rewards
 Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalties based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
@@ -460,8 +285,134 @@ The idea of using shelling points in various blockchain projects is not new. Thi
 - Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
 
 
+## Decentralized Oracle -- Information Gathering Framework
+Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
 
->>>>>>> f61223e95bc5f9b4a82fed4a5bc03cbe556b50a6
+"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
+
+The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
+
+| Range |
+| ------------- |
+| 25th - 75th Percentile |
+
+
+| Value |
+| ------------- |
+| Average of all reports in range. |
+
+**Reporting Process**
+
+**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
+`sha3(10000000, 0x0125) = 153a3b..`
+
+**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
+`value = 10000000`
+
+**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
+`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+
+**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
+
+**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
+
+- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
+- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
+- Every address that reported within the allowed range is able to collect reporting rewards. 
+- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
+
+##  Proposals - Decision-Making Framework
+Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals: *Financial and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
+
+### Base Proposal Structure
+All proposal types inherit a set of common elements. This means that every core proposal will include a name, description, and duration. The duration of any core proposal is it's pending state, which must last for a minimum of ~7 days to a maximum of ~30 days (calculated in blocks). The reason behind this design is that in the event a bad actor creates a malicious proposal, participants have enough time to deny the proposal before it becomes a problem. Correspondingly, decisions should to be made on a reasonably swift basis, so a maximum duration of 30 days is imposed. 
+
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Name | A way to identify the title of the offer. | `bytes32` |
+| Description | Any string, and or an IPFS path, URL, etc. | `string` |
+| Duration | Time the offer will be available for. Must be a minimum of ~7 days, and a maximum of ~30 days (calculated in block numbers) | `uint` |
+
+
+
+#### Proposal States
+Proposals have five possible states: _Pending, Failed, Approved, Denied, and Executed_.
+
+[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
+
+- **Pending:** a proposal that has not yet reached its expiration, and therefore has yet to be processed.
+- **Failed:** a proposal that has not received enough tokens to reach the minimum quorum.
+- **Approved:** a proposal that has met the quorum and received more positive votes than negative, but not yet executed.
+- **Denied:** a proposal that has met the quorum and received more negative votes than positive, and therefore will not be executed.
+- **Executed:** a proposal that has been _Approved_ and its actions are completed.
+
+### Proposal Types
+#### Financial
+Financial proposals are used to drive financial action within Vega. They are intended to be simple and only impose a few types of data input. The reason for the simplicity around these proposals is the ability to generalize the framework so that more complex decisions can be made with other contracts. Generalization of these proposals is important. For example, an "Allocation" proposal could actually send tokens to an options contract, exchange contract, or token launch contract. 
+
+**Allocation proposal**
+Allocation proposals send assets (tokens) held by Vega to another contract or address. This contract could be a token sale, prediction market, exchange, or lending contract for example.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Contract | The contract the tokens will be sent to. | `address` | 
+| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
+| Amount | The number of tokens to send. | `uint` |
+
+**Request proposal**
+Request proposals are used to allow other contracts or accounts hire Vega. Tokens used in a request proposal give Vega the right to all of their features defined by their contract, however, Vega cannot spend them through an Allocation proposal. You can think of these proposals as almost the reverse of an Allocation proposal. They give Vega the right to manage tokens on behalf of another entity, in exchange for some kind of contract.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Contract | The contract the tokens will be sent to. | `address` | 
+| Token | The token used in the transaction. If not defined default to Ether. | `address` | 
+| Amount | Defines a number of tokens to send. | `uint` |
+
+#### Structural
+Structural proposals are used to redefine and improve the structure of Vega Fund. These proposals are used to make decisions regarding topics such as internal governance mechanims, voting quorums, fees, inflation, metrics, etc. It is important to allow for structural change given that launched code is permanent, therefore there must be predefined proposals to allow for this change. For example: in a situation where the initially established metric is the average of Bitcoin and Ether, and perhaps all a sudden Bitcoin no longer is a viable currency, the metric can be changed to accurately reflect the new market situation.
+
+**Metric proposal**
+Metric proposals are used to establish the desired outcome of the group (the objective).
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Metric | Defines the new metric. | `bytes32` |
+
+**Rewards proposal**
+Rewards proposals are used to establish rules around incentive rewards.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Event | Sets when and how often decision reward events take place based on a block count. | `uint` |
+| Reporting | Sets the total available fee for all reporters during an event. | `uint` |
+| Vesting Event | Defines how often a vesting event occurs. | `uint` |
+| Vesting | Sets the vesting percentage that occurs at each event. | `uint` |
+| Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal. | `uint` |
+
+
+**Quorum proposal**
+Quorum proposals are used to establish the minimum amount of tokens needed to execute an offer.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Quorum | Defines the new quorum. | `uint` |
+
+**Deposit proposal**
+Deposit proposals establish the required deposit amount for a core proposal to be created.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Deposit | Defines the new deposit amount. | `uint` |
+
+**Finders Fee proposal**
+Finders Fee proposals establish the reward a finder should receive for a proposal that is approved.
+
+| Field | Description | Data Type |
+| ------------- | ------------- | ------------- |
+| Fee | Defines the new finders fee. | `uint` |
+| Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
+
 # Applications
 
 ## Information Marketplace
