@@ -22,9 +22,7 @@
 	 - [Standard Scripts](#standard-scripts)
 - [Conclusion](#conclusion)
 	 
-# Introduction
-
-## The Vega Project – Disrupting the Hierarchical Governance Paradigm
+# The Vega Project
 
 The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up the group. At its core, Vega is a platform running on distributed ledger technology (aka blockchain) - essentially database software running on the global, decentralized and distributed Ethereum computing network. Using smart contracts the Vega Project can: (a) enable any participant to introduce proposals to the group, (b) enable any participant to support and vote on proposals that have been made by other participants, and (c) track the impact of active participant’s decisions on the achievement of the group’s objectives over time. Through implementation of consensus rules and a carefully designed incentive structure, Vega enables individuals to apply swarm intelligence in the pursuit of their shared objectives, harnessing the wisdom of the crowd to make group decisions for the purpose of maximizing the benefits to the individual participants. Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives which are clearly and unambiguously defined, precise metrics for assessing the group’s performance in achieving its objectives, and effective incentive structures which properly align the interests of individual participants with the shared interests of the group, all without any centralized control. Vega is an open-source platform, implementable in a varietly of different settings and applications.
 
@@ -69,10 +67,10 @@ The incentive structure embodied in the Vega Fund contract encourages participan
 In addition, the incentive structure discourages individual participants from taking actions which are counter-productive to the group’s common interests (such as creating unattractive investment proposals, casting votes for which there is negative return-on-decision over time, and inaccurate reporting of Fund asset values).  Also, it should be mentioned that Vega intends to make all incentive rules dynamic, with rates of incentive rewards and penalties being adjustable through proposals made by Fund participants, subject to approval by the group.  Finally, it should be noted that the initial coding may provide for various voting thresholds which are permanent, so that certain incentive arrangements require greater consensus before modification of rules can take place (for example, some types of proposals may be approved based on only a weighted-majority, while other types of proposals may require two-thirds or a higher rate of approval).
 
 
-##Vega Open - Expaning The Power of the Fund
+### Vega Open - Expaning The Power of the Fund
 
 
-## Resistance is Futile
+### Resistance is Futile
 
 In some ways, the Vega Fund is like a traditional hedge fund, mutual fund, or venture capital fund.  However, with the Vega Fund, the centralized, exclusive, restricted and opaque model of the traditional fund industry is replaced with an alternative investment model that is completely reversed.  The Vega Fund is a decentralized, open, and transparent investment platform -- available to anyone who has access to the internet, anywhere, any time.  Also the Vega Fund eliminates the “manager risk” and the “counterparty risk” inherent in traditional fund investing, because with the Vega Fund there is no centralized fund manager, and there is no centralized custody of capital.  With the Vega Fund, the Fund “manager” is the collective mind of the participants, acting through an open source Ethereum contract, and the Fund’s capital is held only on the public Ethereum blockchain.
  
@@ -82,17 +80,107 @@ There are other initiatives underway in the crypto space which, on first pass, m
 
 Vega believes that, over time, the hive mind of the Vega Fund will prove superior as an allocator of capital when compared to any individual fund manager or small group of investment professionals.  In the Vega Fund, a myriad of participants will be assimilated, each adding his/her own distinctiveness, and the contributions of the many will be harnessed to serve the interests of the hive.  Vega expects that the Vega Fund will not only produce superior returns for participants, but will also demonstrate the viability of Vega’s approach to decentralized management, paving the way for the Vega system to be used in other funds focused on different asset classes, as well as in various additional applications beyond financial investing, potentially disrupting centralized approaches to management in a variety of fields.
 
-# The Vega Fund Token
+# The Vega Fund -- Tokens
 
-Participants in the Vega Fund access the Fund through ownership of one or more Vega Fund Tokens (“VFT”).  Vega Fund Tokens will be available to select investors in a pre-sale (which will be open only to the initial developers and other parties directly involved in facilitating the subsequent initial token launch), and will be available to other investors through an initial token launch which will be announced in advance and will open at a pre-set date and time, as well as through secondary markets.  (Vega expects that, after the initial token launch, VFT will be available on established cryptocurrency exchanges such as Coinbase, ShapeShift, Poloniex, Kraken, etc.) 
+Investors in the Vega Fund participate through ownership of one or more Vega Fund Tokens (VFT). VFT represent proportional access to the cryptocurrency assets held by the Fund itself. Issuance of Vega Fund Tokens will first occur in a limited pre-sale, open only to the initial developers and other parties directly involved in the creation of the project. Following the pre-sale, tokens will then be availible to any investors through an initial token launch ("ITL"), which will be announced in advance and will open at a pre-set date and time. Subsequently Vega expects that, after the initial token launch, VFT will be available on established cryptocurrency exchanges such as ShapeShift, Poloniex, Kraken etc. as well as other secondary markets.
 
-All purchases of VFT in both the pre-sale and the initial token offering will be made by transfer of ETH from each investor directly to the autonomous Vega Token Ethereum Contract (the “Contract”), and the issuer of all Vega Tokens will be that same Contract.  100% of the capital paid into the Contract will be committed to the Fund.  No capital paid into the Contract during the pre-sale or the initial token sale will be paid out to any developer or promoter in connection with the capital raise.
+All purchases of VFT in both the pre-sale and the initial token launch will be made by transfer of Ethereum tokens (ETH) from each investor directly to the autonomous Vega Token Ethereum Contract (the “Contract”), the same contract which will then issue all VFT. Tokens are based upon ERC-20 compatible MiniMe Token technology created by [Giveth](https://github.com/Giveth/minime).
 
-[Note that the project developers do not intend to be issuers or sellers of tokens during the pre-sale or the initial token launch.  The initial developers intend to be purchasers of tokens from the Contract, just like the other purchasers who purchase tokens in the initial token launch.]
+100% of the capital paid into the Vega Token Contract will be committed to the Fund. No capital paid into the Contract during the pre-sale or the initial token sale will be paid out to any developer or promoter in connection with the capital raise. This means initial developers intend to be purchasers of tokens from the Contract, just like other investors who purchase tokens in the initial token launch.
+
+## Token Specification
+| Category | Monetary Policy |
+| ------------- | ------------- |
+| Total supply | Non-fixed |
+| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
+| Divisibility | 18 decimal points |
+| Issuance methods | Creation and Credit offers, Finders Fees, Continuous Decision Rewards |
+| Destruction methods | Proxy contracts |
 
 
-# Technical
-##  Proposals - Decision-making Framework
+# The Vega Fund -- Technical
+
+## Continuous Decision Rewards -- Active Participation Framework
+Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
+
+The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
+
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
+
+**Voting Process**
+
+**1. Deposit**
+First, a participant deposits tokens into a voting contract.
+`deposit(uint _tokens)`
+
+**2. Vote**
+Once tokens are deposited, a participant may vote for or against any pending offer by proving the ID of the offer, with how many tokens allocated, the position of support and a hash used to make the voting blind.
+`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+**3. Withdrawal**
+To collect the tokens deposited and any tokens gained from Decision Rewards can be transferred by creating a withdrawal transaction. 
+`withdrawal(address _who, uint _tokens)`
+
+
+The following table shows how voting rewards are calculated:
+
+| Step | Formula | Data Type |
+| ------------- | ------------- | ------------- | 
+|  | `Vote Position = ("Approve", "Deny")` | `bool` |
+|  | `Vote Multiple (Approve) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
+|  | `Vote Multiple (Deny) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
+|  | `Proposal Outcome = ("Gain", "Loss")` | `bool` |
+|  | `Proposal Multiple (Gain) = Proposal Return (Gain)  / Total Proposal Return (Gain)`  | `uint` |
+|  | `Proposal Multiple (Loss) = Proposal Return (Loss)  / Total Proposal Return (Loss)`  | `uint` |
+|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Proposal Multiple (Gain)` | `uint` |
+|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Proposal Multiple (Loss)` | `uint` |
+
+
+
+Voting rewards and penalties are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
+
+| Token Issuance Rate |
+| ------------- |
+| 3 VFT Per Block |
+
+
+## Decentralized Oracle -- Information Gathering Framework
+Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
+
+"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
+
+The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
+
+| Range |
+| ------------- |
+| 25th - 75th Percentile |
+
+
+| Value |
+| ------------- |
+| Average of all reports in range. |
+
+**Reporting Process**
+
+**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
+`sha3(10000000, 0x0125) = 153a3b..`
+
+**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
+`value = 10000000`
+
+**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
+`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+
+**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
+
+**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
+
+- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
+- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
+- Every address that reported within the allowed range is able to collect reporting rewards. 
+- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
+
+##  Proposals - Decision-Making Framework
 Vega Fund executes all actions through proposals. These actions might include, creating a request to fund a project, calling for the sale of a token, or appealing a change to the current voting quorum. There are two categories of proposals: *Financial and Structural*. Each proposal has different input fields because they are used to make different kinds of decisions. Proposals are what can be understood as a kind of decision-making framework, that drives the action of Vega. 
 
 ### Base Proposal Structure
@@ -185,88 +273,6 @@ Finders Fee proposals establish the reward a finder should receive for a proposa
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint` |
 
 
-## Continuous Decision Rewards
-Rewarding active participants is done through the process of "Continuous Decision Rewards". This is how Vega is able to create a democratic voting structure that holds participants accountable for decisions made over time. This creates a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications, because it provides a great motivation for voters to become informed about their decisions through involving monetary risk and reward. You can think of voting in Vega as similar to betting: you are forced to take risk and earn rewards or suffer from penalities based on the outcome of the market. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
-
-The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitablility of a proposal within the fund over a given period of time (yet to be determined), **regardless of if the proposal was Executed or not**. A "yes" vote for a Gain or a "no" vote for a loss (no Gain) returns a postive reward. A "no" vote for a Gain or a "yes" vote for a loss returns a negative penalty. 
-
-[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
-
-**Voting Process**
-
-**1. Deposit**
-First, a participant deposits tokens into a voting contract.
-`deposit(uint _tokens)`
-
-**2. Vote**
-Once tokens are deposited, a participant may vote for or against any pending offer by proving the ID of the offer, with how many tokens allocated, the position of support and a hash used to make the voting blind.
-`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
-
-**3. Withdrawal**
-To collect the tokens deposited and any tokens gained from Decision Rewards can be transferred by creating a withdrawal transaction. 
-`withdrawal(address _who, uint _tokens)`
-
-
-The following table shows how voting rewards are calculated:
-
-| Step | Formula | Data Type |
-| ------------- | ------------- | ------------- | 
-|  | `Vote Position = ("Approve", "Deny")` | `bool` |
-|  | `Vote Multiple (Approve) = 1 / (Tokens (Approve) / Total Tokens)` | `uint`|
-|  | `Vote Multiple (Deny) = 1 / (Tokens (Deny) / Total Tokens)` | `uint`|
-|  | `Proposal Outcome = ("Gain", "Loss")` | `bool` |
-|  | `Proposal Multiple (Gain) = Proposal Return (Gain)  / Total Proposal Return (Gain)`  | `uint` |
-|  | `Proposal Multiple (Loss) = Proposal Return (Loss)  / Total Proposal Return (Loss)`  | `uint` |
-|  | `Vested Percentage (Gain) = Vote Multiple (Approve) * Proposal Multiple (Gain)` | `uint` |
-|  | `Vested Percentage (Loss) = Vote Multiple (Deny) * Proposal Multiple (Loss)` | `uint` |
-
-
-
-Voting rewards and penalties are vested over a period of time. When a user deposits their tokens into the voting contract they are subject to a minimum of 4 vesting cycles before they are allowecd to withdrawal tokens. Each vesting cycle period is defined in the Rewards proposal. The initial creation of Vega defines vesting periods as something that occurs every month and is set for continuous vesting at 2% of the current vested percentage during each vesting period. Therefore after one year, a user is entitled to 24% of their token rewards and penalties. The vesting schedule needs to be able to change based on the needs of the fund, therefore it can change via a Rewards Offer.
-
-| Token Issuance Rate |
-| ------------- |
-| 3 VFT Per Block |
-
-
-## Shelling Points
-Shelling points or sometimes called focal points in game theory describe a solution to finding a common when there is a lack of communication. 
-
-"Schelling himself illustrated this concept with the following problem: "Tomorrow you have to meet a stranger in NYC. Where and when do you meet them?" This is a coordination game, where any place and time in the city could be an equilibrium solution. Schelling asked a group of students this question, and found the most common answer was "noon at (the information booth at) Grand Central Terminal". There is nothing that makes Grand Central Terminal a location with a higher payoff (you could just as easily meet someone at a bar or the public library reading room), but its tradition as a meeting place raises its salience and therefore makes it a natural "focal point"."
-
-The idea of using shelling points in various blockchain projects is not new. This solution is what is used in the ShellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses shelling points in order to provide a way for there to be accurate reports on event outcomes. Vega uses shelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system. 
-
-| Range |
-| ------------- |
-| 25th - 75th Percentile |
-
-
-| Value |
-| ------------- |
-| Average of all reports in range. |
-
-**Reporting Process**
-
-**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period.
-`sha3(10000000, 0x0125) = 153a3b..`
-
-**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period.
-`value = 10000000`
-
-**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1).
-`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
-
-**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
-
-**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
-
-- Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
-- Users deposit tokens before they are allowed to report: this is to be able to penalize bad reporting.
-- Every address that reported within the allowed range is able to collect reporting rewards. 
-- Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
-
-
-
 # Applications
 
 ## Information Marketplace
@@ -295,22 +301,13 @@ A group of co-workers at a company decide that their CEOs decisions could be bet
 
 # Misc.
 
-## Token Specification
-| Category | Monetary Policy |
-| ------------- | ------------- |
-| Total supply | Non-fixed |
-| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
-| Divisibility | 18 decimal points |
-| Issuance methods | Creation and Credit offers, Finders Fees, Continuous Decision Rewards |
-| Destruction methods | Proxy contracts |
-
 ## Standard Scripts
 
 **Outsource Scripts**
-Outsource scripts are used for if a company or person wants to hire Vega as a management service. One example is if a hedge fund wants to let Vega manage a portion of their assets. A standard script would make it easy for a non-technical team to hire Vega without doing any coding.
+Outsource scripts are used for if a company or person wants to hire Vega as a management service. One example is if a hedge fund wants to let Vega Fund manage a portion of their assets. A standard script would make it easy for a non-technical team to hire Vega without doing any coding.
 
 **Reporting Scripts**
-Reporting scripts are standard scripts used to help oracle reporters easily get setup reporting data to Vega.
+Reporting scripts are standard scripts used to help oracle reporters easily get setup reporting data to Vega Fund.
 
 # Conclusion
 _A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
