@@ -1,10 +1,10 @@
-A Network Managed Autonomous Decision-Making Agent
-========================================================================================================================================================================================
+# Vega General Paper
+
 
 Table of Contents
 -----------------
 
--   [Overview]()
+-   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
     -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
@@ -296,3 +296,34 @@ token sale will be paid out to any developer or promoter in connection
 with the capital raise. This means initial developers intend to be
 purchasers of tokens from the Contract, just like other investors who
 purchase tokens in the initial token launch.
+
+# Applications
+
+### Information Marketplace
+-  **An individual sells information to Vega and in return receives Vega tokens:**
+A good way to understand a powerful use of Vega is to make a comparison to the relationship of user-driven news feeds like Twitter and Reddit to centralized news agencies like CNN. Today news corporations look to Twitter and Reddit to get the news, but it was not long ago where people needed specialists to find the news because there was no way to distribute information quickly on a large scale. In the same way, news agencies have been disrupted by frameworks like Twitter, centralized hedge funds will no longer be able to maintain their edge on market information if a system creates a way for anyone in the world to provide market information in exchange for a reward. 
+
+### Decision Marketplace
+- **Traders work for Vega:**
+A trader no longer needs to raise their own capital to recognize the value of their expertise in decisions. By participating in Vega they are able to capitalize on the value of his or her decisions.
+- **Companies form just for the purpose of voting on Vega:**
+A company could form to solely focus on earning revenue by voting on Vega. In the same way, companies have formed around the practice of mining.
+
+### Diversification Mechanism
+- **Someone looking for exposure to a diversified class of on-chain assets purchases Vega tokens:**
+An individual that is seeking exposure to a broad array of on-chain assets on Ethereum could participate in Vega instead of a centralized fund. Vega will provide the individual exposure at a cheaper cost both in terms of risk and fees.
+
+### Subscription Service
+- **A fund decides to hire Vega to manage 50% of their fund:**
+A fund manager decides to place a "Request" offer to Vega which would give Vega the right to manage 50% of the fund's assets in exchange for a 5% performance fee paid to Vega for the management services performed.
+
+### An Autonomous CEO
+- **A company decides to run their own instance of Vega as a way to make decisions about what to do within their organization:**
+A group of co-workers at a company decide that their CEOs decisions could be better made if they were able to derive knowledge and input from everyone within their company. These workers set up their own local internal Ethereum network, and deploy Vega contracts on the network. They establish a metric by creating a metric offer to say "We are going to reward people that make decisions that benefit the company in terms of how productive a proposal causes the company to be." "Productivity" is measured from 0 being unproductive to 10 being very productive. Now that every co-worker knows what the desired goal is they can start to allocate tokens to what they believe are productive and unproductive decisions. At the end of say a year each co-worker is forced to report on the "Productivity" of each executed proposal. If they are within the same range of what others report they are eligible for token rewards, if they are outside of that range they will not be able to receive token rewards. Once those calculations are made, Vega figures out the value of each co-workers decisions in terms of productivity. The company decides that at the end of the year as an incentive for participating in the decision making process Vega tokens would be exchangeable for an extra bonus. It turned out that productivity increased so much during the year they leveraged Vega as their autonomous CEO, that the company decided through Vega to let the CEO look for another company to lead.
+
+# Conclusion
+_A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
+
+Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a compleatly decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority and single point of failure. In a sense you can think of Vega as this group that exsits both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical apprearance, however actually manifests itself in every societal structure and region of the population connected to the internet.
+
+© 2017 Vega
