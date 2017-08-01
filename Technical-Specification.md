@@ -279,6 +279,8 @@ swiftly, so the maximum duration of 30 days is imposed.
 Proposals have five possible states: *Pending, Failed, Approved,
 Denied,* and *Executed*.
 
+[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
+
 -   **Pending:** a proposal that has not yet reached its expiration, and
     therefore has yet to be processed.
 
