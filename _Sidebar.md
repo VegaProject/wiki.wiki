@@ -1,0 +1,3 @@
+ - [General Paper](https://github.com/VegaProject/wiki/wiki/general-paper)
+ - [Technical Specification](https://github.com/VegaProject/wiki/wiki/technical-specification)
+ - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
