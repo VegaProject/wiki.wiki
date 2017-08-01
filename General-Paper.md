@@ -1,4 +1,4 @@
-# Vega General Paper
+# A Network Managed Autonomous Decision-making Agent
 
 
 Table of Contents
