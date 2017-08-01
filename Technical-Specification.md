@@ -395,5 +395,3 @@ Tokens
 | Divisibility | 18 decimal points |
 | Issuance methods | Creation and Credit offers, Finders Fees, Continuous Decision Rewards |
 | Destruction methods | Proxy contracts |
-
-© 2017 Vega
