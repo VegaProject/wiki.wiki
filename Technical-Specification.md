@@ -74,7 +74,7 @@ Pc = Proposal Cost
 
 Pr = Proposal Return = Cv - Pc
 
-ROD = Return On Decision = (Pr - Pc) ÷ Pc
+ROD = Return On Decision = (Cv - Pc) ÷ Pc
 
 Op = Outcome Positive
 
@@ -120,7 +120,7 @@ Pc = Proposal Cost = 3,500
 
 Pr = Proposal Return = 15,000 - 3,500 = 11,500
 
-ROD = (11,500 - 3,500) / 3,500 = 2.285714286
+ROD = (15,000 - 3,500) / 3,500 = 2.285714286 --- this is wrong and from here the example is bad.
 
 Op = Outcome Positive = True
 
