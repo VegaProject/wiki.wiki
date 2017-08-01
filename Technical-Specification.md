@@ -34,6 +34,9 @@ a Gain or a "no" vote for one resulting in a loss (no Gain) yields a
 positive reward. A "no" vote for a proposal resulting in a Gain or a
 "yes" vote for one resulting in a loss results in a penalty.
 
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
+
+
 ### Voting Process
 
 **1. Deposit** First, a participant deposits tokens into a voting
@@ -290,8 +293,6 @@ Denied,* and *Executed*.
 
 -   **Executed:** a proposal that has been *Approved* and its actions
     are completed.
-
-[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
 
 
 ### Financial
