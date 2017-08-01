@@ -21,7 +21,7 @@ prognostications, because the presence of monetary risk and reward
 provides a great motivation for voters to become informed about their
 decisions. You can think of voting in Vega as similar to betting: you
 are forced to take risks and either earn rewards or suffer from
-penalties based on the outcome of the market. In essence, it's an
+penalties based on the outcome of the event. In essence, it's an
 incentive structure to promote greater performance of the fund and
 create opportunity for individual profit.
 
