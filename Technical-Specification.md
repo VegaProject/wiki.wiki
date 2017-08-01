@@ -4,8 +4,8 @@ Vega Technical Specification
 Table of Contents
 -----------------
 -   [Continuous Decision Rewards](#continuous-decision-rewards)
--   [Proposals](#proposals---decision-making-framework)
 -   [Shelling Points](#shelling-points)
+-   [Proposals](#proposals---decision-making-framework)
 -   [Tokens](#tokens)
 
 
