@@ -9,7 +9,7 @@ Table of Contents
     -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
     -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
     -   [Resistance Is Futile](#resistance-is-futile)
-    -   [Token](#the-vega-fund-token)
+    -   [Token](#vega-tokens)
 -   [Applications](#applications)
     -   [Information Marketplace](#information-marketplace)
     -   [Decision Marketplace](#decision-marketplace)
