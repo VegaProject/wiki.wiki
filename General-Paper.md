@@ -4,7 +4,7 @@ A Network Managed Autonomous Decision-Making Agent
 Table of Contents
 -----------------
 
--   [Synopsis]()
+-   [Overview]()
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
     -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
@@ -18,7 +18,7 @@ Table of Contents
     -   [An Autonomous CEO](#an-autonomous-ceo)
 -   [Conclusion](#conclusion)
 
-DISCLAIMER: This Vega White Paper is for information purposes only. The
+**DISCLAIMER:** This Vega White Paper is for information purposes only. The
 project does not guarantee the accuracy of or the conclusions reached in
 this white paper, and this white paper is provided “as is.” The Vega
 Project does not make and expressly disclaims all representations and
@@ -39,8 +39,10 @@ on this white paper or any of the content contained herein, including,
 without limitation, any loss of business, revenues, profits, data, use,
 goodwill or other intangible losses.
 
-The Vega Project
-================
+# Overview
+
+
+### The Vega Project
 
 The Vega Project (“Vega”) is an effort to create a generalizable system
 which enables coordinated action for a group of participants based on
@@ -68,8 +70,7 @@ group, all without any centralized control. Vega is an open-source
 platform, implementable in a variety of different settings and
 applications.
 
-The Vega Fund – Reinventing Investment Pooling
-----------------------------------------------
+### The Vega Fund – Reinventing Investment Pooling
 
 The initial application of Vega is the Vega Fund ("The Fund”): an
 actively crowd-managed, autonomous, and decentralized investment fund
@@ -267,8 +268,7 @@ in other funds focused on different asset classes, as well as in various
 additional applications beyond financial investing, potentially
 disrupting centralized approaches to management in a variety of fields.
 
-The Vega Fund – Tokens
-======================
+### The Vega Fund – Tokens
 
 Investors in the Vega Fund participate through ownership of one or more
 Vega Fund Tokens (VFT). VFT represent proportional access to the
@@ -290,8 +290,7 @@ directly to the autonomous Vega Token Ethereum Contract (the
 based on ERC-20 compatible MiniMe Token technology created by
 [Giveth](https://github.com/Giveth/minime).
 
-<span id="__DdeLink__1742_3142579092" class="anchor"></span>100% of the
-capital paid into the Vega Token Contract will be committed to the Fund.
+100% of the capital paid into the Vega Token Contract will be committed to the Fund.
 No capital paid into the Contract during the pre-sale or the initial
 token sale will be paid out to any developer or promoter in connection
 with the capital raise. This means initial developers intend to be
