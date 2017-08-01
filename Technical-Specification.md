@@ -65,8 +65,8 @@ Tt = Total Tokens = Ta + Td
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
-| Vote Multiple of Approved Tokens | Vm (Ta) = 1 ÷ \[(Ta) ÷ (Tt)\] |
-| Vote Multiple of Denied Tokens   | Vm (Td) = 1 ÷ \[(Td) ÷ (Tt)\] |
+| Vote Multiple of Approved Tokens | Vm (Ta) = 1 ÷ (Ta) ÷ (Tt) |
+| Vote Multiple of Denied Tokens   | Vm (Td) = 1 ÷ (Td) ÷ (Tt) |
 
 Cv = Current Value
 
@@ -91,15 +91,14 @@ Tr = Token Rewards (can be positive or negative)
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (ToApprove) = \[Tb\] \* \[Vm (Ta)\] \* \[ROD\] |
-| Token Rewards of "ToDeny" voter    | Tr (ToDeny) = \[Tb\] \* \[Vm (Td)\] \* \[ROD\]    |
+| Token Rewards of "ToApprove" voter | Tr (ToApprove) = (Tb) * (Vm (Ta)) * (ROD) |
+| Token Rewards of "ToDeny" voter    | Tr (ToDeny) = (Tb) * (Vm (Td)) * (ROD)    |
 
 Payout of tokens = tokens paid to a voting address
 
 New tokens minted = a number of tokens minted for a given rewards event.
 
-Payout of tokens = New tokens minted \* Tr (address) ÷ Σ \[Tr
-(address)\]
+Payout of tokens = New tokens minted = Tr (address) ÷ Σ [Tr(address)]
 
 ### Example of Continuous Decision Rewards
 
@@ -120,7 +119,7 @@ Pc = Proposal Cost = 3,500
 
 Pr = Proposal Return = 15,000 - 3,500 = 11,500
 
-ROD = (15,000 - 3,500) / 3,500 = 2.285714286 --- this is wrong and from here the example is bad.
+ROD = (15,000 - 3,500) / 3,500 =  3.285714286 --- this is wrong and from here the example is bad.
 
 Op = Outcome Positive = True
 
@@ -132,35 +131,25 @@ User B Tb = 5 = ToDeny
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (User A) = \[5\] \* \[1.093333334\] \* \[2.285714286\] = 12.4952..   |
-| Token Rewards of "ToDeny" voter    | Tr (User B) = \[5\] \* \[11.714285667\] \* \[2.285714286\] = 133.8776.. |
+| Token Rewards of "ToApprove" voter | Tr (User A) = \[5\] \* \[1.093333334\] \* \[3.285714286\] = 18  |
+| Token Rewards of "ToDeny" voter    | Tr (User B) = \[5\] \* \[11.714285667\] \* \[3.285714286\] = 192 |
 
 Because the outcome was positive, the voters in the "ToApprove" group
 will receive rewards, while the voters in the "ToDeny" group will
 receive penalties. Therefore using User A & B as the example, the
 following would be what each user would receive in token rewards:
 
-User A Tr = +12.4952
+User A Tr = +18
 
 User B Tr = -5
-
-While each user could have a greater balance than they used to vote
-(i.e., they could have more than 5 voting tokens each), let's assume for
-simplicity that each user used his or her total tokens to vote in this
-example. We can now calculate how many tokens User A & B will have after
-the fact at this current state in time:
-
-User A = 12.4952 Tokens Rewards
-
-User B = 0 Tokens Rewards
 
 You could imagine that the same calculations were performed in a
 scenario where there was a negative outcome of 11,500; in that scenario,
 the following would be the payout for User A & B:
 
-User A = 0 Tokens Rewards
+User A = -5 Tokens Rewards
 
-User B = 133.8776 Tokens Rewards
+User B = 192 Tokens Rewards
 
 Alternatively, if there was instead a positive return of 11,500, we can
 then calculate how many tokens will be paid out if there was a total of
@@ -169,12 +158,14 @@ this reward event 600,000 tokens will be minted for the purpose of
 issuing rewards. We would use the following calculation to find just how
 many tokens User A would realize:
 
-12.4952 / 150,000 = 0.000083301
+18 ÷ 150,000 = 0.00012
 
-0.000083301 \* 600,000 = 49.9808
+0.00012 * 600,000 = 72 New Vega Tokens
 
-49.9808 tokens would be given to User A
+72 tokens would be given to User A
 
+
+///////////////////////////////
 | Token Issuance Rate |
 |---------------------|
 | 3 VFT Per Block     |
