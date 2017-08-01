@@ -305,5 +305,3 @@ A group of co-workers at a company decide that their CEOs decisions could be bet
 _A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
 
 Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a compleatly decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority and single point of failure. In a sense you can think of Vega as this group that exsits both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical apprearance, however actually manifests itself in every societal structure and region of the population connected to the internet.
-
-© 2017 Vega
