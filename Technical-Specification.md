@@ -55,50 +55,50 @@ transferred by creating a withdrawal transaction.
 
 ### CDR Formula
 
-Vm = Vote Multiple
+V<sub>m</sub> = Vote Multiple
 
-Ta = Approved Tokens
+T<sub>a</sub> = Approved Tokens
 
-Td = Denied Tokens
+T<sub>d</sub> = Denied Tokens
 
-Tt = Total Tokens = Ta + Td
+T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
-| Vote Multiple of Approved Tokens | Vm (Ta) = 1 ÷ (Ta) ÷ (Tt) |
-| Vote Multiple of Denied Tokens   | Vm (Td) = 1 ÷ (Td) ÷ (Tt) |
+| Vote Multiple of Approved Tokens | V<sub>m</sub> (T<sub>a</sub>) = 1 ÷ (T<sub>a</sub>) ÷ (T<sub>t</sub>) |
+| Vote Multiple of Denied Tokens   | V<sub>m</sub> (T<sub>d</sub>) = 1 ÷ (T<sub>d</sub>) ÷ (T<sub>t</sub>) |
 
-Cv = Current Value
+C<sub>v</sub> = Current Value
 
-Pc = Proposal Cost
+P<sub>c</sub> = Proposal Cost
 
-Pr = Proposal Return = Cv - Pc
+P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
 
-ROD = Return On Decision = (Cv - Pc) ÷ Pc
+ROD = Return On Decision = (C<sub>v</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
 
-Op = Outcome Positive
+O<sub>p</sub> = Outcome Positive
 
-On = Outcome Negative
+O<sub>n</sub> = Outcome Negative
 
 | Description | Formula                                                      |
 |-------------|--------------------------------------------------------------|
-| Get Op      | `if (ROD > 0): return true; if (ROD == 0): return undefined` |
-| Get On      | `if (ROD < 0): return true; if (ROD == 0): return undefined` |
+| Outcome Positive | `if (ROD > 0): return true; if (ROD == 0): return undefined` |
+| Outcome Negative   | `if (ROD < 0): return true; if (ROD == 0): return undefined` |
 
-Tb = Token Balance
+T<sub>b</sub> = Token Balance
 
-Tr = Token Rewards (can be positive or negative)
+T<sub>r</sub> = Token Rewards (can be positive or negative)
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (ToApprove) = (Tb) * (Vm (Ta)) * (ROD) |
-| Token Rewards of "ToDeny" voter    | Tr (ToDeny) = (Tb) * (Vm (Td)) * (ROD)    |
+| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>a</sub>)) * (ROD) |
+| Token Rewards of "ToDeny" voter    | T<sub>r</sub> (ToDeny) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>d</sub>)) * (ROD)    |
 
 Payout of tokens = tokens paid to a voting address
 
 New tokens minted = a number of tokens minted for a given rewards event.
 
-Payout of tokens = New tokens minted = Tr (address) ÷ Σ [Tr(address)]
+Payout of tokens = New tokens minted = T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub>(address)]
 
 ### Example of Continuous Decision Rewards
 
