@@ -22,7 +22,7 @@ Table of Contents
 # Overview
 
 
-### The Vega Project - Disrupting The Hierarchical Governance Paradigm
+### The Vega Project – Disrupting The Hierarchical Governance Paradigm
 
 The Vega Project (“Vega”) is an effort to create a generalizable system
 which enables coordinated action for a group of participants based on
