@@ -248,7 +248,7 @@ in other funds focused on different asset classes, as well as in various
 additional applications beyond financial investing, potentially
 disrupting centralized approaches to management in a variety of fields.
 
-### The Vega Fund – Tokens
+### Vega Tokens
 
 Investors in the Vega Fund participate through ownership of one or more
 Vega Fund Tokens (VFT). VFT represent proportional access to the
