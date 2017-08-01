@@ -291,6 +291,9 @@ Denied,* and *Executed*.
 -   **Executed:** a proposal that has been *Approved* and its actions
     are completed.
 
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
+
+
 ### Financial
 
 Financial proposals are used to drive financial actions within Vega.
