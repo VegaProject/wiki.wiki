@@ -7,7 +7,7 @@ Table of Contents
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Continuous Decision Rewards](#continuous-decision-rewards)
-    -   [Proposals](#proposals)
+    -   [Proposals](t#proposals---decision-making-framework)
     -   [Shelling Points](#shelling-points)
     -   [Vega Token](#vega-token)
 -   [Applications]
@@ -127,16 +127,9 @@ New tokens minted = a number of tokens minted for a given rewards event.
 Payout of tokens = New tokens minted = T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub>(address)]
 
 
-## Proposals
 ## Proposals - Decision-Making Framework
 
-Vega Fund executes all actions through proposals. These actions might
-include the creation of a request to fund a project, a call for the sale
-of a token, or an appeal against a change to the current voting quorum.
-There are two categories of proposals: *Financial* and *Structural*.
-Because they are used to make different kinds of decisions, each
-proposal has different input fields. Proposals form a kind of
-decision-making framework that drives the action of Vega.
+Vega executes all actions through proposals. Proposals form a kind of decision-making framework that drives the action of Vega.
 
 ### Base Proposal Structure
 
@@ -176,41 +169,6 @@ Denied,* and *Executed*.
 
 -   **Executed:** a proposal that has been *Approved* and its actions
     are completed.
-
-
-### Financial
-
-Financial proposals are used to drive financial actions within Vega.
-They are intended to be simple and only impose a few types of data
-input. The reason for the simplicity of these proposals is the ability
-to generalize the framework so that more complex decisions can be made
-with other contracts. Generalization of these proposals is important.
-For example, an "Allocation" proposal could actually send tokens to an
-options contract, exchange contract, or token launch contract.
-
-**Allocation proposal** Allocation proposals send assets (tokens) held
-by Vega to another contract or address. This contract could be a token
-sale, prediction market, exchange, or lending contract for example.
-
-| Field    | Description                                                         | Data Type |
-|----------|---------------------------------------------------------------------|-----------|
-| Contract | The contract the tokens will be sent to.                            | `address` |
-| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
-| Amount   | The number of tokens to send.                                       | `uint`    |
-
-**Request proposal** Request proposals are used to allow other contracts
-or accounts to hire Vega. Tokens used in a request proposal give Vega
-the right to all of the features defined by their contract; however,
-Vega cannot spend them through an Allocation proposal. You can think of
-these proposals as almost the reverse of an Allocation proposal. They
-give Vega the right to manage tokens on behalf of another entity, in
-exchange for some kind of contract.
-
-| Field    | Description                                                         | Data Type |
-|----------|---------------------------------------------------------------------|-----------|
-| Contract | The contract the tokens will be sent to.                            | `address` |
-| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
-| Amount   | Defines a number of tokens to send.                                 | `uint`    |
 
 ### Structural
 
@@ -345,7 +303,8 @@ of the "Range" are penalized and a portion of their rewards are burned.
 
 
 
-
+/////////////////////////////////////////////////////////////////////////////////////
+# Applications of Vega
 
 
 
