@@ -35,11 +35,11 @@ The initial application of Vega is the Vega Fund ("The Fund”): an actively cro
 
 Participants in the Vega Fund choose to commit their capital to the Fund and, thereby, to delegate investment authority to the decentralized group decision-making rules. Each participant in the Fund benefits from: **(a)** global, 24/7 deal sourcing, providing access to investment opportunities which otherwise would not be available, **(b)** the collective wisdom of the group for due diligence (taking advantage of a worldwide knowledge base, as well as the combined research and analysis efforts of all the other participants, who have skin in the game and whose economic interests are well aligned), and **(c)** the diversification of risk, which results from the group’s pooling of capital and sharing in a wide variety of separate, independent investments.
 
-Each member of a Vega Fund shares in the investment returns of a Fund based upon the participant’s prorata share of the Fund’s total capital, as group investments increase the value of Vega Fund Tokens. Additionally, each participant can take advantage of the opportunity to earn additional incentive rewards in the form of Fund Tokens in exchange for active proposal-creation and voting participation, if such participation contributes to the group’s overall success. Fund Token rewards are further distributed to participants who provide relevant and accurate data on the performance of fund assets, based on reporting to a Fund's decentralized oracle database. Overall, Vega Fund software will have ample opporunity for return on investment, regardless of level of participation.
+Each member of a Vega Fund shares in the investment returns of a Fund based upon the participant’s prorata share of the Fund’s total capital, as group investments increase the value of Vega Fund Tokens. Additionally, each participant can take advantage of the opportunity to earn additional incentive rewards in the form of Fund Tokens in exchange for active proposal-creation and voting participation, if such participation contributes to the group’s overall success. Fund Token rewards are further distributed to participants who provide relevant and accurate data on the performance of fund assets, based on reporting to a Fund's decentralized oracle database. Overall, Vega Fund software will have ample opportunity for return on investment, regardless of the level of participation.
 
-### Vega Open - Expaning The Power of the Fund
+### Vega Open - Expanding The Power of the Fund
 
-[placeholder section]
+Vega Open is phase two of the Vega Fund, which is to implement an open end mutual fund that will be exclusively managed by the Vega Fund.
 
 
 ### Digital Democracy with Accountability and a Meritocracy Overlay
