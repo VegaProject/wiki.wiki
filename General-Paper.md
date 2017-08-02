@@ -24,63 +24,23 @@ Table of Contents
 
 ### The Vega Project – Disrupting The Hierarchical Governance Paradigm
 
-The Vega Project (“Vega”) is an effort to create a generalizable system
-which enables coordinated action for a group of participants based on
-the decentralized decisions of the individual participants who make up
-the group. At its core, Vega is a platform running on distributed ledger
-technology (aka blockchain) – essentially, database software running on
-the global, decentralized, and distributed Ethereum computing network.
-Using smart contracts, the Vega Project can: (a) enable any participant
-to introduce proposals to the group, (b) enable any participant to
-support and vote on proposals that have been made by other participants,
-and (c) track the impact of active participants’ decisions on the
-achievement of the group’s objectives over time. Through implementation
-of consensus rules and a carefully designed incentive structure, Vega
-enables individuals to apply swarm intelligence in the pursuit of their
-shared objectives, harnessing the wisdom of the crowd to make group
-decisions for the purpose of maximizing the benefits to the individual
-participants. Vega is essentially a system for effective digital
-democracy, which enables any group to manage itself strictly through the
-consensus of individual actors, provided only that the group is able to
-establish shared objectives that are clearly and unambiguously defined;
-precise metrics for assessing the group’s performance in achieving its
-objectives; and effective incentive structures that properly align the
-interests of individual participants with the shared interests of the
-group, all without any centralized control. Vega is an open-source
-platform, implementable in a variety of different settings and
-applications.
+The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up
+the group. At its core, Vega is a platform running on distributed ledger technology (aka blockchain) – essentially, database software running on global, decentralized computing networks such as Ethereum, EOS, Tezos and Roostock. 
+
+Using smart contracts, the Vega Project can: **(a)** enable any participant to introduce proposals to the group, **(b)** enable any participant to support and vote on proposals that have been made by other participants, and **(c)** track the impact of active participants’ decisions on the achievement of the group’s objectives over time. Through the implementation of consensus rules and a carefully designed incentive structure, Vega enables individuals to apply swarm intelligence in the pursuit of their shared objectives, harnessing the wisdom of the crowd to make group decisions for the purpose of maximizing the benefits to the individual participants. Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives that are clearly and unambiguously defined; precise metrics for assessing the group’s performance in achieving its objectives; and effective incentive structures that properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
 
 ### The Vega Fund – Reinventing Investment Pooling
 
-The initial application of Vega is the Vega Fund ("The Fund”): an
-actively crowd-managed, autonomous, and decentralized investment fund
-focused on investments exclusively in the crypto/blockchain asset class.
-The Vega Fund is Vega Project-based software that enables individual
-participants to commit capital (initially in the form of Ether – ETH)
-into a shared capital pool, which will then be held as an Ethereum smart
-contract. Capital committed to the Vega Fund will be invested in various
-on-chain assets, such as cryptocurrencies and other blockchain-based
-tokens issued by third parties, with all investment decisions being
-based upon the independent voting of participants in the Fund. The Vega
-Fund software embodies a set of transaction protocols, group
-decision-making rules, and incentive structures which, all combined,
-create a platform for effective pooling of investments. This enables
-individual investors to achieve superior investment returns on capital
-invested in the blockchain asset class, an asset class which is
-currently very difficult for individual investors to access
-successfully.
+The initial application of Vega is the Vega Fund ("The Fund”): an actively crowd-managed, autonomous, and decentralized investment fund focused on investments exclusively in the crypto/blockchain asset class. The Vega Fund is Vega Project-based software that enables individual participants to commit capital (initially in the form of Ether – ETH) into a shared capital pool, which will then be held as an Ethereum smart contract. Capital committed to the Vega Fund will be invested in various on-chain assets, such as cryptocurrencies and other blockchain-based tokens issued by third parties, with all investment decisions being based upon the independent voting of participants in the Fund. The Vega Fund software embodies a set of transaction protocols, group decision-making rules, and incentive structures which, all combined, create a system for effective pooling of investments. This enables individual investors to achieve superior investment returns on capital invested in the blockchain asset class, an asset class which is currently very difficult for individual investors to access successfully.
 
-Participants in the Vega Fund choose to commit their capital to the Fund
-and, thereby, to delegate investment authority to the decentralized
-group decision-making rules. Each participant in the Fund benefits from:
-(a) global, 24/7 deal sourcing, providing access to investment
-opportunities which otherwise would not be available, (b) the collective
-wisdom of the group for due diligence (taking advantage of a worldwide
-knowledge base, as well as the combined research and analysis efforts of
-all the other participants, who have skin in the game and whose economic
-interests are well aligned), and (c) the diversification of risk, which
-results from the group’s pooling of capital and sharing in a wide
-variety of separate, independent investments.
+Participants in the Vega Fund choose to commit their capital to the Fund and, thereby, to delegate investment authority to the decentralized group decision-making rules. Each participant in the Fund benefits from: **(a)** global, 24/7 deal sourcing, providing access to investment opportunities which otherwise would not be available, **(b)** the collective wisdom of the group for due diligence (taking advantage of a worldwide knowledge base, as well as the combined research and analysis efforts of all the other participants, who have skin in the game and whose economic interests are well aligned), and **(c)** the diversification of risk, which results from the group’s pooling of capital and sharing in a wide variety of separate, independent investments.
+
+Each member of a Vega Fund shares in the investment returns of a Fund based upon the participant’s prorata share of the Fund’s total capital, as group investments increase the value of Vega Fund Tokens. Additionally, each participant can take advantage of the opportunity to earn additional incentive rewards in the form of Fund Tokens in exchange for active proposal-creation and voting participation, if such participation contributes to the group’s overall success. Fund Token rewards are further distributed to participants who provide relevant and accurate data on the performance of fund assets, based on reporting to a Fund's decentralized oracle database. Overall, Vega Fund software will have ample opporunity for return on investment, regardless of level of participation.
+
+### Vega Open - Expaning The Power of the Fund
+
+[placeholder section]
+
 
 ### Digital Democracy with Accountability and a Meritocracy Overlay
 
@@ -93,14 +53,14 @@ contributes to the group’s overall success. Participants are not
 required to be active. However, incentive rewards are available to
 active participants, based upon three types of contributions:
 
-(a) the creation of investment proposals (which are made available to
+**(a)** the creation of investment proposals (which are made available to
 the group), for which participants earn rewards and penalties based upon
 each proposal's actual returns;
 
-(b) participation in votes on investment proposals, also with incentive
+**(b)** participation in votes on investment proposals, also with incentive
 rewards and penalties based on each proposal's returns;
 
-(c) the provision of performance-tracking services rendered to the group
+**(c)** the provision of performance-tracking services rendered to the group
 in the form of data reporting on the Fund's assets, rewarded through
 payment for these services.
 
@@ -175,11 +135,11 @@ the average values reported by all the oracles). \[See “SchellingCoin: A
 Minimal-Trust Universal Data Feed”, Vitalik Buterin, March 28, 2014.\]
 
 The incentive structure embodied in the Vega Fund contract encourages
-participants: (a) to search actively for attractive investment
-opportunities and to make those opportunities available to the Fund; (b)
+participants: **(a)** to search actively for attractive investment
+opportunities and to make those opportunities available to the Fund; **(b)**
 to perform independent research and analysis which contributes to the
 collective wisdom of the group, enabling the Fund to make wise
-investment decisions which benefit all the participants jointly; and (c)
+investment decisions which benefit all the participants jointly; and **(c)**
 to collect, validate, and record valuation data so that the Fund can
 accurately measure its overall performance and the return-on-decision
 over time for each decision-action of each active participant, improving
