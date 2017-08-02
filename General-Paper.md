@@ -7,7 +7,7 @@ Table of Contents
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Continuous Decision Rewards](#continuous-decision-rewards)
-    -   [Metrics](#metrics)
+    -   [Proposals](#proposals)
     -   [Shelling Points](#shelling-points)
     -   [Vega Token](#vega-token)
 -   [Applications]
@@ -125,6 +125,146 @@ Payout of tokens = tokens paid to a voting address
 New tokens minted = a number of tokens minted for a given rewards event.
 
 Payout of tokens = New tokens minted = T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub>(address)]
+
+
+## Proposals
+## Proposals - Decision-Making Framework
+
+Vega Fund executes all actions through proposals. These actions might
+include the creation of a request to fund a project, a call for the sale
+of a token, or an appeal against a change to the current voting quorum.
+There are two categories of proposals: *Financial* and *Structural*.
+Because they are used to make different kinds of decisions, each
+proposal has different input fields. Proposals form a kind of
+decision-making framework that drives the action of Vega.
+
+### Base Proposal Structure
+
+All proposal types share certain essential elements. This means that
+every core proposal will include a name, a description, and a duration.
+The duration of any core proposal is its pending state, which must last
+for a minimum of 7 days, or a maximum of 30 days (calculated in blocks).
+The minimum duration exists so that if a bad actor creates a malicious
+proposal, participants have enough time to deny the proposal before it
+causes a problem. Conversely, decisions should be made reasonably
+swiftly, so the maximum duration of 30 days is imposed.
+
+| Field       | Description                                                                                                               | Data Type |
+|-------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
+| Name        | A way to identify the title of the offer.                                                                                 | `bytes32` |
+| Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
+| Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
+
+### Proposal States
+
+Proposals have five possible states: *Pending, Failed, Approved,
+Denied,* and *Executed*.
+
+[![Offer_Tree](https://image.ibb.co/fwPJsv/Offer_Tree.png)]()
+
+-   **Pending:** a proposal that has not yet reached its expiration, and
+    therefore has yet to be processed.
+
+-   **Failed:** a proposal that has not received enough tokens to reach
+    the minimum quorum.
+
+-   **Approved:** a proposal that has met the quorum and received more
+    positive votes than negative, but has not yet been executed.
+
+-   **Denied:** a proposal that has met the quorum and received more
+    negative votes than positive, and therefore will not be executed.
+
+-   **Executed:** a proposal that has been *Approved* and its actions
+    are completed.
+
+
+### Financial
+
+Financial proposals are used to drive financial actions within Vega.
+They are intended to be simple and only impose a few types of data
+input. The reason for the simplicity of these proposals is the ability
+to generalize the framework so that more complex decisions can be made
+with other contracts. Generalization of these proposals is important.
+For example, an "Allocation" proposal could actually send tokens to an
+options contract, exchange contract, or token launch contract.
+
+**Allocation proposal** Allocation proposals send assets (tokens) held
+by Vega to another contract or address. This contract could be a token
+sale, prediction market, exchange, or lending contract for example.
+
+| Field    | Description                                                         | Data Type |
+|----------|---------------------------------------------------------------------|-----------|
+| Contract | The contract the tokens will be sent to.                            | `address` |
+| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
+| Amount   | The number of tokens to send.                                       | `uint`    |
+
+**Request proposal** Request proposals are used to allow other contracts
+or accounts to hire Vega. Tokens used in a request proposal give Vega
+the right to all of the features defined by their contract; however,
+Vega cannot spend them through an Allocation proposal. You can think of
+these proposals as almost the reverse of an Allocation proposal. They
+give Vega the right to manage tokens on behalf of another entity, in
+exchange for some kind of contract.
+
+| Field    | Description                                                         | Data Type |
+|----------|---------------------------------------------------------------------|-----------|
+| Contract | The contract the tokens will be sent to.                            | `address` |
+| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
+| Amount   | Defines a number of tokens to send.                                 | `uint`    |
+
+### Structural
+
+Structural proposals are used to redefine and improve the structure of
+the Vega Fund. These proposals are used to make decisions regarding
+topics such as internal governance mechanisms, voting quorums, fees,
+inflation, metrics, etc. It is important to allow for structural change,
+given that launched code is permanent; therefore, there must be
+predefined proposals to allow for this change. For example: in a
+situation where the initially established metric is the average of
+Bitcoin and Ether, and perhaps Bitcoin is suddenly no longer a viable
+currency, the metric can be changed to reflect the new market situation
+accurately.
+
+**Metric proposal** Metric proposals are used to establish the desired
+outcome of the group (the objective).
+
+| Field  | Description             | Data Type |
+|--------|-------------------------|-----------|
+| Metric | Defines the new metric. | `bytes32` |
+
+**Rewards proposal** Rewards proposals are used to establish rules
+around incentive rewards.
+
+| Field                   | Description                                                                       | Data Type |
+|-------------------------|-----------------------------------------------------------------------------------|-----------|
+| Event                   | Sets when and how often decision reward events take place based on a block count. | `uint`    |
+| Reporting               | Sets the total available fee for all reporters during an event.                   | `uint`    |
+| Vesting Event           | Defines how often a vesting event occurs.                                         | `uint`    |
+| Vesting                 | Sets the vesting percentage that occurs at each event.                            | `uint`    |
+| Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal.          | `uint`    |
+
+**Quorum proposal** Quorum proposals are used to establish the minimum
+amount of tokens needed to execute an offer.
+
+| Field  | Description             | Data Type |
+|--------|-------------------------|-----------|
+| Quorum | Defines the new quorum. | `uint`    |
+
+**Deposit proposal** Deposit proposals establish the required deposit
+amount for a core proposal to be created.
+
+| Field   | Description                     | Data Type |
+|---------|---------------------------------|-----------|
+| Deposit | Defines the new deposit amount. | `uint`    |
+
+**Finders Fee proposal** Finders Fee proposals establish the reward a
+finder should receive for a proposal that is approved.
+
+| Field    | Description                                                  | Data Type |
+|----------|--------------------------------------------------------------|-----------|
+| Fee      | Defines the new finders fee.                                 | `uint`    |
+| Multiple | Defines the new multiple from the initial creator's deposit. | `uint`    |
+
 
 
 ## Shelling Points
