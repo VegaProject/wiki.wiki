@@ -11,6 +11,10 @@ Table of Contents
     -   [Shelling Points](#shelling-points)
     -   [Vega Token](#vega-token)
 -   [Applications]
+    -   [Decentralized Fund Manager]
+    -   [Futarchy Governance]
+    -   [An Autonomous CEO]
+    -   [DPOS Voting System]
     -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
     -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
     -   [Resistance Is Futile](#resistance-is-futile)
@@ -183,14 +187,14 @@ Bitcoin and Ether, and perhaps Bitcoin is suddenly no longer a viable
 currency, the metric can be changed to reflect the new market situation
 accurately.
 
-**Metric proposal** Metric proposals are used to establish the desired
+**Metric proposal:** Metric proposals are used to establish the desired
 outcome of the group (the objective).
 
 | Field  | Description             | Data Type |
 |--------|-------------------------|-----------|
 | Metric | Defines the new metric. | `bytes32` |
 
-**Rewards proposal** Rewards proposals are used to establish rules
+**Rewards proposal:** Rewards proposals are used to establish rules
 around incentive rewards.
 
 | Field                   | Description                                                                       | Data Type |
