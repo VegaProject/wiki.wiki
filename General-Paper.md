@@ -226,9 +226,7 @@ markets.
 All purchases of VFT in both the pre-sale and the initial token launch
 will be made by transfer of Ethereum tokens (ETH) from each investor
 directly to the autonomous Vega Token Ethereum Contract (the
-“Contract”), the same contract which will then issue all VFT. Tokens are
-based on ERC-20 compatible MiniMe Token technology created by
-[Giveth](https://github.com/Giveth/minime).
+“Contract”), the same contract which will then issue all VFT.
 
 100% of the capital paid into the Vega Token Contract will be committed to the Fund.
 No capital paid into the Contract during the pre-sale or the initial
