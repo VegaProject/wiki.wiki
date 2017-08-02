@@ -35,9 +35,96 @@ the group. At its core, Vega is a platform running on distributed ledger technol
 Using smart contracts, the Vega Project can: **(a)** enable any participant to introduce proposals to the group, **(b)** enable any participant to support and vote on proposals that have been made by other participants, and **(c)** track the impact of active participants’ decisions on the achievement of the group’s objectives over time. Through the implementation of consensus rules and a carefully designed incentive structure, Vega enables individuals to apply swarm intelligence in the pursuit of their shared objectives, harnessing the wisdom of the crowd to make group decisions for the purpose of maximizing the benefits to the individual participants. Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives that are clearly and unambiguously defined; precise metrics for assessing the group’s performance in achieving its objectives; and effective incentive structures that properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
 
 
+## Continuous Decision Rewards
+
+Active participants are rewarded through the process of "Continuous
+Decision Rewards." This is how Vega is able to create a democratic
+voting structure that holds participants accountable for decisions made
+over time. This creates a decision model that will tend to perform
+better than group deliberations, opinion polls, and expert
+prognostications because the presence of monetary risk and reward
+provides a great motivation for voters to become informed about their
+decisions. You can think of voting in Vega as similar to betting: you
+are forced to take risks and either earn rewards or suffer from
+penalties based on the outcome of the event. In essence, it's an
+incentive structure to promote greater performance of the fund and
+create opportunity for individual profit.
+
+The following diagram illustrates the simple mechanism through which
+Continuous Decision Rewards are determined. Market "Gain" is the
+potential or actual profitability of a proposal within the fund over a
+given period (yet to be determined), **regardless of whether the
+proposal was executed or not**. A "yes" vote for a proposal resulting in
+a Gain or a "no" vote for one resulting in a loss (no Gain) yields a
+positive reward. A "no" vote for a proposal resulting in a Gain or a
+"yes" vote for one resulting in a loss results in a penalty.
 
 
+[![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
 
+
+### Voting Process
+
+**1. Deposit** First, a participant deposits tokens into a voting
+contract. `deposit(uint _tokens)`
+
+**2. Vote** Once tokens are deposited, a participant may vote for or
+against any pending offer by proving the ID of the offer, with how many
+tokens allocated, the position of support and a hash used to make the
+voting blind.
+`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+**3. Withdrawal** If a participant wishes to collect the tokens
+deposited and any tokens gained from a Decision, Rewards can be
+transferred by creating a withdrawal transaction.
+`withdrawal(address _who, uint _tokens)`
+
+### Formulas
+
+V<sub>m</sub> = Vote Multiple
+
+T<sub>a</sub> = Approved Tokens
+
+T<sub>d</sub> = Denied Tokens
+
+T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
+
+| Description                      | Formula                       |
+|----------------------------------|-------------------------------|
+| Vote Multiple of Approved Tokens | V<sub>m</sub> (T<sub>a</sub>) = 1 ÷ (T<sub>a</sub>) ÷ (T<sub>t</sub>) |
+| Vote Multiple of Denied Tokens   | V<sub>m</sub> (T<sub>d</sub>) = 1 ÷ (T<sub>d</sub>) ÷ (T<sub>t</sub>) |
+
+C<sub>v</sub> = Current Value
+
+P<sub>c</sub> = Proposal Cost
+
+P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
+
+ROD = Return On Decision = (C<sub>v</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
+
+O<sub>p</sub> = Outcome Positive
+
+O<sub>n</sub> = Outcome Negative
+
+| Description | Formula                                                      |
+|-------------|--------------------------------------------------------------|
+| Outcome Positive | `if (ROD > 0): return true; if (ROD == 0): return undefined` |
+| Outcome Negative   | `if (ROD < 0): return true; if (ROD == 0): return undefined` |
+
+T<sub>b</sub> = Token Balance
+
+T<sub>r</sub> = Token Rewards (can be positive or negative)
+
+| Description                        | Formula                                           |
+|------------------------------------|---------------------------------------------------|
+| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>a</sub>)) * (ROD) |
+| Token Rewards of "ToDeny" voter    | T<sub>r</sub> (ToDeny) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>d</sub>)) * (ROD)    |
+
+Payout of tokens = tokens paid to a voting address
+
+New tokens minted = a number of tokens minted for a given rewards event.
+
+Payout of tokens = New tokens minted = T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub>(address)]
 
 
 
