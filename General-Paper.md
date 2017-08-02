@@ -34,6 +34,37 @@ the group. At its core, Vega is a platform running on distributed ledger technol
 
 Using smart contracts, the Vega Project can: **(a)** enable any participant to introduce proposals to the group, **(b)** enable any participant to support and vote on proposals that have been made by other participants, and **(c)** track the impact of active participants’ decisions on the achievement of the group’s objectives over time. Through the implementation of consensus rules and a carefully designed incentive structure, Vega enables individuals to apply swarm intelligence in the pursuit of their shared objectives, harnessing the wisdom of the crowd to make group decisions for the purpose of maximizing the benefits to the individual participants. Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives that are clearly and unambiguously defined; precise metrics for assessing the group’s performance in achieving its objectives; and effective incentive structures that properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### The Vega Fund – Reinventing Investment Pooling
 
 The initial application of Vega is the Vega Fund ("The Fund”): an actively crowd-managed, autonomous, and decentralized investment fund focused on investments exclusively in the crypto/blockchain asset class. The Vega Fund is Vega Project-based software that enables individual participants to commit capital (initially in the form of Ether – ETH) into a shared capital pool, which will then be held as an Ethereum smart contract. Capital committed to the Vega Fund will be invested in various on-chain assets, such as cryptocurrencies and other blockchain-based tokens issued by third parties, with all investment decisions being based upon the independent voting of participants in the Fund. The Vega Fund software embodies a set of transaction protocols, group decision-making rules, and incentive structures which, all combined, create a system for effective pooling of investments. This enables individual investors to achieve superior investment returns on capital invested in the blockchain asset class, an asset class which is currently very difficult for individual investors to access successfully.
