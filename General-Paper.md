@@ -7,7 +7,7 @@ Table of Contents
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Continuous Decision Rewards](#continuous-decision-rewards)
-    -   [Proposals](t#proposals---decision-making-framework)
+    -   [Proposals](#proposals---decision-making-framework)
     -   [Shelling Points](#shelling-points)
     -   [Vega Token](#vega-token)
 -   [Applications]
