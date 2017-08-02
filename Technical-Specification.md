@@ -1,5 +1,4 @@
-Vega Technical Specification
-==================================================
+# Vega Technical Specification
 
 Table of Contents
 -----------------
@@ -9,15 +8,14 @@ Table of Contents
 -   [Tokens](#tokens)
 
 
-Continuous Decision Rewards
----------------------------
+## Continuous Decision Rewards
 
 Active participants are rewarded through the process of "Continuous
 Decision Rewards." This is how Vega is able to create a democratic
 voting structure that holds participants accountable for decisions made
 over time. This creates a decision model that will tend to perform
 better than group deliberations, opinion polls, and expert
-prognostications, because the presence of monetary risk and reward
+prognostications because the presence of monetary risk and reward
 provides a great motivation for voters to become informed about their
 decisions. You can think of voting in Vega as similar to betting: you
 are forced to take risks and either earn rewards or suffer from
@@ -33,6 +31,7 @@ proposal was executed or not**. A "yes" vote for a proposal resulting in
 a Gain or a "no" vote for one resulting in a loss (no Gain) yields a
 positive reward. A "no" vote for a proposal resulting in a Gain or a
 "yes" vote for one resulting in a loss results in a penalty.
+
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
 
@@ -53,7 +52,7 @@ deposited and any tokens gained from a Decision, Rewards can be
 transferred by creating a withdrawal transaction.
 `withdrawal(address _who, uint _tokens)`
 
-### CDR Formula
+### Formulas
 
 V<sub>m</sub> = Vote Multiple
 
@@ -164,15 +163,7 @@ many tokens User A would realize:
 
 72 tokens would be given to User A
 
-
-///////////////////////////////
-
-| Token Issuance Rate |
-|---------------------|
-| 3 VFT Per Block     |
-
-Shelling Points
-------------------------------------------------------
+## Shelling Points
 
 Schelling points, sometimes called "focal points" in game theory,
 describe a solution for multiple actors to find a common point when
@@ -232,8 +223,7 @@ of the "Range" are penalized and a portion of their rewards are burned.
 -   Rewards are proportionally distributed to the participants in the
     reporting process based on how much each address deposited.
 
-Proposals - Decision-Making Framework
--------------------------------------
+## Proposals - Decision-Making Framework
 
 Vega Fund executes all actions through proposals. These actions might
 include the creation of a request to fund a project, a call for the sale
@@ -371,8 +361,7 @@ finder should receive for a proposal that is approved.
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint`    |
 
 
-Tokens
--------------------------------------
+## Tokens
 
 | Category | Monetary Policy |
 | ------------- | ------------- |
