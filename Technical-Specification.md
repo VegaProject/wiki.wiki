@@ -131,8 +131,8 @@ User B Tb = 5 = ToDeny
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (User A) = \[5\] \* \[1.093333334\] \* \[3.285714286\] = 18  |
-| Token Rewards of "ToDeny" voter    | Tr (User B) = \[5\] \* \[11.714285667\] \* \[3.285714286\] = 192 |
+| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (3.285714286) = 18  |
+| Token Rewards of "ToDeny" voter    | Tr (User B) = (5) * (11.714285667)* (3.285714286) = 192 |
 
 Because the outcome was positive, the voters in the "ToApprove" group
 will receive rewards, while the voters in the "ToDeny" group will
@@ -166,6 +166,7 @@ many tokens User A would realize:
 
 
 ///////////////////////////////
+
 | Token Issuance Rate |
 |---------------------|
 | 3 VFT Per Block     |
