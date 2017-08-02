@@ -27,7 +27,7 @@ Table of Contents
 # Overview
 
 
-### The Vega Project – Disrupting The Hierarchical Governance Paradigm
+## The Vega Project – Disrupting The Hierarchical Governance Paradigm
 
 The Vega Project (“Vega”) is an effort to create a generalizable system which enables coordinated action for a group of participants based on the decentralized decisions of the individual participants who make up
 the group. At its core, Vega is a platform running on distributed ledger technology (aka blockchain) – essentially, database software running on global, decentralized computing networks such as Ethereum, EOS, Tezos and Roostock. 
