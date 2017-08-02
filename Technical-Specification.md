@@ -198,12 +198,6 @@ without using a centralized oracle system. This design is highlighted in
 a blog post by Vitalik Buterin in 2014, describing a decentralized
 oracle system.
 
-| Range                            |
-|----------------------------------|
-| 25th - 75th Percentile           |
-| Value                            |
-| Average of all reports in range. |
-
 ### Reporting Process
 
 **1.** Reporters submit a hash for a given value of a proposal during
