@@ -6,7 +6,11 @@ Table of Contents
 
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
-    -   [Continuos Decision Rewards]
+    -   [Continuous Decision Rewards](#continuous-decision-rewards)
+    -   [Metrics](#metrics)
+    -   [Shelling Points](#shelling-points)
+    -   [Vega Token](#vega-token)
+-   [Applications]
     -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
     -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
     -   [Resistance Is Futile](#resistance-is-futile)
