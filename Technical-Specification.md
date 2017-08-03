@@ -42,62 +42,86 @@ positive reward. A "no" vote for a proposal resulting in a Gain or a
 contract. `deposit(uint _tokens)`
 
 **2. Vote** Once tokens are deposited, a participant may vote for or
-against any pending offer by proving the ID of the offer, with how many
-tokens allocated, the position of support and a hash used to make the
+against any pending offer by proving the Id of the offer, the amount of
+tokens to allocate, the position of support and a hash used to make the
 voting blind.
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
 
-**3. Withdrawal** If a participant wishes to collect the tokens
-deposited and any tokens gained from a Decision, Rewards can be
-transferred by creating a withdrawal transaction.
+**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC20 standard functions.
 `withdrawal(address _who, uint _tokens)`
+
+The design choice behind forcing token holders to deposit tokens in order to vote is there so voters while subject to the possibility of rewards are also exposed to the risk of penalties based on the performance of their decisions. This follows the same idea of the Casper implementation of Proof Of Stake in that it is important for a system to have the ability to penalize bad behavior. 
+
+Vega uses a cumulative voting procedure. It's important to have cumulative voting because it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders by reducing the voting power of any single token holder. 
+
 
 ### Formulas
 
-V<sub>m</sub> = Vote Multiple
+- V<sub>m</sub> = Vote Multiple
 
-T<sub>a</sub> = Approved Tokens
+- T<sub>a</sub> = Approved Tokens
 
-T<sub>d</sub> = Denied Tokens
+- T<sub>d</sub> = Denied Tokens
 
-T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
+- T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
 | Vote Multiple of Approved Tokens | V<sub>m</sub> (T<sub>a</sub>) = 1 ÷ (T<sub>a</sub>) ÷ (T<sub>t</sub>) |
 | Vote Multiple of Denied Tokens   | V<sub>m</sub> (T<sub>d</sub>) = 1 ÷ (T<sub>d</sub>) ÷ (T<sub>t</sub>) |
 
-C<sub>v</sub> = Current Value
+- C<sub>v</sub> = Current Value
 
-P<sub>c</sub> = Proposal Cost
+- P<sub>c</sub> = Proposal Cost
 
-P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
+- P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
 
-ROD = Return On Decision = (C<sub>v</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
+- ROD = Return On Decision = (C<sub>v</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
 
-O<sub>p</sub> = Outcome Positive
+- O<sub>p</sub> = Outcome Positive (`true`)
 
-O<sub>n</sub> = Outcome Negative
+- O<sub>n</sub> = Outcome Negative (`false`)
+
+- O<sub>u</sub> = Outcome Undefined (`undefined`)
 
 | Description | Formula                                                      |
 |-------------|--------------------------------------------------------------|
-| Outcome Positive | `if (ROD > 0): return true; if (ROD == 0): return undefined` |
-| Outcome Negative   | `if (ROD < 0): return true; if (ROD == 0): return undefined` |
+| Outcome Positive | `if (ROD > 0): return true;` |
+| Outcome Negative | `if (ROD < 0): return false;` |
+| Outcome Undefined  | `if (ROD == 0): return undefined; else: return undefined` |
 
-T<sub>b</sub> = Token Balance
+- T<sub>v</sub> = Tokens Voted
 
-T<sub>r</sub> = Token Rewards (can be positive or negative)
+- T<sub>r</sub> = Token Rewards (can be positive or negative)
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>a</sub>)) * (ROD) |
-| Token Rewards of "ToDeny" voter    | T<sub>r</sub> (ToDeny) = (T<sub>b</sub>) * (V<sub>m</sub> (T<sub>d</sub>)) * (ROD)    |
+| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = (T<sub>v</sub>) * (V<sub>m</sub> (T<sub>a</sub>)) * (ROD) |
+| Token Rewards of "ToDeny" voter    | T<sub>r</sub> (ToDeny) = (T<sub>v</sub>) * (V<sub>m</sub> (T<sub>d</sub>)) * (ROD)    |
 
-Payout of tokens = tokens paid to a voting address
+Every voting address has two records of Token Rewards, one tracks the amount of positive rewards and the second tracks the amount of negative token rewards. The reason for this is because Token Rewards are not the amount of Vega Tokens that a participant will receive, Token Rewards are a measurement of performance that is used to calculate the amount of Vega Tokens a user will receive during a Rewards Event. The following formulas will illustrate how Token Rewards are converted to Vega Tokens.
 
-New tokens minted = a number of tokens minted for a given rewards event.
+- (address) = "of a given address"
 
-Payout of tokens = New tokens minted = T<sub>r</sub> (address) ÷ Σ [T<sub>r</sub>(address)]
+- PT<sub>r</sub> = Positive Token Rewards
+
+- NT<sub>r</sub> = Negative Token Rewards
+
+- Positive Payout Percentage = PT<sub>r</sub> (address) ÷ Σ PT<sub>r</sub> (address)
+
+- Negative Payout Percentage = NT<sub>r</sub> (address) ÷ Σ NT<sub>r</sub> (address)
+
+
+
+At a given Rewards Event there is a specific amount of Vega Tokens that will be newly issued to voters. This amount of tokens will be both used as a way to reward and penalize token holders for their current state of voting performance. For example, let's say that 100,000 new Vega Tokens will be given to voters during X Reward Event. If Σ PT<sub>r</sub> (address) = 500,000 and Σ NT<sub>r</sub> (address) = 100,000, then we can say that of the 100,000 new Vega Tokens 1 / 5 of them, 20,000 of them will be used as penalties and 80,000 will be used as rewards. For an individual voter the following would express how many tokens they will receive and how many tokens they would lose.
+
+- New Tokens Received = Positive Payout Percentage (address) * 80,000
+- Deposit Tokens Burned = Negative Payout Percentage (address) * 20,000
+
+If instead the total positive rewards equaled 100,000 and the total negative rewards equaled 500,000 then 80,000 of the 100,000 new Vega Tokens would be used as penalties and 20,000 of the tokens would be used for positive rewards.
+
+- New Tokens Received = Positive Payout Percentage (address) * 20,000
+- Deposit Tokens Burned = Negative Payout Percentage (address) * 80,000
 
 ### Example of Continuous Decision Rewards
 
@@ -124,9 +148,9 @@ Op = Outcome Positive = True
 
 On = Outcome Negative = False
 
-User A Tb = 5 = ToApprove
+User A Tv = 5 = ToApprove
 
-User B Tb = 5 = ToDeny
+User B Tv = 5 = ToDeny
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
