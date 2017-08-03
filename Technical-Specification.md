@@ -111,18 +111,6 @@ Every voting address has two records of Token Rewards, one tracks the amount of 
 
 - Negative Payout Percentage = NT<sub>r</sub> (address) ÷ Σ NT<sub>r</sub> (address)
 
-
-
-At a given Rewards Event there is a specific amount of Vega Tokens that will be newly issued to voters. This amount of tokens will be both used as a way to reward and penalize token holders for their current state of voting performance. For example, let's say that 100,000 new Vega Tokens will be given to voters during X Reward Event. If Σ PT<sub>r</sub> (address) = 500,000 and Σ NT<sub>r</sub> (address) = 100,000, then we can say that of the 100,000 new Vega Tokens 1 / 5 of them, 20,000 of them will be used as penalties and 80,000 will be used as rewards. For an individual voter the following would express how many tokens they will receive and how many tokens they would lose.
-
-- New Tokens Received = Positive Payout Percentage (address) * 80,000
-- Deposit Tokens Burned = Negative Payout Percentage (address) * 20,000
-
-If instead the total positive rewards equaled 100,000 and the total negative rewards equaled 500,000 then 80,000 of the 100,000 new Vega Tokens would be used as penalties and 20,000 of the tokens would be used for positive rewards.
-
-- New Tokens Received = Positive Payout Percentage (address) * 20,000
-- Deposit Tokens Burned = Negative Payout Percentage (address) * 80,000
-
 ### Example of Continuous Decision Rewards
 
 Ta = Approved Tokens = 75
@@ -142,7 +130,7 @@ Pc = Proposal Cost = 3,500
 
 Pr = Proposal Return = 15,000 - 3,500 = 11,500
 
-ROD = (15,000 - 3,500) / 3,500 =  3.285714286 --- this is wrong and from here the example is bad.
+ROD = (15,000 - 3,500) / 3,500 =  3.285714286
 
 Op = Outcome Positive = True
 
@@ -154,37 +142,71 @@ User B Tv = 5 = ToDeny
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (3.285714286) = 18  |
-| Token Rewards of "ToDeny" voter    | Tr (User B) = (5) * (11.714285667)* (3.285714286) = 192 |
-
+| Token Rewards of "toApprove" voter | Tr (User A) = (5) * (1.093333334) * (3.285714286) = 18  |
+| Token Rewards of "toDeny" voter    | Tr (User B) = (5) * (11.714285667)* (3.285714286) = 192 |
+| Token Risks of "toApprove" voter   | risk = 5                                                |
+| Token Risks of "ToDeny" voter      | risk = 5                                                |
 Because the outcome was positive, the voters in the "ToApprove" group
 will receive rewards, while the voters in the "ToDeny" group will
-receive penalties. Therefore using User A & B as the example, the
-following would be what each user would receive in token rewards:
+realize their risk. Therefore using User A & B as the example, the
+following would be what each user would receive in token rewards or realize in token risks:
 
 User A Tr = +18
 
-User B Tr = -5
+User B Tr = risk = 5
+
+Note that risk is always directly linked to the number of tokens that a voter has staked on a decision while token rewards are a dynamic value proportional to the "dilution" of the voter base in agreement with the decision. In other words an actor should be rewarded more for being correct in the minority than being correct in the majority but when accounting for risk this is not a factor.
 
 You could imagine that the same calculations were performed in a
 scenario where there was a negative outcome of 11,500; in that scenario,
 the following would be the payout for User A & B:
 
-ROD = (-8,000 - 3,500) / 3,500 =  -3.285714286
+Cv = Current Value = 13,500
+
+Pc = Proposal Cost = 25,000
+
+Pr = Proposal Return = Cv - Pc = -11,500
+
+ROD = |Pr| / Pc =  .46
+
+Op = Outcome Positive = Pr > 0 =  False
+
+On = Outcome Negative = Pr < 0 = True
+
+User A Tv = 5 = ToApprove
+
+User B Tv = 5 = ToDeny
+
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (-3.285714286) = -18  |
-| Token Rewards of "ToDeny" voter    | Tr (User B) = (5) * (11.714285667)* (-3.285714286) = -192 |
+| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (.46) =  2.5146666682 |
+| Token Rewards of "ToDeny" voter | Tr (User B) = (5) * (11.714285667)* (.46) = 26.9428570341|
+| Token Risks of "toApprove" voter   | risk = 5                                                |
+| Token Risks of "ToDeny" voter      | risk = 5                                                |
 
+User A = -5 Tokens Risks
 
-User A = -5 Tokens Rewards
+User B = +26.9428570341 Tokens Rewards
 
-User B = +192 Tokens Rewards
+Note that while the rewards are heavily affected by the changes in the parameters for the proposal and the payout for the proposal the risk is still immediately tied to the actions of the voter. While the potential rewards of a decision have the ability to change based on the performance of the proposal an actor should always have an idea of exactly how much risk they're exposing themselves to which allows for actors to participate in the market without over exposure.
 
 
 The duration of a reward event is directly tied to the number of tokens than can be "lost" from the `unsuccessful` voting population of a given proposal. Given the most basic of examples say we have a proposal that has a `ROD > 0`, therefore the `toApprove` voters would be considered `successful` and the `toDeny` voters would be considered `unsuccessful`. This means that when the total value of the `toDeny` voting tokens is less than or equal to the absolute value of the difference between the proposal cost and current value of the proposal the duration of the reward event has passed. A centralized entity will automatically trigger the evaluation function on the reward contract if an individual actor has not done so within ~1 hour of these conditions being met. Once this happens the `unsuccessful` voting population will lose all tokens staked on the given proposal and the `successful` population will realize their gains through the annual VT/block mint rate.
-
+*PseudoCode*
+If(outcomePositive)
+    If (totalTokensNay) <= |currentValue - proposalCost|
+        payoutYay = true
+        CalculateRewards(payoutYay)
+        return
+Else If(outcomeNegative)
+    If (totalTokensYay) <= |currentValue - proposalCost|
+        payoutYay = false
+        CalculateRewards(payoutYay)
+        return
+else()
+    handle erroneous outcome
+ 
 //////////////////////////////////////////
 WRONG
 Alternatively, if there was instead a positive return of 11,500, we can
