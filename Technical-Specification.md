@@ -210,21 +210,6 @@ Else If(outcomeNegative)
 else()
     handle erroneous outcome
 ``` 
-//////////////////////////////////////////
-WRONG
-Alternatively, if there was instead a positive return of 11,500, we can
-then calculate how many tokens will be paid out if there was a total of
-150,000 total token rewards issued among various voters, and if during
-this reward event 600,000 tokens will be minted for the purpose of
-issuing rewards. We would use the following calculation to find just how
-many tokens User A would realize:
-
-18 ÷ 150,000 = 0.00012
-
-0.00012 * 600,000 = 72 New Vega Tokens
-
-72 tokens would be given to User A
-/////////////////////////////////////////
 
 
 ## Shelling Points
