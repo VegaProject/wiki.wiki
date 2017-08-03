@@ -146,6 +146,8 @@ User B Tv = 5 = ToDeny
 | Token Rewards of "toDeny" voter    | Tr (User B) = (5) * (11.714285667)* (3.285714286) = 192 |
 | Token Risks of "toApprove" voter   | risk = 5                                                |
 | Token Risks of "ToDeny" voter      | risk = 5                                                |
+
+
 Because the outcome was positive, the voters in the "ToApprove" group
 will receive rewards, while the voters in the "ToDeny" group will
 realize their risk. Therefore using User A & B as the example, the
