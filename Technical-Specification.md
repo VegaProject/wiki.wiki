@@ -417,5 +417,5 @@ finder should receive for a proposal that is approved.
 | Total supply | Non-fixed |
 | Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
 | Divisibility | 18 decimal points |
-| Issuance methods | Creation and Credit offers, Finders Fees, Continuous Decision Rewards |
+| Issuance methods | Finders Fees, Continuous Decision Rewards |
 | Destruction methods | Proxy contracts |
