@@ -183,6 +183,8 @@ User A = -5 Tokens Rewards
 User B = +192 Tokens Rewards
 
 
+The duration of a reward event is directly tied to the number of tokens than can be "lost" from the `unsuccessful` voting population of a given proposal. Given the most basic of examples say we have a proposal that has a `ROD > 0`, therefore the `toApprove` voters would be considered `successful` and the `toDeny` voters would be considered `unsuccessful`. This means that when the total value of the `toDeny` voting tokens is less than or equal to the absolute value of the difference between the proposal cost and current value of the proposal the duration of the reward event has passed. A centralized entity will automatically trigger the evaluation function on the reward contract if an individual actor has not done so within ~1 hour of these conditions being met. Once this happens the `unsuccessful` voting population will lose all tokens staked on the given proposal and the `successful` population will realize their gains through the annual VT/block mint rate.
+
 //////////////////////////////////////////
 WRONG
 Alternatively, if there was instead a positive return of 11,500, we can
