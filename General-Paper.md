@@ -7,21 +7,19 @@ Table of Contents
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Technical Spec]
--   [Applications]
+-   [Applications](#applications)
     - [Decentralized Hedge Fund](#decentralized-hedge-fund)
        -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
        -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
        -   [Vega Open](#vega-open---expanding-the-power-of-the-fund)
        -   [Resistance Is Futile](#resistance-is-futile)
        -   [Vega Fund Token](#vega-fund-token)
-    -   [Futarchy Governance]
-    -   [An Autonomous CEO]
-    -   [DPOS Voting System]
-    -   [Information Marketplace](#information-marketplace)
-    -   [Decision Marketplace](#decision-marketplace)
-    -   [Diversification Mechanism](#diversification-mechanism)
-    -   [Subscription Service](#subscription-service)
+       -   [Information Marketplace](#information-marketplace)
+       -   [Decision Marketplace](#decision-marketplace)
+       -   [Diversification Mechanism](#diversification-mechanism)
+       -   [Subscription Service](#subscription-service)
     -   [An Autonomous CEO](#an-autonomous-ceo)
+    -   [DPoS Voting Alturnative](#dpos-voting-alturnative)
 -   [Conclusion](#conclusion)
 
 
