@@ -1,0 +1,5 @@
+- Robert Wright
+- Vitalik, Shelling Coin
+- Robin Hanson, Futarchy
+- SEC paper DAO Guidance
+- Reddit Voting Stuff -https://www.reddit.com/r/ethereum/comments/6qm0y2/is_the_ethereum_team_defending_their_ground/
