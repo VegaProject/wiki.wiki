@@ -14,7 +14,7 @@ Using smart contracts, the Vega Project can: **(a)** enable any participant to i
  - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
  - [Roadmap](https://github.com/VegaProject/wiki/wiki/roadmap)
 
-Applications
+## Applications
  - [Decentralized Hedge Fund](https://github.com/VegaProject/wiki/wiki/decentralized-hedge-fund)
  - [Incentivized Crowdfunding](https://github.com/VegaProject/wiki/wiki/incentivized-crowdfunding)
  - [The Autonomous CEO](https://github.com/VegaProject/wiki/wiki/the-autonomous-ceo)
