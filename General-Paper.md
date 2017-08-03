@@ -8,10 +8,12 @@ Table of Contents
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
     -   [Technical Spec]
 -   [Applications]
-    - [Decentralized Hedge Fund]
+    - [Decentralized Hedge Fund](#decentralized-hedge-fund)
        -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
        -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
+       -   [Vega Open](#vega-open---expanding-the-power-of-the-fund)
        -   [Resistance Is Futile](#resistance-is-futile)
+       -   [Vega Fund Token](#vega-fund-token)
     -   [Futarchy Governance]
     -   [An Autonomous CEO]
     -   [DPOS Voting System]
@@ -303,7 +305,8 @@ of the "Range" are penalized and a portion of their rewards are burned.
 
 
 /////////////////////////////////////////////////////////////////////////////////////
-# Applications of Vega
+
+# Applications
 
 
 ## Decentralized Hedge Fund
@@ -482,7 +485,7 @@ in other funds focused on different asset classes, as well as in various
 additional applications beyond financial investing, potentially
 disrupting centralized approaches to management in a variety of fields.
 
-### Vega Tokens
+### Vega Fund Token
 
 Investors in the Vega Fund participate through ownership of one or more
 Vega Fund Tokens (VFT). VFT represent proportional access to the
@@ -508,6 +511,8 @@ token sale will be paid out to any developer or promoter in connection
 with the capital raise. This means initial developers intend to be
 purchasers of tokens from the Contract, just like other investors who
 purchase tokens in the initial token launch.
+
+
 
 ## Information Marketplace
 -  **An individual sells information to Vega and in return receives Vega tokens:**
