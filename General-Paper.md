@@ -11,13 +11,14 @@ Table of Contents
     - [Decentralized Hedge Fund](#decentralized-hedge-fund)
        -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
        -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
-       -   [Vega Open](#vega-open---expanding-the-power-of-the-fund)
        -   [Resistance Is Futile](#resistance-is-futile)
        -   [Vega Fund Token](#vega-fund-token)
-       -   [Information Marketplace](#information-marketplace)
-       -   [Decision Marketplace](#decision-marketplace)
-       -   [Diversification Mechanism](#diversification-mechanism)
-       -   [Subscription Service](#subscription-service)
+       -   [Mic. General Fund Management]
+           -   [Information Marketplace](#information-marketplace)
+           -   [Decision Marketplace](#decision-marketplace)
+           -   [Diversification Mechanism](#diversification-mechanism)
+           -   [Vega Open](#vega-open---expanding-the-power-of-the-fund)
+           -   [Subscription Service](#subscription-service)
     -   [An Autonomous CEO](#an-autonomous-ceo)
     -   [DPoS Voting Alturnative](#dpos-voting-alturnative)
 -   [Conclusion](#conclusion)
@@ -526,11 +527,10 @@ A company could form to solely focus on earning revenue by voting on Vega. In th
 - **Someone looking for exposure to a diversified class of on-chain assets purchases Vega tokens:**
 An individual that is seeking exposure to a broad array of on-chain assets on Ethereum could participate in Vega instead of a centralized fund. Vega will provide the individual exposure at a cheaper cost both in terms of risk and fees.
 
-## Subscription Service
+#### Subscription Service
 - **A fund decides to hire Vega to manage 50% of their fund:**
 A fund manager decides to place a "Request" offer to Vega which would give Vega the right to manage 50% of the fund's assets in exchange for a 5% performance fee paid to Vega for the management services performed.
 
-## General DAO management
 
 ## An Autonomous CEO
 - **A company decides to run their own instance of Vega as a way to make decisions about what to do within their organization:**
