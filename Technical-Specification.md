@@ -182,6 +182,9 @@ User A = -5 Tokens Rewards
 
 User B = +192 Tokens Rewards
 
+
+//////////////////////////////////////////
+WRONG
 Alternatively, if there was instead a positive return of 11,500, we can
 then calculate how many tokens will be paid out if there was a total of
 150,000 total token rewards issued among various voters, and if during
@@ -194,6 +197,8 @@ many tokens User A would realize:
 0.00012 * 600,000 = 72 New Vega Tokens
 
 72 tokens would be given to User A
+/////////////////////////////////////////
+
 
 ## Shelling Points
 
