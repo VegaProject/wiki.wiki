@@ -170,9 +170,17 @@ You could imagine that the same calculations were performed in a
 scenario where there was a negative outcome of 11,500; in that scenario,
 the following would be the payout for User A & B:
 
+ROD = (-8,000 - 3,500) / 3,500 =  3.285714286
+
+| Description                        | Formula                                                                 |
+|------------------------------------|-------------------------------------------------------------------------|
+| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (-3.285714286) = -18  |
+| Token Rewards of "ToDeny" voter    | Tr (User B) = (5) * (11.714285667)* (-3.285714286) = -192 |
+
+
 User A = -5 Tokens Rewards
 
-User B = 192 Tokens Rewards
+User B = +192 Tokens Rewards
 
 Alternatively, if there was instead a positive return of 11,500, we can
 then calculate how many tokens will be paid out if there was a total of
