@@ -20,7 +20,7 @@ Applications
  - [The Autonomous CEO](https://github.com/VegaProject/wiki/wiki/the-autonomous-ceo)
  - [Alternative DPoS Voting](https://github.com/VegaProject/wiki/wiki/alternative-dpos-voting)
  - [Community Driven Agriculture](https://github.com/VegaProject/wiki/wiki/community-driven-agriculture)
--  [Further Applications](https://github.com/VegaProject/wiki/wiki/#further-applications)
+ - [Further Applications](https://github.com/VegaProject/wiki/wiki/#further-applications)
 
 ## Conclusion
 
