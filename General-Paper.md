@@ -6,21 +6,15 @@ Table of Contents
 
 -   [Overview](#overview)
     -   [Vega Project](#the-vega-project--disrupting-the-hierarchical-governance-paradigm)
-    -   [Continuous Decision Rewards](#continuous-decision-rewards)
-    -   [Proposals](#proposals---decision-making-framework)
-    -   [Shelling Points](#shelling-points)
-    -   [Vega Token](#vega-token)
+    -   [Technical Spec]
 -   [Applications]
     - [Decentralized Hedge Fund]
        -   [Vega Fund](#the-vega-fund--reinventing-investment-pooling)
        -   [Democracy With Accountability](#digital-democracy-with-accountability-and-a-meritocracy-overlay)
        -   [Resistance Is Futile](#resistance-is-futile)
-
     -   [Futarchy Governance]
     -   [An Autonomous CEO]
     -   [DPOS Voting System]
-
-    -   [Token](#vega-tokens)
     -   [Information Marketplace](#information-marketplace)
     -   [Decision Marketplace](#decision-marketplace)
     -   [Diversification Mechanism](#diversification-mechanism)
