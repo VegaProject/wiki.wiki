@@ -170,7 +170,7 @@ You could imagine that the same calculations were performed in a
 scenario where there was a negative outcome of 11,500; in that scenario,
 the following would be the payout for User A & B:
 
-ROD = (-8,000 - 3,500) / 3,500 =  3.285714286
+ROD = (-8,000 - 3,500) / 3,500 =  -3.285714286
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
