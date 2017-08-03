@@ -306,7 +306,7 @@ of the "Range" are penalized and a portion of their rewards are burned.
 # Applications of Vega
 
 
-
+## Decentralized Hedge Fund
 
 ### The Vega Fund – Reinventing Investment Pooling
 
@@ -315,11 +315,6 @@ The initial application of Vega is the Vega Fund ("The Fund”): an actively cro
 Participants in the Vega Fund choose to commit their capital to the Fund and, thereby, to delegate investment authority to the decentralized group decision-making rules. Each participant in the Fund benefits from: **(a)** global, 24/7 deal sourcing, providing access to investment opportunities which otherwise would not be available, **(b)** the collective wisdom of the group for due diligence (taking advantage of a worldwide knowledge base, as well as the combined research and analysis efforts of all the other participants, who have skin in the game and whose economic interests are well aligned), and **(c)** the diversification of risk, which results from the group’s pooling of capital and sharing in a wide variety of separate, independent investments.
 
 Each member of a Vega Fund shares in the investment returns of a Fund based upon the participant’s prorata share of the Fund’s total capital, as group investments increase the value of Vega Fund Tokens. Additionally, each participant can take advantage of the opportunity to earn additional incentive rewards in the form of Fund Tokens in exchange for active proposal-creation and voting participation, if such participation contributes to the group’s overall success. Fund Token rewards are further distributed to participants who provide relevant and accurate data on the performance of fund assets, based on reporting to a Fund's decentralized oracle database. Overall, Vega Fund software will have ample opportunity for return on investment, regardless of the level of participation.
-
-### Vega Open - Expanding The Power of the Fund
-
-Vega Open is phase two of the Vega Fund, which is to implement an open end mutual fund that will be exclusively managed by the Vega Fund.
-
 
 ### Digital Democracy with Accountability and a Meritocracy Overlay
 
@@ -441,9 +436,9 @@ types of proposals may be approved based on only a weighted-majority,
 while other types of proposals may require two-thirds or a higher rate
 of approval).
 
-### Vega Open - Expanding the Power of the Fund
+### Vega Open - Expanding The Power of the Fund
 
-\[placeholder section\]
+Vega Open is phase two of the Vega Fund, which is to implement an open end mutual fund that will be exclusively managed by the Vega Fund.
 
 ### Resistance is Futile
 
@@ -514,29 +509,27 @@ with the capital raise. This means initial developers intend to be
 purchasers of tokens from the Contract, just like other investors who
 purchase tokens in the initial token launch.
 
-# Applications
-
-### Information Marketplace
+## Information Marketplace
 -  **An individual sells information to Vega and in return receives Vega tokens:**
 A good way to understand a powerful use of Vega is to make a comparison to the relationship of user-driven news feeds like Twitter and Reddit to centralized news agencies like CNN. Today news corporations look to Twitter and Reddit to get the news, but it was not long ago where people needed specialists to find the news because there was no way to distribute information quickly on a large scale. In the same way, news agencies have been disrupted by frameworks like Twitter, centralized hedge funds will no longer be able to maintain their edge on market information if a system creates a way for anyone in the world to provide market information in exchange for a reward. 
 
-### Decision Marketplace
+## Decision Marketplace
 - **Traders work for Vega:**
 A trader no longer needs to raise their own capital to recognize the value of their expertise in decisions. By participating in Vega they are able to capitalize on the value of his or her decisions.
 - **Companies form just for the purpose of voting on Vega:**
 A company could form to solely focus on earning revenue by voting on Vega. In the same way, companies have formed around the practice of mining.
 
-### Diversification Mechanism
+## Diversification Mechanism
 - **Someone looking for exposure to a diversified class of on-chain assets purchases Vega tokens:**
 An individual that is seeking exposure to a broad array of on-chain assets on Ethereum could participate in Vega instead of a centralized fund. Vega will provide the individual exposure at a cheaper cost both in terms of risk and fees.
 
-### Subscription Service
+## Subscription Service
 - **A fund decides to hire Vega to manage 50% of their fund:**
 A fund manager decides to place a "Request" offer to Vega which would give Vega the right to manage 50% of the fund's assets in exchange for a 5% performance fee paid to Vega for the management services performed.
 
-### General DAO management
+## General DAO management
 
-### An Autonomous CEO
+## An Autonomous CEO
 - **A company decides to run their own instance of Vega as a way to make decisions about what to do within their organization:**
 A group of co-workers at a company decide that their CEOs decisions could be better made if they were able to derive knowledge and input from everyone within their company. These workers set up their own local internal Ethereum network, and deploy Vega contracts on the network. They establish a metric by creating a metric offer to say "We are going to reward people that make decisions that benefit the company in terms of how productive a proposal causes the company to be." "Productivity" is measured from 0 being unproductive to 10 being very productive. Now that every co-worker knows what the desired goal is they can start to allocate tokens to what they believe are productive and unproductive decisions. At the end of say a year each co-worker is forced to report on the "Productivity" of each executed proposal. If they are within the same range of what others report they are eligible for token rewards, if they are outside of that range they will not be able to receive token rewards. Once those calculations are made, Vega figures out the value of each co-workers decisions in terms of productivity. The company decides that at the end of the year as an incentive for participating in the decision making process Vega tokens would be exchangeable for an extra bonus. It turned out that productivity increased so much during the year they leveraged Vega as their autonomous CEO, that the company decided through Vega to let the CEO look for another company to lead.
 
