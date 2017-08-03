@@ -14,14 +14,16 @@ Using smart contracts, the Vega Project can: **(a)** enable any participant to i
  - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
  - [Roadmap](https://github.com/VegaProject/wiki/wiki/roadmap)
 
-## Applications
+Applications
  - [Decentralized Hedge Fund](https://github.com/VegaProject/wiki/wiki/decentralized-hedge-fund)
  - [Incentivized Crowdfunding](https://github.com/VegaProject/wiki/wiki/incentivized-crowdfunding)
  - [The Autonomous CEO](https://github.com/VegaProject/wiki/wiki/the-autonomous-ceo)
  - [Alternative DPoS Voting](https://github.com/VegaProject/wiki/wiki/alternative-dpos-voting)
  - [Community Driven Agriculture](https://github.com/VegaProject/wiki/wiki/community-driven-agriculture)
+-  [Further Applications](https://github.com/VegaProject/wiki/wiki/#further-applications)
 
 ## Conclusion
+
 _A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
 
 Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a completely decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority and single point of failure. In a sense, you can think of Vega as this group that exists both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical appearance, however actually manifests itself in every societal structure and region of the population connected to the internet.
