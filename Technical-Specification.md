@@ -56,7 +56,7 @@ The design choice behind forcing token holders to deposit tokens in order to vot
 
 Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it's passed by quorum. If a proposal does not reach quorum or is in some other way not passed then the only individual whose risk is realized is the proposals creator.
 
-At the same time as a creator you have the benefit of only being exposed to your initial deposits risk during the voting period. As long as your proposal passes you are no longer exposed to risk, only reward. This allows a confident actor to prevent many similar proposals.
+At the same time as a creator you have the benefit of only being exposed to your initial deposits risk during the voting period. As long as your proposal passes you are no longer exposed to risk, only reward. This allows a confident actor to prevent duplicate proposals.
 
 Vega uses a cumulative voting procedure. It's important to have cumulative voting because it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders by reducing the voting power of any single token holder. 
 
@@ -75,46 +75,40 @@ Vega uses a cumulative voting procedure. It's important to have cumulative votin
 | Vote Multiple of Approved Tokens | voteMultiple (of) approvedTokens = 1 ÷ approvedTokens ÷ totalTokens |
 | Vote Multiple of Denied Tokens   | voteMultiple (of) deniedTokens = 1 ÷ deniedTokens ÷ totalTokens |
 
-- C<sub>v</sub> = Current Value
+- currentValue = Current value of assets under proposal
 
-- P<sub>c</sub> = Proposal Cost
+- proposalCost = Total initial proposal cost
 
-- P<sub>r</sub> = Proposal Return = C<sub>v</sub> - P<sub>c</sub>
+- proposalReturn = Proposal Return = currentValue - proposalCost
 
-- ROD = Return On Decision = (C<sub>v</sub> - P<sub>c</sub>) ÷ P<sub>c</sub>
+- returnOnDecision = Return On Decision (ROD) = (currentValue - proposalCost) ÷ proposalCost
 
-- O<sub>p</sub> = Outcome Positive (`true`)
-
-- O<sub>n</sub> = Outcome Negative (`false`)
-
-- O<sub>u</sub> = Outcome Undefined (`undefined`)
-
-| Description | Formula                                                      |
+- outcomePositive = dependent on state of returnOnDecision as follows                                                    
 |-------------|--------------------------------------------------------------|
-| Outcome Positive | `if (ROD > 0): return true;` |
-| Outcome Negative | `if (ROD < 0): return false;` |
-| Outcome Undefined  | `if (ROD == 0): return undefined; else: return undefined` |
+| outcomePositive =  | `if (ROD > 0): return true;` |
+| outcomePositive =  | `if (ROD < 0): return false;` |
+| OutcomePositive =   | `if (ROD == 0): return undefined; else: return undefined` |
 
-- T<sub>v</sub> = Tokens Voted
+- tokensVoted = Tokens Voted
 
-- T<sub>r</sub> = Token Rewards (can be positive or negative)
+- tokenRewards = Token Rewards (can be positive or negative)
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "ToApprove" voter | T<sub>r</sub> (ToApprove) = (T<sub>v</sub>) * (V<sub>m</sub> (T<sub>a</sub>)) * (ROD) |
-| Token Rewards of "ToDeny" voter    | T<sub>r</sub> (ToDeny) = (T<sub>v</sub>) * (V<sub>m</sub> (T<sub>d</sub>)) * (ROD)    |
+| Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple * approvedTokens) * (returnOnDecision) |
+| Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple * deniedTokens) * (returnOnDecision) |
 
-Every voting address has two records of Token Rewards, one tracks the amount of positive rewards and the second tracks the amount of negative token rewards. The reason for this is because Token Rewards are not the amount of Vega Tokens that a participant will receive, Token Rewards are a measurement of performance that is used to calculate the amount of Vega Tokens a user will receive during a Rewards Event. The following formulas will illustrate how Token Rewards are converted to Vega Tokens.
+Every voting address has a balance of Reward Tokens tracking the amount of positive rewards. Token Rewards are not the amount of Vega Tokens that a participant will receive, Token Rewards are a measurement of performance that is used to calculate the amount of Vega Tokens a user will receive during a Rewards Event in a dynamic way. The following formulas will illustrate how Reward Tokens are converted to Vega Tokens. Token Rewards are newly minted tokens minted at a rate determined through a vote at a regular interval. A given number of tokens are minted for each block and distributed proportional to an actors share of Reward Tokens 
 
 - (address) = "of a given address"
 
-- PT<sub>r</sub> = Positive Token Rewards
+- positiveTokenRewards = Positive Token Rewards = PT<sub>r</sub>
 
-- NT<sub>r</sub> = Negative Token Rewards
+- negativeTokenRewards  = Negative Token Rewards = NT<sub>r</sub>
 
-- Positive Payout Percentage = PT<sub>r</sub> (address) ÷ Σ PT<sub>r</sub> (address)
+- Individual Payout (Reward) =  positiveTokenRewards (address) ÷ Σ PT<sub>r</sub> (address)
 
-- Negative Payout Percentage = NT<sub>r</sub> (address) ÷ Σ NT<sub>r</sub> (address)
+- Negative Payout Percentage = negativeTokenRewards (address) ÷ Σ NT<sub>r</sub> (address)
 
 ### Example of Continuous Decision Rewards
 
