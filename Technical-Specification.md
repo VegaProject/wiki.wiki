@@ -85,7 +85,7 @@ Vega uses a cumulative voting procedure. It's important to have cumulative votin
 
 - outcomePositive = dependent on state of returnOnDecision as follows
 
-                                                    
+| Outcome State      | Outcome statement |                                                   
 |--------------------|--------------------------------------------------------------|
 | outcomePositive =  | `if (ROD > 0): return true;` |
 | outcomePositive =  | `if (ROD < 0): return false;` |
