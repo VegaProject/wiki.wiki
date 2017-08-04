@@ -11,9 +11,9 @@ Table of Contents
 ## Continuous Decision Rewards
 
 Active participants are rewarded through the process of "Continuous
-Decision Rewards." This is how Vega is able to create a democratic
+Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic
 voting structure that holds participants accountable for decisions made
-over time. This creates a decision model that will tend to perform
+over time. The accountability of participants will create a decision model that will tend to perform
 better than group deliberations, opinion polls, and expert
 prognostications because the presence of monetary risk and reward
 provides a great motivation for voters to become informed about their
@@ -41,8 +41,7 @@ positive reward. A "no" vote for a proposal resulting in a Gain or a
 **1. Deposit** First, a participant deposits tokens into a voting
 contract. `deposit(uint _tokens)`
 
-**2. Vote** Once tokens are deposited, a participant may vote for or
-against any pending offer by proving the Id of the offer, the amount of
+**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending offer by proving the Id of the offer, the amount of
 tokens to allocate, the position of support and a hash used to make the
 voting blind.
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
@@ -50,15 +49,15 @@ voting blind.
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC20 standard functions.
 `withdrawal(address _who, uint _tokens)`
 
-Vega tokens can exist in 1 of 3 states, passive, deposited, or staked. Passive tokens may be deposited, at any given time you can only be exposed to a total token risk equal to your deposited tokens. 
+Vega tokens can exist in 1 of 3 states: passive, deposited, or staked. a Vega Token in a Passive state allows access to all the functionality of a ERC-20 coin. a Vega Token in a Deposited state is exposed to risk and cannot leverage all of the functionality of a ERC-20 coin. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
 
-The design choice behind forcing token holders to deposit tokens in order to vote is there so voters while subject to the possibility of rewards are also exposed to the risk of penalties based on the performance of their decisions. This follows the same idea of the Casper implementation of Proof Of Stake in that it is important for a system to have the ability to penalize bad behavior. We do however penalize unsuccessful information in an initially static way and reward succesful information dynamically. You cannot withdrawl tokens such that your deposited tokens go below your total exposed risk. 
+The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof Of Stake; it is important for a system to have the ability to penalize bad behavior. We do, however, penalize unsuccessful information in an initially static way and reward successful information dynamically. A participant cannot withdraw tokens such that the participant's deposited tokens go below the participant's total exposed risk. 
 
-Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it's passed by quorum. If a proposal does not reach quorum or is in some other way not passed then the only individual whose risk is realized is the proposals creator.
+Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
 
-At the same time as a creator you have the benefit of only being exposed to your initial deposits risk during the voting period. As long as your proposal passes you are no longer exposed to risk, only reward. This allows a confident actor to prevent duplicate proposals.
+A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
 
-Vega uses a cumulative voting procedure. It's important to have cumulative voting because it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders by reducing the voting power of any single token holder. 
+Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders through the reduction of voting power of any single token holder. 
 
 ### Formulas
 
@@ -100,7 +99,7 @@ Vega uses a cumulative voting procedure. It's important to have cumulative votin
 | Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple * approvedTokens) * (returnOnDecision) |
 | Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple * deniedTokens) * (returnOnDecision) |
 
-Every voting address has a balance of Reward Tokens tracking the amount of positive rewards. Token Rewards are not the amount of Vega Tokens that a participant will receive, Token Rewards are a measurement of performance that is used to calculate the amount of Vega Tokens a user will receive during a Rewards Event in a dynamic way. The following formulas will illustrate how Reward Tokens are converted to Vega Tokens. Token Rewards are newly minted tokens minted at a rate determined through a vote at a regular interval. A given number of tokens are minted for each block and distributed proportional to an actors share of Reward Tokens 
+Every voting address contains a balance of Reward Tokens tracking and the amount of positive rewards. Token Rewards are a measurement of performance that calculates the amount of Vega Tokens a user will receive during a Rewards Event in a dynamic way. Token Rewards are not necessarily equal to amount of Vega Tokens a participant will receive. The following formulas illustrate how Reward Tokens are converted to Vega Tokens. Token Rewards are newly minted tokens that are minted at a rate determined through a vote which occurs at regular intervals. A given number of tokens are minted for each block and distributed in an amount that is proportional to an participants current share of Reward Tokens. 
 
 - (address) = "of a given address"
 
@@ -151,18 +150,18 @@ User B Tv = 5 = ToDeny
 
 Because the outcome was positive, the voters in the "ToApprove" group
 will receive rewards, while the voters in the "ToDeny" group will
-realize their risk. Therefore using User A & B as the example, the
+realize their risk. Therefore, using User A & B as the example, the
 following would be what each user would receive in token rewards or realize in token risks:
 
 User A Tr = +18
 
 User B Tr = risk = 5
 
-Note that risk is always directly linked to the number of tokens that a voter has staked on a decision while token rewards are a dynamic value proportional to the "dilution" of the voter base in agreement with the decision. In other words an actor should be rewarded more for being correct in the minority than being correct in the majority but when accounting for risk this is not a factor.
+Note that risk is always directly linked to the number of tokens that a voter has staked on a decision, while token rewards are a dynamic value proportional to the "dilution" of the voter base in agreement with the decision. In other words, an actor should be rewarded more for being correct in the minority than being correct in the majority but when accounting for risk, this is not a factor.
 
-You could imagine that the same calculations were performed in a
-scenario where there was a negative outcome of 11,500; in that scenario,
-the following would be the payout for User A & B:
+Imagine that the same calculations are performed in a
+scenario where there is a negative outcome of 11,500;
+The following payout for User A & B are the following:
 
 Cv = Current Value = 13,500
 
