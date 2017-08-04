@@ -30,7 +30,7 @@ given period (yet to be determined), **regardless of whether the
 proposal was executed or not**. A "yes" vote for a proposal resulting in
 a Gain or a "no" vote for one resulting in a loss (no Gain) yields a
 positive reward. A "no" vote for a proposal resulting in a Gain or a
-"yes" vote for one resulting in a loss results in a penalty.
+"yes" vote for one resulting in a loss results in a penalty (realized risk).
 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
@@ -50,25 +50,30 @@ voting blind.
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC20 standard functions.
 `withdrawal(address _who, uint _tokens)`
 
-The design choice behind forcing token holders to deposit tokens in order to vote is there so voters while subject to the possibility of rewards are also exposed to the risk of penalties based on the performance of their decisions. This follows the same idea of the Casper implementation of Proof Of Stake in that it is important for a system to have the ability to penalize bad behavior. 
+Vega tokens can exist in 1 of 3 states, passive, deposited, or staked. Passive tokens may be deposited, at any given time you can only be exposed to a total token risk equal to your deposited tokens. 
+
+The design choice behind forcing token holders to deposit tokens in order to vote is there so voters while subject to the possibility of rewards are also exposed to the risk of penalties based on the performance of their decisions. This follows the same idea of the Casper implementation of Proof Of Stake in that it is important for a system to have the ability to penalize bad behavior. We do however penalize unsuccessful information in an initially static way and reward succesful information dynamically. You cannot withdrawl tokens such that your deposited tokens go below your total exposed risk. 
+
+Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it's passed by quorum. If a proposal does not reach quorum or is in some other way not passed then the only individual whose risk is realized is the proposals creator.
+
+At the same time as a creator you have the benefit of only being exposed to your initial deposits risk during the voting period. As long as your proposal passes you are no longer exposed to risk, only reward. This allows a confident actor to prevent many similar proposals.
 
 Vega uses a cumulative voting procedure. It's important to have cumulative voting because it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders by reducing the voting power of any single token holder. 
 
-
 ### Formulas
 
-- V<sub>m</sub> = Vote Multiple
+- voteMultiple = Vote Multiple
 
-- T<sub>a</sub> = Approved Tokens
+- approvedTokens = Approved Tokens
 
-- T<sub>d</sub> = Denied Tokens
+- deniedTokens = Denied Tokens
 
-- T<sub>t</sub> = Total Tokens = T<sub>a</sub> + T<sub>d</sub>
+- totalTokens = Total Tokens = approvedTokens + deniedTokens
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
-| Vote Multiple of Approved Tokens | V<sub>m</sub> (T<sub>a</sub>) = 1 ÷ (T<sub>a</sub>) ÷ (T<sub>t</sub>) |
-| Vote Multiple of Denied Tokens   | V<sub>m</sub> (T<sub>d</sub>) = 1 ÷ (T<sub>d</sub>) ÷ (T<sub>t</sub>) |
+| Vote Multiple of Approved Tokens | voteMultiple (of) approvedTokens = 1 ÷ approvedTokens ÷ totalTokens |
+| Vote Multiple of Denied Tokens   | voteMultiple (of) deniedTokens = 1 ÷ deniedTokens ÷ totalTokens |
 
 - C<sub>v</sub> = Current Value
 
