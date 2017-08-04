@@ -86,10 +86,10 @@ Vega uses a cumulative voting procedure. It's important to have cumulative votin
 - outcomePositive = dependent on state of returnOnDecision as follows
 
                                                     
-|-------------|--------------------------------------------------------------|
+|--------------------|--------------------------------------------------------------|
 | outcomePositive =  | `if (ROD > 0): return true;` |
 | outcomePositive =  | `if (ROD < 0): return false;` |
-| OutcomePositive =   | `if (ROD == 0): return undefined; else: return undefined` |
+| OutcomePositive =  | `if (ROD == 0): return undefined; else: return undefined` |
 
 - tokensVoted = Tokens Voted
 
