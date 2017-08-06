@@ -99,17 +99,6 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 | Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple * approvedTokens) * (returnOnDecision) |
 | Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple * deniedTokens) * (returnOnDecision) |
 
-Every voting address contains a balance of Reward Tokens tracking and the amount of positive rewards. Token Rewards are a measurement of performance that calculates the amount of Vega Tokens a user will receive during a Rewards Event in a dynamic way. Token Rewards are not necessarily equal to amount of Vega Tokens a participant will receive. The following formulas illustrate how Reward Tokens are converted to Vega Tokens. Token Rewards are newly minted tokens that are minted at a rate determined through a vote which occurs at regular intervals. A given number of tokens are minted for each block and distributed in an amount that is proportional to an participants current share of Reward Tokens. 
-
-- (address) = "of a given address"
-
-- positiveTokenRewards = Positive Token Rewards = PT<sub>r</sub>
-
-- negativeTokenRewards  = Negative Token Rewards = NT<sub>r</sub>
-
-- Individual Payout (Reward) =  positiveTokenRewards (address) ÷ Σ PT<sub>r</sub> (address)
-
-- Negative Payout Percentage = negativeTokenRewards (address) ÷ Σ NT<sub>r</sub> (address)
 
 ### Example of Continuous Decision Rewards
 
