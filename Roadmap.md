@@ -1,6 +1,6 @@
 **Phase zero - December - August**
 
-Technical specification formalized.
+Technical specification formalized. 
 
 **Phase one - August - September**
 
