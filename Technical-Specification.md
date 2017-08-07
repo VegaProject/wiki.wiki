@@ -51,43 +51,43 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 ### Formulas
 
-- voteMultiple = Vote Multiple
+- `voteMultiple` = Vote Multiple
 
-- approvedTokens = Approved Tokens
+- `approvedTokens` = Approved Tokens
 
-- deniedTokens = Denied Tokens
+- `deniedTokens` = Denied Tokens
 
-- totalTokens = Total Tokens = approvedTokens + deniedTokens
+- `totalTokens` = Total Tokens = `approvedTokens + deniedTokens`
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
-| Vote Multiple of Approved Tokens | voteMultiple (of) approvedTokens = 1 ÷ approvedTokens ÷ totalTokens |
-| Vote Multiple of Denied Tokens   | voteMultiple (of) deniedTokens = 1 ÷ deniedTokens ÷ totalTokens |
+| Vote Multiple of Approved Tokens | voteMultiple (approvedTokens) = 1 ÷ (approvedTokens ÷ totalTokens) |
+| Vote Multiple of Denied Tokens   | voteMultiple (deniedTokens) = 1 ÷ (deniedTokens ÷ totalTokens) |
 
-- currentValue = Current value of assets under proposal
+- `currentValue` = Current value of assets under proposal
 
-- proposalCost = Total initial proposal cost
+- `proposalCost` = Total initial proposal cost
 
-- proposalReturn = Proposal Return = currentValue - proposalCost
+- `proposalReturn` = Proposal Return = currentValue - proposalCost
 
-- returnOnDecision = Return On Decision (ROD) = (currentValue - proposalCost) ÷ proposalCost
+- `returnOnDecision` = Return On Decision (ROD) = (currentValue - proposalCost) ÷ proposalCost
 
-- outcome = dependent on state of returnOnDecision as follows
+- `outcome` = dependent on state of `returnOnDecision` as follows
 
-| Outcome State      | Outcome statement |                                                   
+| Outcome state      | Outcome statement |                                                   
 |--------------------|--------------------------------------------------------------|
-| outcome = | `if (ROD > 0): return true;` |
-| outcome = | `if (ROD < 0): return false;` |
-| outcome = | `if (ROD == 0): return undefined; else: return undefined` |
+| `true` | `if (ROD > 0): return true;` |
+| `false` | `if (ROD < 0): return false;` |
+| `undefined` | `if (ROD == 0): return undefined; else: return undefined` |
 
-- tokensVoted = Tokens Voted
+- `tokensVoted` = Tokens Voted
 
-- tokenRewards = Token Rewards (can be positive or negative)
+- `tokenRewards` = Token Rewards (can be positive or negative)
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple of approvedTokens) * (returnOnDecision) |
-| Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple of deniedTokens) * (returnOnDecision) |
+| Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * voteMultiple (approvedTokens) * returnOnDecision |
+| Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * voteMultiple (deniedTokens) * returnOnDecision |
 
 
 ### Example of Continuous Decision Rewards
@@ -358,9 +358,6 @@ around incentive rewards.
 |-------------------------|-----------------------------------------------------------------------------------|-----------|
 | Event                   | Sets when and how often decision reward events take place based on a block count. | `uint`    |
 | Reporting               | Sets the total available fee for all reporters during an event.                   | `uint`    |
-| Vesting Event           | Defines how often a vesting event occurs.                                         | `uint`    |
-| Vesting                 | Sets the vesting percentage that occurs at each event.                            | `uint`    |
-| Required Vesting Events | Sets the minimum amount of events a voter must vest before a withdrawal.          | `uint`    |
 
 **Quorum proposal** Quorum proposals are used to establish the minimum
 amount of tokens needed to execute an offer.
