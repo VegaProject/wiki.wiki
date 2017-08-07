@@ -156,11 +156,9 @@ Pc = Proposal Cost = 25,000
 
 Pr = Proposal Return = Cv - Pc = -11,500
 
-ROD = |Pr| / Pc =  .46
+ROD = -11,500 / 25,000 =  -0.46
 
-Op = Outcome Positive = Pr > 0 =  False
-
-On = Outcome Negative = Pr < 0 = True
+Outcome = false
 
 User A Tv = 5 = ToApprove
 
@@ -169,8 +167,8 @@ User B Tv = 5 = ToDeny
 
 | Description                        | Formula                                                                 |
 |------------------------------------|-------------------------------------------------------------------------|
-| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (.46) =  2.5146666682 |
-| Token Rewards of "ToDeny" voter | Tr (User B) = (5) * (11.714285667)* (.46) = 26.9428570341|
+| Token Rewards of "ToApprove" voter | Tr (User A) = (5) * (1.093333334) * (-0.46) =  -2.5146666682 |
+| Token Rewards of "ToDeny" voter | Tr (User B) = (5) * (11.714285667)* (-0.46) = -26.9428570341|
 | Token Risks of "toApprove" voter   | risk = 5                                                |
 | Token Risks of "ToDeny" voter      | risk = 5                                                |
 
@@ -181,7 +179,7 @@ User B = +26.9428570341 Tokens Rewards
 Note that while the rewards are heavily affected by the changes in the parameters for the proposal and the payout for the proposal the risk is still immediately tied to the actions of the voter. While the potential rewards of a decision have the ability to change based on the performance of the proposal an actor should always have an idea of exactly how much risk they're exposing themselves to which allows for actors to participate in the market without over exposure.
 
 
-The duration of a reward event is directly tied to the number of tokens than can be "lost" from the `unsuccessful` voting population of a given proposal. Given the most basic of examples say we have a proposal that has a `ROD > 0`, therefore the `toApprove` voters would be considered `successful` and the `toDeny` voters would be considered `unsuccessful`. This means that when the total value of the `toDeny` voting tokens is less than or equal to the absolute value of the difference between the proposal cost and current value of the proposal the duration of the reward event has passed. A centralized entity will automatically trigger the evaluation function on the reward contract if an individual actor has not done so within ~1 hour of these conditions being met. Once this happens the `unsuccessful` voting population will lose all tokens staked on the given proposal and the `successful` population will realize their gains through the annual VT/block mint rate.
+The duration of a reward event is directly tied to the number of tokens that can be "lost" from the `unsuccessful` voting population of a given proposal. Given the most basic of examples say we have a proposal that has a `ROD > 0`, therefore the `toApprove` voters would be considered `successful` and the `toDeny` voters would be considered `unsuccessful`. This means that when the total value of the `toDeny` voting tokens is less than or equal to the absolute value of the difference between the proposal cost and current value of the proposal the duration of the reward event has passed. A centralized entity will automatically trigger the evaluation function on the reward contract if an individual actor has not done so within ~1 hour of these conditions being met. Once this happens the `unsuccessful` voting population will lose all tokens staked on the given proposal and the `successful` population will realize their gains through the annual VT/block mint rate.
 *PseudoCode*
 ```
 If(outcomePositive)
