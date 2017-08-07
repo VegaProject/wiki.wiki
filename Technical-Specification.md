@@ -86,9 +86,9 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 | Outcome State      | Outcome statement |                                                   
 |--------------------|--------------------------------------------------------------|
-| outcome | `if (ROD > 0): return true;` |
-| outcome | `if (ROD < 0): return false;` |
-| outcome | `if (ROD == 0): return undefined; else: return undefined` |
+| outcome = | `if (ROD > 0): return true;` |
+| outcome = | `if (ROD < 0): return false;` |
+| outcome = | `if (ROD == 0): return undefined; else: return undefined` |
 
 - tokensVoted = Tokens Voted
 
@@ -96,8 +96,8 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 | Description                        | Formula                                           |
 |------------------------------------|---------------------------------------------------|
-| Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple * approvedTokens) * (returnOnDecision) |
-| Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple * deniedTokens) * (returnOnDecision) |
+| Token Rewards of "toApprove" voter | tokenRewards (toApprove) = tokensVoted * (voteMultiple of approvedTokens) * (returnOnDecision) |
+| Token Rewards of "toDeny" voter    | tokenRewards (toDeny) = tokensVoted * (voteMultiple of deniedTokens) * (returnOnDecision) |
 
 
 ### Example of Continuous Decision Rewards
@@ -121,9 +121,7 @@ Pr = Proposal Return = 15,000 - 3,500 = 11,500
 
 ROD = (15,000 - 3,500) / 3,500 =  3.285714286
 
-Op = Outcome Positive = True
-
-On = Outcome Negative = False
+Outcome = true
 
 User A Tv = 5 = ToApprove
 
