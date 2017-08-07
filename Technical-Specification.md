@@ -10,27 +10,12 @@ Table of Contents
 
 ## Continuous Decision Rewards
 
-Active participants are rewarded through the process of "Continuous
-Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic
-voting structure that holds participants accountable for decisions made
-over time. The accountability of participants will create a decision model that will tend to perform
-better than group deliberations, opinion polls, and expert
-prognostications because the presence of monetary risk and reward
-provides a great motivation for voters to become informed about their
-decisions. You can think of voting in Vega as similar to betting: you
-are forced to take risks and either earn rewards or suffer from
-penalties based on the outcome of the event. In essence, it's an
-incentive structure to promote greater performance of the fund and
+Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward
+provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and
 create opportunity for individual profit.
 
-The following diagram illustrates the simple mechanism through which
-Continuous Decision Rewards are determined. Market "Gain" is the
-potential or actual profitability of a proposal within the fund over a
-given period (yet to be determined), **regardless of whether the
-proposal was executed or not**. A "yes" vote for a proposal resulting in
-a Gain or a "no" vote for one resulting in a loss (no Gain) yields a
-positive reward. A "no" vote for a proposal resulting in a Gain or a
-"yes" vote for one resulting in a loss results in a penalty (realized risk).
+The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitability of a proposal within the fund over a given period of time, **regardless of whether the proposal was executed or not**. A "yes" vote for a proposal resulting in
+a Gain or a "no" vote for a proposal resulting in a loss yields a positive reward. A "no" vote for a proposal resulting in a Gain or a "yes" vote for a proposal resulting in a loss results in a penalty (realized risk).
 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
@@ -38,26 +23,33 @@ positive reward. A "no" vote for a proposal resulting in a Gain or a
 
 ### Voting Process
 
-**1. Deposit** First, a participant deposits tokens into a voting
-contract. `deposit(uint _tokens)`
+**1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
 
-**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending offer by proving the Id of the offer, the amount of
-tokens to allocate, the position of support and a hash used to make the
-voting blind.
+**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, the amount of tokens to allocate, and the position of support.
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
 
-**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC20 standard functions.
+**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
 `withdrawal(address _who, uint _tokens)`
 
-Vega tokens can exist in 1 of 3 states: passive, deposited, or staked. a Vega Token in a Passive state allows access to all the functionality of a ERC-20 coin. a Vega Token in a Deposited state is exposed to risk and cannot leverage all of the functionality of a ERC-20 coin. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
+Vega tokens can exist in 1 of 3 states: _passive, deposited or staked_. A Vega Token in a Passive state allows access to all the functionality of a ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
 
-The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof Of Stake; it is important for a system to have the ability to penalize bad behavior. We do, however, penalize unsuccessful information in an initially static way and reward successful information dynamically. A participant cannot withdraw tokens such that the participant's deposited tokens go below the participant's total exposed risk. 
+### Token States
 
-Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
+- Passive: ERC-20 functionality.
+
+- Deposited: subject to rewards and risk of voting; not transferable.
+
+- Staked: subject to rewards and risk of a proposal.
+
+
+
+The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof Of Stake; it is important for a system to have the ability to penalize bad behavior. 
+
+Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
 
 A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
 
-Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally, and provides benefits for minority token holders through the reduction of voting power of any single token holder. 
+Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. 
 
 ### Formulas
 
