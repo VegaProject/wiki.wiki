@@ -12,6 +12,8 @@ Using smart contracts, the Vega Project can: **(a)** enable any participant to i
  - [Technical Specification](https://github.com/VegaProject/wiki/wiki/technical-specification)
  - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
  - [Roadmap](https://github.com/VegaProject/wiki/wiki/roadmap)
+ - [Reading Resources](https://github.com/VegaProject/wiki/wiki/reading-resources)
+
 
 ## Applications
  - [Decentralized Hedge Fund](https://github.com/VegaProject/wiki/wiki/decentralized-hedge-fund)
