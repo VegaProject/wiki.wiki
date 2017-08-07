@@ -1,1 +1,1 @@
-testing
+The Delegated Proof-of-Stake consensus algorithm created by Dan Larimar suffers from low voter turn out, aswell as elements of centralization.
