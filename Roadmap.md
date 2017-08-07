@@ -1,6 +1,6 @@
 **Phase zero - December - August**
 
-Technical specification formalized. 
+Technical specification formalized. Initial contracts outlined.
 
 **Phase one - August - September**
 
