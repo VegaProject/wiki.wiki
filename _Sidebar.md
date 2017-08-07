@@ -1,5 +1,5 @@
 Vega
- - [General Paper](https://github.com/VegaProject/wiki/wiki/general-paper)
+ - [General Paper](https://github.com/VegaProject/wiki/wiki/overview)
  - [Technical Specification](https://github.com/VegaProject/wiki/wiki/technical-specification)
  - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
  - [Roadmap](https://github.com/VegaProject/wiki/wiki/roadmap)
