@@ -51,6 +51,8 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 ### Formulas
 
+/*
+
 - `voteMultiple` = Vote Multiple
 
 - `approvedTokens` = Approved Tokens
@@ -63,6 +65,8 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 |----------------------------------|-------------------------------|
 | Vote Multiple of Approved Tokens | voteMultiple (approvedTokens) = 1 ÷ (approvedTokens ÷ totalTokens) |
 | Vote Multiple of Denied Tokens   | voteMultiple (deniedTokens) = 1 ÷ (deniedTokens ÷ totalTokens) |
+
+*/
 
 - `currentValue` = Current value of assets under proposal
 
