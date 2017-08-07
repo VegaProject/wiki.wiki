@@ -31,15 +31,13 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
 `withdrawal(address _who, uint _tokens)`
 
-Vega tokens can exist in 1 of 3 states: _passive, deposited or staked_. A Vega Token in a Passive state allows access to all the functionality of a ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
+Vega tokens can exist in two states: _passive, or staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Staked state is exposed to voting risk and is no longer transferable. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
 
 ### Token States
 
 - Passive: ERC-20 functionality.
 
-- Deposited: subject to rewards and risk of voting; not transferable.
-
-- Staked: subject to rewards and risk of a proposal.
+- Staked: subject to rewards and risk of a proposal, not transferable for the duration of the proposal.
 
 
 
