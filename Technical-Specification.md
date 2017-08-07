@@ -82,13 +82,13 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 - returnOnDecision = Return On Decision (ROD) = (currentValue - proposalCost) ÷ proposalCost
 
-- outcomePositive = dependent on state of returnOnDecision as follows
+- outcome = dependent on state of returnOnDecision as follows
 
 | Outcome State      | Outcome statement |                                                   
 |--------------------|--------------------------------------------------------------|
-| outcomePositive =  | `if (ROD > 0): return true;` |
-| outcomePositive =  | `if (ROD < 0): return false;` |
-| OutcomePositive =  | `if (ROD == 0): return undefined; else: return undefined` |
+| outcome | `if (ROD > 0): return true;` |
+| outcome | `if (ROD < 0): return false;` |
+| outcome | `if (ROD == 0): return undefined; else: return undefined` |
 
 - tokensVoted = Tokens Voted
 
