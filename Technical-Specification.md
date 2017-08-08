@@ -121,7 +121,7 @@ outcome of the group (the objective).
 
 | Field  | Description             | Data Type |
 |--------|-------------------------|-----------|
-| Metric | Defines the new metric. | `bytes32` |
+| Metric | Defines the new metric. This is a contract. | `address` |
 
 **Rewards proposal** Rewards proposals are used to establish rules
 around incentive rewards.
