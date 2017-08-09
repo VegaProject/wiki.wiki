@@ -254,9 +254,53 @@ Deposited tokens may be staked which exposes a participant to risk equal to the 
 
 A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
 
-Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. 
+Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
+
+The following section will describe how Continuous Decision Rewards are calculated. 
 
 ### Formulas
+
+**1.** Return = Current Proposal Value - Proposal Cost
+
+"Return" represents the gain or loss of a proposal.
+
+
+**2.** Return On Decision = ROD = (Return / Proposal Cost) * 100
+
+"Return On Decision" or "ROD" is an expression of the value of a decision relative to its cost, represented as a percentage. 
+
+**3.** x = stake
+
+  +x = `toApprove`
+
+  -x = `toDeny`
+
+"stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position.
+
+**4** Token Reward = f(x) = x * ROD
+
+The "Token Reward" is the number of tokens a given address will receive or lose after a reporting period. Remember because voters must stake their tokens through a deposit they are at a maximum subject to loss of the total staked, however, voters are eligible to collect rewards of more than double their stake in some cases. It's important to note that most Futarchy governance schemes are zero-sum. The Vega voting implementation though is not zero-sum. Nick Szabo highlights why a zero-sum Futarchy model more often than not will not be effective governance model: 
+
+_"The problem of "morons' money", deemed by Mencius to be the money of some less-informed fraction of players who are disincentivized to play the zero-sum prediction game, actually means the money of anybody with information worse than the best player's information. Since it's a zero-sum game, and much less entertaining than sports betting, any money that is stupider than the average money has a disincentive to play -- in sharp contrast to normal positive-sum markets. But when the less-informed half of the players leave the market, we have a new half of the market that has a disincentive to play, and so on. There's only one person left for whom it would be rational to play, if there were any market left. Prediction markets can work in an experiment only because students of the professor or fans of the idea feel they have a duty to play, or want to signal to fans that they like the idea, or because there are a few people who, like the much larger population of sports bettors, find it genuinely entertaining and thus worth wasting some time and/or money on. Robin I believe has tacitly recognized this problem in his proposals to goose these markets with subsidies. But how big subsidies are needed? It's a high-risk market, so you need to guarantee a high rate of positive return to the average player to compensate for the risk if you want good information entering the market." - Szabo_
+
+This shows the importance of making the voting not zero-sum. Because ROD has no limit in terms of positive numbers voters are subject to much greater returns than the potential losses they face. On the flip side, ROD cannot go less than -100%. This means that if you vote `toDeny` and the proposal faces an ROD of less than 0, you are at a maximum subject to earning a payout of 2, your initial stake X 2. This is not a problem because (a) users should be subject in general to more positive rewards than possible losses or else we will see a lack of participation, (b) even if you have a greater potential upside if you vote `toApprove` if you believe a proposal is going to result in a negative outcome than you are still going to vote `toDeny`, and (c) you only have a limited amount of tokens to stake, so users are forced to pick the proposals and proposal positions that give them the highest expected value per token staked.
+
+
+**Subject to direct loss example:**
+
+Current Value = 0
+
+Cost = 1000
+
+ROD = -100%
+
+If user `0x123` staked +25 and user `0x723` staked -25 the following would be token rewards:
+
+`0x123` tokenReward = f(+25) = +25 * -100% =  -25
+
+`0x723` tokenReward = f(-25) = -25 * -100% = +25
+
+
 
 /*
 
@@ -406,4 +450,4 @@ else()
 | Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
 | Divisibility | 18 decimal points |
 | Issuance methods | Finders Fees, Continuous Decision Rewards |
-| Destruction methods | Proxy contracts |
+| Destruction methods | Continuous Decision Rewards |
