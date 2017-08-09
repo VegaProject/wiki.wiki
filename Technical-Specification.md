@@ -275,7 +275,7 @@ The following section will describe how Continuous Decision Rewards are calculat
 
   -x = `toDeny`
 
-"stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position.
+The "stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position.
 
 **4** Token Reward = f(x) = x * ROD
 
