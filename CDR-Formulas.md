@@ -2,11 +2,18 @@ Return = Current Value - Cost
 
 Return On Decision = ROD = (Return / Cost) * 100
 
+Compound Annual Growth Rate - CAGR
+
+CAGR = (Ending Value / Beginning Value)<sup>(1 / # of years)</sup> - 1
+
 x = stake = voted tokens
 
 - `+x = toApprove; -x = toDeny`
 
-tokenReward = f(x) = x * ROD
+Token Reward = f(x) = x * (ROD * CAGR)
+
+
+
 
 **Subject to direct loss example:**
 
