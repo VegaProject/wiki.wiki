@@ -291,21 +291,6 @@ _"The problem of "morons' money", deemed by Mencius to be the money of some less
 This shows the importance of making the voting not zero-sum. Because ROD has no limit in terms of positive numbers voters are subject to much greater returns than the potential losses they face. On the flip side, ROD cannot go less than -100%. This means that if you vote `toDeny` and the proposal faces an ROD of less than 0, you are at a maximum subject to earning a payout of 2, your initial stake X 2. This is not a problem because (a) users should be subject in general to more positive rewards than possible losses or else we will see a lack of participation, (b) even if you have a greater potential upside if you vote `toApprove` if you believe a proposal is going to result in a negative outcome than you are still going to vote `toDeny`, and (c) you only have a limited amount of tokens to stake, so users are forced to pick the proposals and proposal positions that give them the highest expected value per token staked.
 
 
-**Subject to direct loss example:**
-
-Current Value = 0
-
-Cost = 1000
-
-ROD = -100%
-
-If user `0x123` staked +25 and user `0x723` staked -25 the following would be token rewards:
-
-`0x123` tokenReward = f(+25) = +25 * -100% =  -25
-
-`0x723` tokenReward = f(-25) = -25 * -100% = +25
-
-
 ## Tokens
 
 | Category | Monetary Policy |
