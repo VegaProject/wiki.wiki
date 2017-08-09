@@ -130,6 +130,7 @@ around incentive rewards.
 |-------------------------|-----------------------------------------------------------------------------------|-----------|
 | Event                   | Sets when and how often decision reward events take place based on a block count. | `uint`    |
 | Reporting               | Sets the total available fee for all reporters during an event.                   | `uint`    |
+| Vesting Period | Sets a number of blocks a proposal will lock voters tokens for. This is how long voters must be at a minimum exposed to the upside and downside of their decision for an individual proposal.  | `uint`    |
 
 **Quorum proposal** Quorum proposals are used to establish the minimum
 amount of tokens needed to execute an offer.
