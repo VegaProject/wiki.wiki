@@ -269,7 +269,12 @@ The following section will describe how Continuous Decision Rewards are calculat
 
 "Return On Decision" or "ROD" is an expression of the value of a decision relative to its cost, represented as a percentage. 
 
-**3.** x = stake
+**3.** CAGR = (Ending Value / Beginning Value)<sup>(1 / # of years)</sup> - 1
+
+Compound Annual Growth Rate - "CAGR" is metric that reflects the decisions performance over time. While ROD is a good measurement for general performance, it does not take into account time.
+
+
+**4.** x = stake
 
   +x = `toApprove`
 
@@ -277,7 +282,7 @@ The following section will describe how Continuous Decision Rewards are calculat
 
 The "stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position.
 
-**4** Token Reward = f(x) = x * ROD
+**5.** Token Reward = f(x) = x * (ROD * CAGR)
 
 The "Token Reward" is the number of tokens a given address will receive or lose after a reporting period. Remember because voters must stake their tokens through a deposit they are at a maximum subject to loss of the total staked, however, voters are eligible to collect rewards of more than double their stake in some cases. It's important to note that most Futarchy governance schemes are zero-sum. The Vega voting implementation though is not zero-sum. Nick Szabo highlights why a zero-sum Futarchy model more often than not will not be effective governance model: 
 
