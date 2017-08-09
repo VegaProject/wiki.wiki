@@ -1,3 +1,13 @@
+Return = Current Value - Cost
+
+Return On Decision = ROD = Return / Cost
+
+stake = voted tokens
+
+x = approved || denied
+
+tokenReward = f(x) = (stake / x) * (ROD)
+
 
 | Description                      | Formula                       |
 |----------------------------------|-------------------------------|
