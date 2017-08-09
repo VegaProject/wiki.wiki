@@ -1,23 +1,33 @@
 # Vega Technical Specification
 
-Vega software executes all group actions through a democratic process, which essentially breaks down into three sequential elements:
+Vega software executes all group actions through a democratic process, which essentially breaks down into three consecutively processed elements:
 
-1. Proposals and Votes: Every action in Vega begins with the creation of a proposal, by specifying the parameters of the intended action and posting of a deposit. Proposals are then voted on by participants depositing tokens, and must meet a quorum as well as a majority "yes" votes to succeed.
+1. Proposals and Votes: Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
 
-2. Information Requests: Following the expiration of a proposal, regardless of the voting result, Vega issues a request for pricing information on proposal-specific assets over a preset time period. Users providing relevant assets are rewarded in tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
+2. Information Requests: Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
 
 3. Continuous Decision Rewards: After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
 
 In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. Internal governance (or "Structural") proposals are strictly for setting change within Vega software, and are not subject to information reporting or decision rewards.
 
-The following section provides a technical overview of each of these elements.
+The following section provides an in-dept technical overview of each of these elements.
 
-Table of Contents
------------------
+-   [Token Specification](#token-specification)
 -   [Proposals and Votes](#proposals-and-votes)
 -   [Information Requests](#information-requests)
 -   [Continuous Decision Rewards](#continuous-decision-rewards)
--   [Token Specification](#token-specification)
+
+## Token Specification
+
+
+
+| Category | Monetary Policy |
+| ------------- | ------------- |
+| Total supply | Non-fixed |
+| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
+| Divisibility | 18 decimal points |
+| Issuance methods | Finders Fees, Continuous Decision Rewards |
+| Destruction methods | Continuous Decision Rewards |
 
 ## Proposals and Votes
 
@@ -156,7 +166,7 @@ finder should receive for a proposal that is approved.
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint`    |
 
 
-## Shelling Points
+## Information Requests
 
 Schelling points, sometimes called "focal points" in game theory,
 describe a solution for multiple actors to find a common point when
@@ -217,7 +227,7 @@ of the "Range" are penalized and a portion of their rewards are burned.
     reporting process based on how much each address deposited.
 
 
-## Continuous Decision Rewards
+## Continuous Decision Rewards 
 
 Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward
 provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and
@@ -291,14 +301,3 @@ The "Token Reward" is the number of tokens a given address will receive or lose 
 _"The problem of "morons' money", deemed by Mencius to be the money of some less-informed fraction of players who are disincentivized to play the zero-sum prediction game, actually means the money of anybody with information worse than the best player's information. Since it's a zero-sum game, and much less entertaining than sports betting, any money that is stupider than the average money has a disincentive to play -- in sharp contrast to normal positive-sum markets. But when the less-informed half of the players leave the market, we have a new half of the market that has a disincentive to play, and so on. There's only one person left for whom it would be rational to play, if there were any market left. Prediction markets can work in an experiment only because students of the professor or fans of the idea feel they have a duty to play, or want to signal to fans that they like the idea, or because there are a few people who, like the much larger population of sports bettors, find it genuinely entertaining and thus worth wasting some time and/or money on. Robin I believe has tacitly recognized this problem in his proposals to goose these markets with subsidies. But how big subsidies are needed? It's a high-risk market, so you need to guarantee a high rate of positive return to the average player to compensate for the risk if you want good information entering the market." - Szabo_
 
 This shows the importance of making the voting not zero-sum. Because ROD has no limit in terms of positive numbers voters are subject to much greater returns than the potential losses they face. On the flip side, ROD cannot go less than -100%. This means that if you vote `toDeny` and the proposal faces an ROD of less than 0, you are at a maximum subject to earning a payout of 2, your initial stake X 2. This is not a problem because (a) users should be subject in general to more positive rewards than possible losses or else we will see a lack of participation, (b) even if you have a greater potential upside if you vote `toApprove` if you believe a proposal is going to result in a negative outcome than you are still going to vote `toDeny`, and (c) you only have a limited amount of tokens to stake, so users are forced to pick the proposals and proposal positions that give them the highest expected value per token staked.
-
-
-## Tokens
-
-| Category | Monetary Policy |
-| ------------- | ------------- |
-| Total supply | Non-fixed |
-| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
-| Divisibility | 18 decimal points |
-| Issuance methods | Finders Fees, Continuous Decision Rewards |
-| Destruction methods | Continuous Decision Rewards |
