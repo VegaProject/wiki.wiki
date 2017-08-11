@@ -159,6 +159,20 @@ finder should receive for a proposal that is approved.
 | Fee      | Defines the new finders fee.                                 | `uint`    |
 | Multiple | Defines the new multiple from the initial creator's deposit. | `uint`    |
 
+Initially, structural proposals will have pre defined values. Those values can be seen in the table below:
+
+| Structure | Proposal Type | Input Value |
+|-------------|----------------|-----------|
+| Vega period | Time |  64,800 Blocks  |
+| Reporting events | Rewards |  1 Vega period  |
+| Required decision exposure period | Rewards |  6 Vega period  |
+| Reward - token conversion | Rewards |  10% of total current deposits  |
+| Creators deposit | Deposit |  5 Vega tokens  |
+| Finders fee | Finders |  5 Vega tokens  |
+| Initial metric | Metric |  5 Vega tokens  |
+| Initial quorum | Quorum |  20% of total current deposits  |
+
+
 
 ## Information Requests
 
