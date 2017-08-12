@@ -2,11 +2,11 @@
 
 Vega software executes all group actions through a democratic process, which essentially breaks down into three consecutively processed elements:
 
-1. Proposals and Votes: Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
+**Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
 
-2. Information Requests: Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
+**Information Requests:** Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
 
-3. Continuous Decision Rewards: After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
+**Continuous Decision Rewards:** After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
 
 In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. Internal governance (or "Structural") proposals are strictly for setting change within Vega software, and are not subject to information reporting or decision rewards.
 
@@ -287,7 +287,7 @@ Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega
 
 - Deposited: not transferable, voting functionality
 
-- Staked: not transferable, no voting functionality, staked for the pending period of a proposal. (used for cumulative voting)
+- Staked: not transferable, no voting functionality, staked for the duration a proposal is in the Pending state. (used for cumulative voting)
 
 The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
 
@@ -299,35 +299,35 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 The following section will describe how Continuous Decision Rewards are calculated. 
 
-
-
 ### Formulas
 
-**1.** Return = Current Proposal Value - Proposal Cost
+Current Value = C<sub>v</sub>
 
-"Return" represents the gain or loss of a proposal.
+Starting Value = S<sub>v</sub>
+
+**1.** Return On Decision = ROD = <sub>v</sub> - S<sub>v</sub>
+
+**2.** Compound Annual Growth Rate = CAGR = ROD<sup>(1 / `VegaPeriods`)</sup> - 1
+
+Compound Annual Growth Rate - "CAGR" is metric that reflects the decisions performance over time. While ROD is a good measurement for decision performance, it does not take into account the cost of time.
+
+**3.** Stake = the number of tokens moved from a Deposit state to a Staked state
+ 
+  +stake = `toApprove`
+
+  -stake = `toDeny`
+
+The "stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position. Technically you do not make staking tokens negative, however for the purposes of demonstrating the CDR algorithm
+
+**4.** Reward = stake * CAGR
+
+The "Reward" is the number of tokens a given address will receive or lose after a reporting period. 
 
 
-**2.** Return On Decision = ROD = (Return / Proposal Cost) * 100
-
-"Return On Decision" or "ROD" is an expression of the value of a decision relative to its cost, represented as a percentage. 
-
-**3.** CAGR = (Ending Value / Beginning Value)<sup>(1 / # of years)</sup> - 1
-
-Compound Annual Growth Rate - "CAGR" is metric that reflects the decisions performance over time. While ROD is a good measurement for general performance, it does not take into account time.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-**4.** x = stake
-
-  +x = `toApprove`
-
-  -x = `toDeny`
-
-The "stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position.
-
-**5.** Token Reward = f(x) = x * (ROD * CAGR)
-
-The "Token Reward" is the number of tokens a given address will receive or lose after a reporting period. Remember because voters must stake their tokens through a deposit they are at a maximum subject to loss of the total staked, however, voters are eligible to collect rewards of more than double their stake in some cases. It's important to note that most Futarchy governance schemes are zero-sum. The Vega voting implementation though is not zero-sum. Nick Szabo highlights why a zero-sum Futarchy model more often than not will not be effective governance model: 
+It's important to note that the reward system of Vega is not zero-sum. Nick Szabo highlights why a zero-sum Futarchy model more often than not will not be effective governance model: 
 
 _"The problem of "morons' money", deemed by Mencius to be the money of some less-informed fraction of players who are disincentivized to play the zero-sum prediction game, actually means the money of anybody with information worse than the best player's information. Since it's a zero-sum game, and much less entertaining than sports betting, any money that is stupider than the average money has a disincentive to play -- in sharp contrast to normal positive-sum markets. But when the less-informed half of the players leave the market, we have a new half of the market that has a disincentive to play, and so on. There's only one person left for whom it would be rational to play, if there were any market left. Prediction markets can work in an experiment only because students of the professor or fans of the idea feel they have a duty to play, or want to signal to fans that they like the idea, or because there are a few people who, like the much larger population of sports bettors, find it genuinely entertaining and thus worth wasting some time and/or money on. Robin I believe has tacitly recognized this problem in his proposals to goose these markets with subsidies. But how big subsidies are needed? It's a high-risk market, so you need to guarantee a high rate of positive return to the average player to compensate for the risk if you want good information entering the market." - Szabo_
 
