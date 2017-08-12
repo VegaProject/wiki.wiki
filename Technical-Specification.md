@@ -321,7 +321,11 @@ The "stake" refers to how many tokens an actor used to vote for a specific propo
 
 **4.** Reward = stake * CAGR
 
-The "Reward" is the number of tokens a given address will receive or lose after a reporting period. 
+The "Reward" is the number of tokens a given address will receive or lose after a reporting period. A Reward is not the number of tokens that a deposit account could gain or lose, it is rather a measurement of performance over time. 
+
+**5.** Tokens = (Reward / |Total Rewards|) * Token Conversion
+
+In order to get the current Deposit balance of a given account, the system divides the Reward of a single voter by the absolute value of the total Rewards for all current voters in the system and then multiplies that number by the Token Conversion number provided in a Rewards proposal.
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
