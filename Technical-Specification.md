@@ -146,8 +146,6 @@ around incentive rewards.
 | Token Conversion | Sets the rate at which rewards are converted to new or burned Vega Tokens | `uint`    |
 
 
-
-
 **Quorum proposal** Quorum proposals are used to establish the minimum
 amount of tokens needed to execute an offer.
 
@@ -162,7 +160,7 @@ amount for a core proposal to be created.
 |---------|---------------------------------|-----------|
 | Deposit | Defines the new deposit amount. | `uint`    |
 
-**Finders Fee proposal** Finders Fee proposals establish the reward a
+**Finders proposal** Finders Fee proposals establish the reward a
 finder should receive for a proposal that is approved.
 
 | Field    | Description                                                  | Data Type |
@@ -184,8 +182,9 @@ Initially, structural proposals will have pre defined values. Those values can b
 | Initial quorum | Quorum |  20% of total current deposits  |
 
 
-
 ## Information Requests
+
+Vega must have some way to report the value of the proposals in terms of its metric. In the future many blockchains will have decentralized exchanges which could allow pricing information to be on-chain, however, in the short term, Vega will need to use an oracle to receive information regarding the value of proposals. Because the core Vega product is not in the business of providing oracle services the development team beleives it would be best to leverage an existing oracle service both centralized and decentralized. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information Vega will default to its own decentralized oracle system that leverages focal points to establish a consensus around outside information.
 
 Schelling points, sometimes called "focal points" in game theory,
 describe a solution for multiple actors to find a common point when
