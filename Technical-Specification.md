@@ -32,7 +32,7 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 ## Proposals and Votes
 
-Vega Fund executes all actions through proposals. These actions might
+Vega executes all actions through proposals. These actions might
 include the creation of a request to fund a project, a call for the sale
 of a token, or an appeal against a change to the current voting quorum.
 There are two categories of proposals: *Financial* and *Structural*.
