@@ -21,7 +21,7 @@ The following section provides an in-dept technical overview of each of these el
 
 The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initally at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the Decision Rewards process.
 
-Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. We anticipate that Vega tokens for other blockchains will be developed along a similar standard.
+Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be developed along a similar standard.
 
 ## Proposals and Votes
 
