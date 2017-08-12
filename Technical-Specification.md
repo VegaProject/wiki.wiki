@@ -18,7 +18,7 @@ The following section provides an in-depth technical overview of each of these e
 
 ## Token Specification
 
-The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initially at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the Decision Rewards process.
+The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initially at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the decision rewards process.
 
 | Category | Monetary Policy |
 | ------------- | ------------- |
