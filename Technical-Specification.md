@@ -127,15 +127,26 @@ outcome of the group (the objective).
 |--------|-------------------------|-----------|
 | Metric | Defines the new metric. This is a contract. | `address` |
 
+
+**Time proposal** Time proposals are used to establish a common time period. This is called a Vega Period.
+outcome of the group (the objective).
+
+| Field  | Description             | Data Type |
+|--------|-------------------------|-----------|
+| Vega Period | Number of blocks in a Vega Period. | `uint` |
+
+
 **Rewards proposal** Rewards proposals are used to establish rules
 around incentive rewards.
 
-| Field                   | Description                                                                       | Data Type |
-|-------------------------|-----------------------------------------------------------------------------------|-----------|
-| Event                   | Sets when and how often decision reward events take place based on a block count. | `uint`    |
-| Reporting               | Sets the total available fee for all reporters during an event.                   | `uint`    |
-| Vesting Period | Set's the number (or part) of years voters should be exposed to the upside and downside of their decisions within a individual proposal.  | `uint`    |
-| Time | How many blocks in a year. This is a Vega year. Because blockchain block times change over time, this needs to be dynamic.  | `uint`    |
+| Field  | Description             | Data Type |
+|--------|-------------------------|-----------|
+| Reporting Event | Set how often the value of proposals are evaluated. | `VegaPeriod`    |
+| Min Decision Exposure | Sets the minimum amount of time a vote must be exoposed to rewards for. | `VegaPeriod`    |
+| Token Conversion | Sets the rate at which rewards are converted to new or burned Vega Tokens | `uint`    |
+
+
+
 
 **Quorum proposal** Quorum proposals are used to establish the minimum
 amount of tokens needed to execute an offer.
