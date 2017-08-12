@@ -4,3 +4,201 @@ The Vega Project (“Vega”) is an effort to create a generalizable system whic
 the group. At its core, Vega is a platform running on distributed ledger technology (aka blockchain) – essentially, database software running on global, decentralized computing networks such as Ethereum, EOS, Tezos and Rootstock. 
 
 Using smart contracts, the Vega Project can: **(a)** enable any participant to introduce proposals to the group, **(b)** enable any participant to support and vote on proposals that have been made by other participants, and **(c)** track the impact of active participants’ decisions on the achievement of the group’s objectives over time. Through the implementation of consensus rules and a carefully designed incentive structure, Vega enables individuals to apply swarm intelligence in the pursuit of their shared objectives, harnessing the wisdom of the crowd to make group decisions for the purpose of maximizing the benefits to the individual participants. Vega is essentially a system for effective digital democracy, which enables any group to manage itself strictly through the consensus of individual actors, provided only that the group is able to establish shared objectives that are clearly and unambiguously defined; precise metrics for assessing the group’s performance in achieving its objectives; and effective incentive structures that properly align the interests of individual participants with the shared interests of the group, all without any centralized control. 
+
+## The Vega Fund – Reinventing Investment Pooling
+
+The initial application of Vega is the Vega Fund ("The Fund”): an actively crowd-managed, autonomous, and decentralized investment fund focused on investments exclusively in the crypto/blockchain asset class. The Vega Fund is Vega Project-based software that enables individual participants to commit capital (initially in the form of Ether – ETH) into a shared capital pool, which will then be held as an Ethereum smart contract. Capital committed to the Vega Fund will be invested in various on-chain assets, such as cryptocurrencies and other blockchain-based tokens issued by third parties, with all investment decisions being based upon the independent voting of participants in the Fund. The Vega Fund software embodies a set of transaction protocols, group decision-making rules, and incentive structures which, all combined, create a system for effective pooling of investments. This enables individual investors to achieve superior investment returns on capital invested in the blockchain asset class, an asset class which is currently very difficult for individual investors to access successfully.
+
+Participants in the Vega Fund choose to commit their capital to the Fund and, thereby, delegate investment authority to the decentralized group decision-making rules. Each participant in the Fund benefits from: **(a)** global, 24/7 deal sourcing, providing access to investment opportunities which otherwise would not be available, **(b)** the collective wisdom of the group for due diligence (taking advantage of a worldwide knowledge base, as well as the combined research and analysis efforts of all the other participants, who have skin in the game and whose economic interests are well aligned), and **(c)** the diversification of risk, which results from the group’s pooling of capital and sharing in a wide variety of separate, independent investments.
+
+Each member of a Vega Fund shares in the investment returns of a Fund based upon the participant’s prorata share of the Fund’s total capital, as group investments increase the value of Vega Fund Tokens. Additionally, each participant can take advantage of the opportunity to earn additional incentive rewards in the form of Fund Tokens in exchange for active proposal-creation and voting participation, if such participation contributes to the group’s overall success. Fund Token rewards are further distributed to participants who provide relevant and accurate data on the performance of fund assets, based on reporting to a Fund's decentralized oracle database. Overall, Vega Fund software will have ample opportunity for return on investment, regardless of the level of participation.
+
+## Digital Democracy with Accountability and a Meritocracy Overlay
+
+Each participant in the Vega Fund shares in the investment returns of
+the Fund based upon his or her pro rata share of the Fund’s total
+capital. More importantly, each participant can take advantage of the
+opportunity to earn additional incentive rewards in exchange for active
+participation in the Fund, to the extent that such participation
+contributes to the group’s overall success. Participants are not
+required to be active. However, incentive rewards are available to
+active participants, based upon three types of contributions:
+
+**(a)** the creation of investment proposals (which are made available to
+the group), for which participants earn rewards and penalties based upon
+each proposal's actual returns;
+
+**(b)** participation in votes on investment proposals, also with incentive
+rewards and penalties based on each proposal's returns;
+
+**(c)** the provision of performance-tracking services rendered to the group
+in the form of data reporting on the Fund's assets, rewarded through
+payment for these services.
+
+\[Notes regarding the structure of incentives for active participants:
+
+The Fund will specify the required format and other parameters for
+investment proposals which can be submitted for group consideration.
+Also, in order to discourage low-quality proposals, the Fund will likely
+impose some sort of economic penalty upon participants who make
+proposals that are ultimately disapproved by the group.\]
+
+It is intended that participants will receive positive rewards for
+having voted to approve investment proposals that turn out to be good
+investments for the group, as well as for having voted to reject
+investment proposals that turn out to be poor investments for the group
+(or that would have turned out to be poor investments had they been
+approved by the group).
+
+Also, an active participant will be penalized through the reward system
+in cases where he or she voted to approve an investment proposal that
+turns out to be a poor investment for the group, or when the participant
+voted to disapprove an investment that turns out to be good investment
+for the group (or that would have turned out to be a good investment if
+it had been approved by the group).
+
+In other words, the intent is to reward the participant for having
+expressed good investment judgment, insight, and wisdom (as revealed by
+subsequent actual market returns) for each investment decision,
+regardless of whether the participant’s vote corresponded to the
+decision of the group or not. This is a critical element of the
+incentive structure, since it rewards independent thinking, regardless
+of the popularity of each decision. Independent thinking is essential to
+the “wisdom of the crowd” concept actually working in practice.
+
+As a side note, for each investment decision, the system must not allow
+individual participants to see the votes of the other participants until
+the voting period for the investment decision has closed (i.e., blind
+voting is required in order to avoid the adverse influence of “group
+think”).
+
+Voting rewards will be based on calculations of return-on-decision, but
+the rewards may be implemented through block rewards that are issued
+probabilistically, in a manner similar to what is contemplated under
+proof-of-stake.
+
+Additionally, the intent is that voting weight will be adjusted
+continuously based upon each participant’s relative return-on-decision
+track record over time. Thus, the intent is not only to reward
+individuals who make better intellectual contributions to the group
+(thereby encouraging them to share their wisdom), but also to give
+greater weight to the ideas of those who demonstrate over time that they
+make better decisions on average. At the same time, the system will
+continue to benefit from the ideas of the entire group. In other words,
+the Vega Fund’s investment decisions do not depend on simple democratic
+majority votes, which would leave investment decisions vulnerable to
+fads and the crowd mentality. Instead, Vega can be thought of as
+democracy with accountability, with an overlay of meritocracy which
+benefits not just those who demonstrate good decision-making, but all
+the participants, including those who just benefit passively from their
+wiser co-participants’ decisions.
+
+The Ethereum blockchain has no built-in mechanism for determining the
+value of the Fund’s assets, so in order to track return-on-decision for
+the active participants, the Fund requires a reliable outside data feed
+which regularly updates the Fund’s valuation data. Vega intends to use
+the Fund’s own participants as distributed oracles for this purpose,
+using the concept of Schelling Points; oracles will receive incentive
+rewards for reporting values to the Fund, while being exposed to
+potential penalties in the event of any inaccurate valuation reporting
+(as indicated by valuations which are outside a reasonable range around
+the average values reported by all the oracles). \[See “SchellingCoin: A
+Minimal-Trust Universal Data Feed”, Vitalik Buterin, March 28, 2014.\]
+
+The incentive structure embodied in the Vega Fund contract encourages
+participants: **(a)** to search actively for attractive investment
+opportunities and to make those opportunities available to the Fund; **(b)**
+to perform independent research and analysis which contributes to the
+collective wisdom of the group, enabling the Fund to make wise
+investment decisions which benefit all the participants jointly; and **(c)**
+to collect, validate, and record valuation data so that the Fund can
+accurately measure its overall performance and the return-on-decision
+over time for each decision-action of each active participant, improving
+the collective wisdom of the Fund over time through continuous
+adjustment of voting weights to reflect proven investment performance of
+individual participants.
+
+In addition, the incentive structure discourages individual participants
+from taking actions which are counterproductive to the group’s common
+interests (such as creating unattractive investment proposals, casting
+votes for which there is negative return-on-decision over time, and
+reporting of Fund asset values inaccurately). Also, Vega intends to make
+all incentive rules dynamic, with rates of incentive rewards and
+penalties being adjustable through proposals made by Fund participants,
+subject to approval by the group. Finally, it should be noted that the
+initial coding may provide for various voting thresholds which are
+permanent, so that certain incentive arrangements require greater
+consensus before modification of rules can take place (for example, some
+types of proposals may be approved based on only a weighted-majority,
+while other types of proposals may require two-thirds or a higher rate
+of approval).
+
+
+## Resistance is Futile
+
+In some ways, the Vega Fund resembles a traditional hedge fund, mutual
+fund, or venture capital fund. However, the Vega Fund replaces the
+centralized, exclusive, restricted and opaque model of the traditional
+fund industry with an alternative investment model that is completely
+reversed. The Vega Fund is a decentralized, open, and transparent
+investment platform – available to anyone who has access to the
+internet, anywhere, at any time. Additionally, the Vega Fund eliminates
+the “manager risk” and the “counterparty risk” inherent in traditional
+fund investing, because with the Vega Fund there is no centralized fund
+manager, and there is no centralized custody of capital. With the Vega
+Fund, the Fund “manager” is the collective mind of the participants,
+acting through an open-source Ethereum contract, and the Fund’s capital
+is held only on the public Ethereum blockchain.
+
+There are other initiatives underway in the crypto space which, on first
+pass, may seem similar to the Vega Fund because, like the Vega Fund,
+they are focused on pooling capital for investment in crypto assets
+(Blockchain Capital and Polychain Capital being two examples). However,
+in Vega’s view, these other initiatives are conceptually misguided. They
+seek to invest in an asset class which is fundamentally all about
+decentralization, and yet they are themselves structured around
+centralized control.
+
+\[Note: Of course, Vega may also be considered in some ways to resemble
+The DAO; however, the Vega Fund’s decision-making and incentive
+structures are substantially different.\]
+
+Vega believes that, over time, the hive mind of the Vega Fund will prove
+superior as an allocator of capital when compared to any individual fund
+manager or small group of investment professionals. In the Vega Fund, a
+myriad of participants will be assimilated, each adding his or her own
+distinctive knowledge and experience, and the contributions of the many
+will be harnessed to serve the interests of the hive. Vega expects that
+the Vega Fund will not only produce superior returns for participants,
+but will also demonstrate the viability of Vega’s approach to
+decentralized management, paving the way for the Vega system to be used
+in other funds focused on different asset classes, as well as in various
+additional applications beyond financial investing, potentially
+disrupting centralized approaches to management in a variety of fields.
+
+## Vega Fund Token
+
+Investors in the Vega Fund participate through ownership of one or more
+Vega Fund Tokens (VFT). VFT represent proportional access to the
+cryptocurrency assets held by the Fund itself. Issuance of Vega Fund
+Tokens will first occur in a limited pre-sale, open only to the initial
+developers and other parties directly involved in the creation of the
+project. Following the pre-sale, tokens will then be available to any
+investors through an initial token launch ("ITL"), which will be
+announced in advance and which will open at a preset date and time.
+Subsequently, Vega expects that, after the initial token launch, VFT
+will be available on established cryptocurrency exchanges such as
+ShapeShift, Poloniex, Kraken, etc., as well as on other secondary
+markets.
+
+All purchases of VFT in both the pre-sale and the initial token launch
+will be made by transfer of Ethereum tokens (ETH) from each investor
+directly to the autonomous Vega Token Ethereum Contract (the
+“Contract”), the same contract which will then issue all VFT.
+
+100% of the capital paid into the Vega Token Contract will be committed to the Fund.
+No capital paid into the Contract during the pre-sale or the initial
+token sale will be paid out to any developer or promoter in connection
+with the capital raise. This means initial developers intend to be
+purchasers of tokens from the Contract, just like other investors who
+purchase tokens in the initial token launch.
