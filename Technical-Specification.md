@@ -299,11 +299,11 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 The following section will describe how Continuous Decision Rewards are calculated. 
 
-### Formulas
+### CDR Formulas
 
-Current Value = C<sub>v</sub>
+- Current Value = C<sub>v</sub>
 
-Starting Value = S<sub>v</sub>
+- Starting Value = S<sub>v</sub>
 
 **1.** Return On Decision = ROD = S<sub>v</sub> - S<sub>v</sub>
 
@@ -327,6 +327,44 @@ The "Reward" is the number of tokens a given address will receive or lose after 
 
 In order to get the current Deposit balance of a given account, the system divides the Reward of a single voter by the absolute value of the total Rewards for all current voters in the system and then multiplies that number by the Token Conversion number provided in a Rewards proposal.
 
+
+The following section will highlight how CDR works through a few examples.
+
+### CDR Examples
+
+We need to first establish some base variables that describe the current state:
+
+Total Token Supply = 12,000,000
+
+Total Deposit Balances = 1,200,000
+
+Average Account Deposit Balance = 3,000
+* There are ~400 accounts deposited.
+
+Token Conversion = 120,000 = 10% of Total Deposit Balances
+
+|Total Rewards| = 175,000
+
+
+**Example A: Voter votes in support and proposal has positive CAGR**
+- Stake +100 = `toApprove(100)`
+- Proposal CAGR = +50%
+- Tokens = 34 = ((+100 * +50%) / 175,000) * 120,000
+
+**Example B: Voter votes not in support and proposal has negative CAGR**
+- Stake -100 = `toDeny(100)`
+- Proposal CAGR = -50%
+- Tokens = 34 = ((-100 * -50%) / 175,000) * 120,000
+
+**Example C: Voter votes in support and proposal has negative CAGR**
+- Stake +100 = `toApprove(100)`
+- Proposal CAGR = +50%
+- Tokens = -34 = ((100 * -50%) / 175,000) * 120,000
+
+**Example D: Voter votes not in support and proposal has positive CAGR**
+- Stake -100 = `toDeny(100)`
+- Proposal CAGR = -50%
+- Tokens = -34 = ((-100 * +50%) / 175,000) * 120,000
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
