@@ -263,6 +263,7 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 **1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
 
 **2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, the amount of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is refered to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
+
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
 
 `if(_support == true): return toApprove; else if (_support == false): return toDeny;`
@@ -270,17 +271,17 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
 `withdrawal(address _who, uint _tokens)`
 
-Vega tokens can exist in two states: _passive, or staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Staked state is exposed to voting risk and is no longer transferable. At any given time, a participant will only be exposed to a total token risk equal to the deposited tokens. 
+Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
 
 ### Token States
 
-- Passive: ERC-20 functionality.
+- Passive: ERC-20 MiniMe functionality
 
-- Staked: subject to rewards and risk of a proposal, not transferable for the duration of the proposal.
+- Deposited: not transferable, voting functionality
 
+- Staked: not transferable, no voting functionality, staked for the pending period of a proposal. (used for cumulative voting)
 
-
-The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof Of Stake; it is important for a system to have the ability to penalize bad behavior. 
+The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
 
 Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
 
@@ -289,6 +290,8 @@ A participant can simultaneously, with the creator, have the benefit of only bei
 Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
 
 The following section will describe how Continuous Decision Rewards are calculated. 
+
+
 
 ### Formulas
 
