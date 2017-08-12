@@ -11,24 +11,11 @@ Vega software executes all group actions through a democratic process, which ess
 
 The following section provides an in-depth technical overview of each of these elements.
 
--   [Token Specification](#token-specification)
 -   [Proposals and Votes](#proposals-and-votes)
 -   [Information Requests](#information-requests)
 -   [Continuous Decision Rewards](#continuous-decision-rewards)
+-   [Token Specification](#token-specification)
 
-## Token Specification
-
-The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initially at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the decision rewards process.
-
-| Category | Monetary Policy |
-| ------------- | ------------- |
-| Total supply | Non-fixed |
-| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
-| Divisibility | 18 decimal points |
-| Issuance methods | Finders Fees, Continuous Decision Rewards |
-| Destruction methods | Continuous Decision Rewards |
-
-Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be developed along a similar standard.
 
 ## Proposals and Votes
 
@@ -383,3 +370,16 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
    - cost of time
 
 
+## Token Specification
+
+The core of decision-making in Vega software is based on Vega tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initially at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the decision rewards process.
+
+| Category | Monetary Policy |
+| ------------- | ------------- |
+| Total supply | Non-fixed |
+| Standard | ERC-20 - ERC-223; Whatever becomes the standard at the time of launch. |
+| Divisibility | 18 decimal points |
+| Issuance methods | Finders Fees, Continuous Decision Rewards |
+| Destruction methods | Continuous Decision Rewards |
+
+Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be developed along a similar standard.
