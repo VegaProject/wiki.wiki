@@ -305,7 +305,7 @@ Current Value = C<sub>v</sub>
 
 Starting Value = S<sub>v</sub>
 
-**1.** Return On Decision = ROD = <sub>v</sub> - S<sub>v</sub>
+**1.** Return On Decision = ROD = S<sub>v</sub> - S<sub>v</sub>
 
 **2.** Compound Annual Growth Rate = CAGR = ROD<sup>(1 / `VegaPeriods`)</sup> - 1
 
