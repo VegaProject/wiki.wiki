@@ -2,15 +2,14 @@
 
 Vega software executes all group actions through a democratic process, which essentially breaks down into three consecutively processed elements:
 
-- **Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
+- **Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through staking Vega tokens.
 
-- **Information Requests:** Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
+- **Information Requests:** Following the expiration of a proposal Vega issues a request every so often for data metrics on a proposal. This data is used to attach values to proposals.
 
-- **Continuous Decision Rewards:** After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
+- **Continuous Decision Rewards:** After Vega determines the value of any given proposal, active participants that voted on the proposal are either paid in new Vega Tokens or lose a portion of their existing ones depending on the value of their decisions.
 
-In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. Internal governance (or "Structural") proposals are strictly for setting change within Vega software, and are not subject to information reporting or decision rewards.
 
-The following section provides an in-dept technical overview of each of these elements.
+The following section provides an in-depth technical overview of each of these elements.
 
 -   [Token Specification](#token-specification)
 -   [Proposals and Votes](#proposals-and-votes)
@@ -19,7 +18,7 @@ The following section provides an in-dept technical overview of each of these el
 
 ## Token Specification
 
-The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initally at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the Decision Rewards process.
+The core of decision-making in Vega software is based on Vega smart-contract issued tokens. Tokens are essentially a representative of proportional voting power, as a percentage of the total amount of tokens in existence. Tokens are to be issued initially at smart-contract launch in a fixed amount, in any sort of distribution method. Following this, tokens will be continuously created and destroyed at a controllable rate as part of the Decision Rewards process.
 
 | Category | Monetary Policy |
 | ------------- | ------------- |
@@ -192,7 +191,7 @@ Initially, structural proposals will have pre defined values. Those values can b
 
 ## Information Requests
 
-Vega must have some way to report the value of the proposals in terms of its metric. In the future many blockchains will have decentralized exchanges which could allow pricing information to be on-chain, however, in the short term, Vega will need to use an oracle to receive information regarding the value of proposals. Because the core Vega product is not in the business of providing oracle services the development team beleives it would be best to leverage an existing oracle service both centralized and decentralized. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information Vega will default to its own decentralized oracle system that leverages focal points to establish a consensus around outside information.
+Vega must have some way to report the value of the proposals in terms of its metric. In the future many blockchains will have decentralized exchanges which could allow pricing information to be on-chain, however, in the short term, Vega will need to use an oracle to receive information regarding the value of proposals. Because the core Vega product is not in the business of providing oracle services the development team believes it would be best to leverage an existing oracle service both centralized and decentralized. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information Vega will default to its own decentralized oracle system that leverages focal points to establish a consensus around outside information.
 
 Schelling points, sometimes called "focal points" in game theory,
 describe a solution for multiple actors to find a common point when
@@ -268,7 +267,7 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 
 **1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
 
-**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, the amount of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is refered to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
+**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, a number of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is referred to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
 
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
 
