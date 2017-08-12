@@ -255,9 +255,7 @@ of the "Range" are penalized and a portion of their rewards are burned.
 
 ## Continuous Decision Rewards 
 
-Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward
-provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and
-create opportunity for individual profit.
+Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
 The following diagram illustrates the simple mechanism through which Continuous Decision Rewards are determined. Market "Gain" is the potential or actual profitability of a proposal within the fund over a given period of time, **regardless of whether the proposal was executed or not**. A "yes" vote for a proposal resulting in
 a Gain or a "no" vote for a proposal resulting in a loss yields a positive reward. A "no" vote for a proposal resulting in a Gain or a "yes" vote for a proposal resulting in a loss results in a penalty (realized risk).
@@ -345,7 +343,6 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
 
 |Total Rewards| = 175,000
 
-
 **Example A: Voter votes in support and proposal has positive CAGR**
 - Stake +100 = `toApprove(100)`
 - Proposal CAGR = +50%
@@ -366,11 +363,21 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
 - Proposal CAGR = -50%
 - Tokens = -34 = ((-100 * +50%) / 175,000) * 120,000
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+### Game Theory Behind CDR
+
+- The group in total makes negative decisions, but I make positive ones.
+
+- The group in total makes positive decisions, but I make negative ones.
+
+- If the group makes good decisions passive holders pay in dilution. If the group makes bad decisions the depositors pay the passive holders in equity.
+
+- As CAGR approaches zero over time, I will receive some of my lost tokens back.
+
+   - cost of time
+
+- As CAGR approaches zero over time, I will lose some of my token gains.
+   
+   - cost of time
 
 
-It's important to note that the reward system of Vega is not zero-sum. Nick Szabo highlights why a zero-sum Futarchy model more often than not will not be effective governance model: 
-
-_"The problem of "morons' money", deemed by Mencius to be the money of some less-informed fraction of players who are disincentivized to play the zero-sum prediction game, actually means the money of anybody with information worse than the best player's information. Since it's a zero-sum game, and much less entertaining than sports betting, any money that is stupider than the average money has a disincentive to play -- in sharp contrast to normal positive-sum markets. But when the less-informed half of the players leave the market, we have a new half of the market that has a disincentive to play, and so on. There's only one person left for whom it would be rational to play, if there were any market left. Prediction markets can work in an experiment only because students of the professor or fans of the idea feel they have a duty to play, or want to signal to fans that they like the idea, or because there are a few people who, like the much larger population of sports bettors, find it genuinely entertaining and thus worth wasting some time and/or money on. Robin I believe has tacitly recognized this problem in his proposals to goose these markets with subsidies. But how big subsidies are needed? It's a high-risk market, so you need to guarantee a high rate of positive return to the average player to compensate for the risk if you want good information entering the market." - Szabo_
-
-This shows the importance of making the voting not zero-sum. Because ROD has no limit in terms of positive numbers voters are subject to much greater returns than the potential losses they face. On the flip side, ROD cannot go less than -100%. This means that if you vote `toDeny` and the proposal faces an ROD of less than 0, you are at a maximum subject to earning a payout of 2, your initial stake X 2. This is not a problem because (a) users should be subject in general to more positive rewards than possible losses or else we will see a lack of participation, (b) even if you have a greater potential upside if you vote `toApprove` if you believe a proposal is going to result in a negative outcome than you are still going to vote `toDeny`, and (c) you only have a limited amount of tokens to stake, so users are forced to pick the proposals and proposal positions that give them the highest expected value per token staked.
