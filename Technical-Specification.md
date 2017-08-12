@@ -2,11 +2,11 @@
 
 Vega software executes all group actions through a democratic process, which essentially breaks down into three consecutively processed elements:
 
-**Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
+- **Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through depositing Vega software tokens. All proposals must meet a preset quorum and must gain a majority "yes" votes to succeed.
 
-**Information Requests:** Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
+- **Information Requests:** Following the expiration of a proposal, regardless of if it passes or fails, Vega issues a request for pricing information on proposal-specific asset. Users providing the requested data are rewarded in Vega tokens for giving accurate information. This data is used to analyze the real or potential performance of each proposal over time.
 
-**Continuous Decision Rewards:** After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
+- **Continuous Decision Rewards:** After Vega determines the performance of any given proposal, deposits placed by proposal creators and voters are returned. These intial deposits are rewarded or penalized depending on proposal performance in relation to each voter's decision.
 
 In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. Internal governance (or "Structural") proposals are strictly for setting change within Vega software, and are not subject to information reporting or decision rewards.
 
