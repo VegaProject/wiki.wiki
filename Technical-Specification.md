@@ -6,7 +6,7 @@ Vega software executes all group actions through a democratic process, which ess
 
 - **Information Requests:** Following the expiration of a proposal Vega issues a request every so often for data metrics on a proposal. This data is used to attach values to proposals.
 
-- **Continuous Decision Rewards:** After Vega determines the value of any given proposal, active participants that voted on the proposal are either paid in new Vega Tokens or lose a portion of their existing ones depending on the value of their decisions.
+- **Continuous Decision Rewards:** After Vega determines the value of a given proposal, active participants that voted on the proposal are either paid in new Vega Tokens or lose a portion of their existing ones depending on the value of their decisions.
 
 
 The following section provides an in-depth technical overview of each of these elements.
