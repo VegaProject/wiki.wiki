@@ -372,6 +372,10 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
 
 - If the group makes good decisions passive holders pay in dilution. If the group makes bad decisions the depositors pay the passive holders in equity.
 
+
+- If you take into account time, those who make good decisions suffer from time, and those who make bad decisions gain from time.
+
+
 - As CAGR approaches zero over time, I will receive some of my lost tokens back.
 
    - cost of time
