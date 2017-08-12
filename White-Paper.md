@@ -589,3 +589,9 @@ The core of decision-making in Vega software is based on Vega tokens. Tokens are
 | Destruction methods | Continuous Decision Rewards |
 
 Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be developed along a similar standard.
+
+# Conclusion
+
+_A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
+
+Vega was originally conceived as a kind of public utility that allows people from all over the globe to participate and express ownership in a completely decentralized organization that lives only on the internet itself. What is most interesting about Vega is that the organization has no centralized authority and single point of failure. In a sense, you can think of Vega as this group that exists both nowhere and everywhere. It is the idea that an organization can be invisible in terms of its physical appearance, however actually manifests itself in every societal structure and region of the population connected to the internet.
