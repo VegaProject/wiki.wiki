@@ -263,8 +263,9 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 **1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
 
 **2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, the amount of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is refered to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
-
 `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+`if(_support == true): return toApprove; else if (_support == false): return toDeny;`
 
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
 `withdrawal(address _who, uint _tokens)`
