@@ -136,7 +136,6 @@ outcome of the group (the objective).
 
 
 **Time proposal** Time proposals are used to establish a common time period. This is called a Vega Period.
-outcome of the group (the objective).
 
 | Field  | Description             | Data Type |
 |--------|-------------------------|-----------|
