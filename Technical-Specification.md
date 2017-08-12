@@ -117,7 +117,7 @@ exchange for some kind of contract.
 ### Structural
 
 Structural proposals are used to redefine and improve the structure of
-the Vega Fund. These proposals are used to make decisions regarding
+the Vega. These proposals are used to make decisions regarding
 topics such as internal governance mechanisms, voting quorums, fees,
 inflation, metrics, etc. It is important to allow for structural change,
 given that launched code is permanent; therefore, there must be
