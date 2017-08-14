@@ -8,5 +8,4 @@ Vega
 Applications
  - [Decentralized Hedge Fund](https://github.com/VegaProject/wiki/wiki/decentralized-hedge-fund)
  - [The Autonomous CEO](https://github.com/VegaProject/wiki/wiki/the-autonomous-ceo)
- - [Alternative DPoS Voting](https://github.com/VegaProject/wiki/wiki/alternative-dpos-voting)
  - [Further Applications](https://github.com/VegaProject/wiki/wiki/further-applications)
