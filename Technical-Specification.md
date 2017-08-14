@@ -8,7 +8,7 @@ Vega software executes all group actions through a democratic process, which ess
 
 3. **Continuous Decision Rewards:** After Vega determines the value of a given proposal, active participants that voted on the proposal are either paid in new Vega Tokens or lose a portion of their existing ones depending on the value of their decisions.
 
-In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. Internal governance (or "Structural") proposals are strictly for setting change within Vega software, and are not subject to information reporting or decision rewards.
+In addition, Vega proposals may be used for internal governance issues, for example changing reward amounts or proposal expiration times. This software feature is added under the assumption that Vega implementations must have the ability to adapt to external change.
 
 The following section provides an in-depth technical overview of each of these elements.
 
@@ -16,7 +16,6 @@ The following section provides an in-depth technical overview of each of these e
 -   [Proposals and Votes](#proposals-and-votes)
 -   [Information Requests](#information-requests)
 -   [Continuous Decision Rewards](#continuous-decision-rewards)
--	[Internal Governance](#internal-governance)
 
 ## Vega Tokens
 
@@ -28,7 +27,7 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 ### Proposals
 
-Proposals are the general method through which every democratic decision in the Vega system occurs. Different types of proposals require different parameters upon creation, in addition to a name, description, and duration. 
+Proposals are the general method through which every democratic decision in the Vega system occurs. Different types of proposals require different parameters upon creation, in addition to the following common parameters:
 
 | Field       | Description                                                                                                               | Data Type |
 |-------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
@@ -36,7 +35,7 @@ Proposals are the general method through which every democratic decision in the 
 | Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
 | Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
 
-### Proposal Types
+### Financial Action
 
 Financial proposals are used to drive financial actions within Vega.
 They are intended to be simple and only impose a few types of data
@@ -70,78 +69,33 @@ exchange for some kind of contract.
 | Token    | The token used in the transaction. If not defined default to Ether. | `address` |
 | Amount   | Defines a number of tokens to send.                                 | `uint`    |
 
-**Structural** Structural proposals are used to redefine and improve the structure of
-the Vega. These proposals are used to make decisions regarding
-topics such as internal governance mechanisms, voting quorums, fees,
-inflation, metrics, etc. It is important to allow for structural change,
-given that launched code is permanent; therefore, there must be
-predefined proposals to allow for this change. For example: in a
-situation where the initially established metric is the average of
-Bitcoin and Ether, and perhaps Bitcoin is suddenly no longer a viable
-currency, the metric can be changed to reflect the new market situation
-accurately.
-
-**Metric proposal** Metric proposals are used to establish the desired
-outcome of the group (the objective).
-
-| Value | Description | Initial Value |
-|-------------|----------------|-----------|
-| Vega Cycle | Length in blocks of one Vega cycle |  64,800 (1/2 month) |
-| Reporting Length | Amount of Vega cycles  |  1 Vega period  |
-| Required Exposure | Rewards |  6 Vega period  |
-| Token Mint | As a percentage of total voter deposits |  0.1 (10%)  |
-| Proposal deposit | Amount of tokens needed to create a proposal of any type |  5 Vega tokens  |
-
-[Do we need these ones?]
-| Finders fee | ??? |  5 Vega tokens  |
-| Initial metric | Metric |  5 Vega tokens  |
-| Initial quorum | Percentage of total voter deposits to meet quorum |  20% of total current deposits  |
-
-
-**Rewards proposal** Rewards proposals are used to establish rules
-around incentive rewards.
-
-| Field                   | Description                                                                       | Data Type |
-|-------------------------|-----------------------------------------------------------------------------------|-----------|
-| Event                   | Sets when and how often decision reward events take place based on a block count. | `uint`    |
-| Reporting               | Sets the total available fee for all reporters during an event.                   | `uint`    |
-| Vesting Period | Set's the number (or part) of years voters should be exposed to the upside and downside of their decisions within a individual proposal.  | `uint`    |
-| Time | How many blocks in a year. This is a Vega year. Because blockchain block times change over time, this needs to be dynamic.  | `uint`    |
-
-**Quorum proposal** Quorum proposals are used to establish the minimum
-amount of tokens needed to execute an offer.
-
-| Field  | Description             | Data Type |
-|--------|-------------------------|-----------|
-| Quorum | Defines the new quorum. | `uint`    |
-
-**Deposit proposal** Deposit proposals establish the required deposit
-amount for a core proposal to be created.
-
-| Field   | Description                     | Data Type |
-|---------|---------------------------------|-----------|
-| Deposit | Defines the new deposit amount. | `uint`    |
-
-**Finders Fee proposal** Finders Fee proposals establish the reward a
-finder should receive for a proposal that is approved.
-
-| Field    | Description                                                  | Data Type |
-|----------|--------------------------------------------------------------|-----------|
-| Fee      | Defines the new finders fee.                                 | `uint`    |
-| Multiple | Defines the new multiple from the initial creator's deposit. | `uint`    |
-
-Initially, structural proposals will have pre defined values. Those values can be seen in the table below:
-
 
 ### Proposal States
 
-Upon creation, proposals progress through several sequential states:
+Upon creation, financial proposals progress through several sequential states: [incomplete section]
 
 1. Voting:
 
 2. Reporting:
 
 3. Completion: 
+
+### Internal Governance
+
+Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to information reporting or decision rewards. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
+
+| Value | Description | Initial Value |
+|-------------|----------------|-----------|
+| Vega Cycle | Length in blocks of one Vega cycle |  64,800 (1/2 month) |
+| Reporting Length | Amount of Vega cycles  |  1 Vega cycle  |
+| Required Exposure | Amount of Vega cycles |  6 Vega cycles  |
+| Token Mint | Range of which  |  0.1 (10%)  |
+| Proposal deposit | Amount of tokens needed to create a proposal of any type |  5 Vega tokens  |
+
+[Do we need these ones?]
+| Finders fee | ??? |  5 Vega tokens  |
+| Initial metric | Metric |  5 Vega tokens  |
+| Initial quorum | Percentage of total voter deposits to meet quorum |  20% of total current deposits  |
 
 
 ## Information Requests
@@ -338,6 +292,4 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
    
    - cost of time
 
-## Internal Governance
 
-[description of structural proposals]
