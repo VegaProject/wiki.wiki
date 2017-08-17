@@ -91,13 +91,12 @@ Voting on proposals begins immediately after proposal creation and ends after th
 
 Given the difficultly in predicting participation levels the quorum must be able to adjust automatically over time. The following formula outlines how Vega adjusts the quorum each cycle:
 
-	```
 	new quorum = 0.2q + 0.8n 
 
 	where
 	q = current quorum
 	n = average of proposal participation in last Vega cycle
-	```
+
 
 The quorum calculation ignores proposals with less than 5% participation in `n` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which is unlikely to be reached. Voters have the option to disable this feature and set a _Static Quorum_ through a structural proposal.
 
@@ -128,11 +127,11 @@ Vega uses a cumulative voting procedure. There are two important aspects of impl
 
 Any holder of any amount of Vega tokens is eligible to vote on all proposals. Voting on a proposal follows a fairly simple process:
 
-	1. Vega tokens must first be deposited into the Vega contract through `deposit(uinit _tokens)`.
+1. Vega tokens must first be deposited into the Vega contract through `deposit(uinit _tokens)`.
 
-	2. Deposited tokens are eligible for staking as a proportionally weighted "yes" or "no" vote on active proposals. Through `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)` users specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
+2. Deposited tokens are eligible for staking as a proportionally weighted "yes" or "no" vote on active proposals. Through `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)` users specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
 
-	3. Staked tokens are held for a minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting.
+3. Staked tokens are held for a minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting.
 
 
 ## Information Requests
