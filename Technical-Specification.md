@@ -54,7 +54,7 @@ For clarity, finacial proposals are categorized into two types as specified by t
 
 **Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
 
-**Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation???] 
+**Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation and define in vega open?] 
 
 ### Internal Governance
 
@@ -66,14 +66,15 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 | Reporting Length | Amount of Vega cycles  |  `1`  |
 | Required Exposure | Amount of Vega cycles |  `6`  |
 | Token Mint | Percentage of total existing tokens  |  `0.1` (10%)  |
-| Proposal deposit | Amount of Vega tokens |  `5`  |
+| Proposal Deposit | Amount of Vega tokens |  `5`  |
 | Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
-| Static Quorum | Should the quorum change? | `false` |
+| Static Quorum | Should the quorum auto-adjust? | `false` |
 
 [Do we need these ones?]
 | Finders fee | ??? |  5 Vega tokens  |
 | Initial metric | Metric |  5 Vega tokens  |
 
+[Liquidation proposal, different quorum]
 
 ### Voting Process
 
@@ -90,10 +91,6 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 
 Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
 
-#### Quorum
-
-
-
 #### Token States
 
 - Passive: ERC-20 MiniMe functionality
@@ -109,6 +106,13 @@ Deposited tokens may be staked which exposes a participant to risk equal to the 
 A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
 
 Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
+
+#### Quorum
+
+> Q = 0.2Q + .8q
+>
+> Where Q = current quorum;
+> q = average proposal participation per Vega cycle 
 
 
 ## Information Requests
