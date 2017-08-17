@@ -60,22 +60,55 @@ For clarity, finacial proposals are categorized into two types as specified by t
 
 Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to information reporting or decision rewards. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
 
-| Value | Description | Initial Value |
+| Value | Required Value | Initial Value |
 |-------------|----------------|-----------|
-| Vega Cycle | Length in blocks of one Vega cycle |  64,800 (1/2 month) |
-| Reporting Length | Amount of Vega cycles  |  1 Vega cycle  |
-| Required Exposure | Amount of Vega cycles |  6 Vega cycles  |
-| Token Mint | Range of which  |  0.1 (10%)  |
-| Proposal deposit | Amount of tokens needed to create a proposal of any type |  5 Vega tokens  |
+| Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
+| Reporting Length | Amount of Vega cycles  |  `1`  |
+| Required Exposure | Amount of Vega cycles |  `6`  |
+| Token Mint | Percentage of total existing tokens  |  `0.1` (10%)  |
+| Proposal deposit | Amount of Vega tokens |  `5`  |
+| Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
+| Static Quorum | Should the quorum change? | `false` |
 
 [Do we need these ones?]
 | Finders fee | ??? |  5 Vega tokens  |
 | Initial metric | Metric |  5 Vega tokens  |
-| Initial quorum | Percentage of total voter deposits to meet quorum |  20% of total current deposits  |
+
 
 ### Voting Process
 
+**1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
+
+**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, a number of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is referred to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
+
+`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+
+`if(_support == true): return toApprove; else if (_support == false): return toDeny;`
+
+**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
+`withdrawal(address _who, uint _tokens)`
+
+Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
+
 #### Quorum
+
+
+
+#### Token States
+
+- Passive: ERC-20 MiniMe functionality
+
+- Deposited: not transferable, voting functionality
+
+- Staked: not transferable, no voting functionality, staked for the duration a proposal is in the Pending state. (used for cumulative voting)
+
+The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
+
+Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
+
+A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
+
+Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
 
 
 ## Information Requests
@@ -150,38 +183,6 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 
 
 [![Offer_Tree](https://image.ibb.co/h8TvqF/Reward_Tree.png)]()
-
-
-### Voting Process
-
-**1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
-
-**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, a number of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is referred to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
-
-`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
-
-`if(_support == true): return toApprove; else if (_support == false): return toDeny;`
-
-**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
-`withdrawal(address _who, uint _tokens)`
-
-Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
-
-### Token States
-
-- Passive: ERC-20 MiniMe functionality
-
-- Deposited: not transferable, voting functionality
-
-- Staked: not transferable, no voting functionality, staked for the duration a proposal is in the Pending state. (used for cumulative voting)
-
-The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
-
-Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
-
-A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
-
-Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
 
 The following section will describe how Continuous Decision Rewards are calculated. 
 
