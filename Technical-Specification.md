@@ -27,7 +27,9 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 ### Proposals
 
-Proposals are the general method through which every democratic decision in the Vega system occurs. Different types of proposals require different parameters upon creation, in addition to the following common parameters:
+Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are not subject to review by any central authority, meaning they are exclusively decided on by Vega token holders. 
+
+Various types of proposals are outlined in this section, each of which require specific parameters. However all proposals share these three common parameters:
 
 | Field       | Description                                                                                                               | Data Type |
 |-------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
@@ -35,7 +37,12 @@ Proposals are the general method through which every democratic decision in the 
 | Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
 | Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
 
-Creation of a proposal requires a Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same rewards system as all other votes.
+Any user is able to create proposals, as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same rewards system as all other votes.
+
+#### Creating Proposals
+
+A user can create a proposal through the following process
+	1. [technical how-to create proposal, as in how a function might look]
 
 ### Financial Action
 
@@ -63,8 +70,8 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 | Value | Required Value | Initial Value |
 |-------------|----------------|-----------|
 | Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
-| Reporting Length | Amount of Vega cycles  |  `1`  |
-| Required Exposure | Amount of Vega cycles |  `6`  |
+| Reporting Length | Amount of Vega cycles  |  `1` (1/2 month) |
+| Required Exposure | Amount of Vega cycles |  `6` (3 months) |
 | Token Mint | Percentage of total existing tokens  |  `0.1` (10%)  |
 | Proposal Deposit | Amount of Vega tokens |  `5`  |
 | Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
@@ -78,18 +85,28 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 
 ### Voting Process
 
-**1. Deposit** First, a participant deposits tokens into a voting contract. `deposit(uint _tokens)`
+Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of all Vega tokens). Successful proposals are executed by the Vega contract. Regardless of results votes are logged and linked to deposits in order to determine rewards in a later step.
 
-**2. Vote** Once tokens are deposited, a participant may vote in favor or against any pending proposal by proving the Id of the proposal, a number of tokens to allocate, and the position of support. If a participant votes in support of a proposal there voting record is referred to as a `toApprove` voter. If a participant votes against a proposal their vote is referred to as a `toDeny` vote. There is no third option to explicitly vote to abstain.
+#### Variable Quorum
 
-`vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)`
+Given the difficultly in predicting participation levels the quorum must be able to adjust automatically over time. The following formula outlines how Vega adjusts the quorum each cycle:
 
-`if(_support == true): return toApprove; else if (_support == false): return toDeny;`
+	```
+	new quorum = 0.2q + 0.8n 
+
+	where
+	q = current quorum
+	n = average of proposal participation in last Vega cycle
+	```
+
+The quorum calculation ignores proposals with less than 5% participation in `n` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which is unlikely to be reached. Voters have the option to disable this feature and set a _Static Quorum_ through a structural proposal.
+
+[this next part will be integrated into token states]
 
 **3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
-`withdrawal(address _who, uint _tokens)`
+`withdraw(address _who, uint _tokens)`
 
-Vega tokens can exist in three states: _passive, _deposited, and staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
+Vega tokens can exist in three states: _passive_, _deposited_, and _staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
 
 #### Token States
 
@@ -107,12 +124,15 @@ A participant can simultaneously, with the creator, have the benefit of only bei
 
 Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
 
-#### Quorum
+#### User Voting
 
-> Q = 0.2Q + .8q
->
-> Where Q = current quorum;
-> q = average proposal participation per Vega cycle 
+Any holder of any amount of Vega tokens is eligible to vote on all proposals. Voting on a proposal follows a fairly simple process:
+
+	1. Vega tokens must first be deposited into the Vega contract through `deposit(uinit _tokens)`.
+
+	2. Deposited tokens are eligible for staking as a proportionally weighted "yes" or "no" vote on active proposals. Through `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)` users specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
+
+	3. Staked tokens are held for a minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting.
 
 
 ## Information Requests
