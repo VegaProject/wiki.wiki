@@ -35,50 +35,26 @@ Proposals are the general method through which every democratic decision in the 
 | Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
 | Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
 
+Creation of a proposal requires a Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same rewards system as all other votes.
+
 ### Financial Action
 
-Financial proposals are used to drive financial actions within Vega.
-They are intended to be simple and only impose a few types of data
-input. The reason for the simplicity of these proposals is the ability
-to generalize the framework so that more complex decisions can be made
-with other contracts. Generalization of these proposals is important.
-For example, an "Allocation" proposal could actually send tokens to an
-options contract, exchange contract, or token launch contract.
-
-**Allocation** Allocation proposals send assets (tokens) held
-by Vega to another contract or address. This contract could be a token
-sale, prediction market, exchange, or lending contract for example.
+The main types of Vega proposals regard financial action on contract-held assets. Financial proposals are general in their implementation, simply requiring the following additional parameters:
 
 | Field    | Description                                                         | Data Type |
 |----------|---------------------------------------------------------------------|-----------|
 | Contract | The contract the tokens will be sent to.                            | `address` |
 | Token    | The token used in the transaction. If not defined default to Ether. | `address` |
 | Amount   | The number of tokens to send.                                       | `uint`    |
+| Request  | Is the proposal a request? (used for categorization)				 | `bool`	 |
 
-**Request** Request proposals are used to allow other contracts
-or accounts to hire Vega. Tokens used in a request proposal give Vega
-the right to all of the features defined by their contract; however,
-Vega cannot spend them through an Allocation proposal. You can think of
-these proposals as almost the reverse of an Allocation proposal. They
-give Vega the right to manage tokens on behalf of another entity, in
-exchange for some kind of contract.
+The destination contract, independent from Vega, defines the exact method in which sent tokens are used. This could be any sort of financial action, for example an options contract, exchange contract, ICO contract, etc. Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
 
-| Field    | Description                                                         | Data Type |
-|----------|---------------------------------------------------------------------|-----------|
-| Contract | The contract the tokens will be sent to.                            | `address` |
-| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
-| Amount   | Defines a number of tokens to send.                                 | `uint`    |
+For clarity, finacial proposals are categorized into two types as specified by the "Request" parameter:
 
+**Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
 
-### Proposal States
-
-Upon creation, financial proposals progress through several sequential states: [incomplete section]
-
-1. Voting:
-
-2. Reporting:
-
-3. Completion: 
+**Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation???] 
 
 ### Internal Governance
 
@@ -96,6 +72,10 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 | Finders fee | ??? |  5 Vega tokens  |
 | Initial metric | Metric |  5 Vega tokens  |
 | Initial quorum | Percentage of total voter deposits to meet quorum |  20% of total current deposits  |
+
+### Voting Process
+
+#### Quorum
 
 
 ## Information Requests
