@@ -27,9 +27,9 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 ### Proposals
 
-Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are not subject to review by any central authority, meaning they are exclusively decided on by Vega token holders. 
+Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are created and voted upon by token holders, meaning they are never subject to review by a central authority. 
 
-Various types of proposals are outlined in this section, each of which require specific parameters. However all proposals share these three common parameters:
+Various types of proposals are outlined in this section which each require specific parameters. Additionally, all proposals share these three common parameters:
 
 | Field       | Description                                                                                                               | Data Type |
 |-------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
@@ -37,16 +37,11 @@ Various types of proposals are outlined in this section, each of which require s
 | Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
 | Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
 
-Any user is able to create proposals, as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same returns system as all other votes.
+Any user is able to create proposals as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam and may be adjusted in value by voters. Vega treats proposal deposits as the creator's "yes" vote, subject to the same returns system as all other votes.
 
-#### Creating Proposals
+#### Financial Action
 
-A user can create a proposal through the following process
-	1. [technical how-to create proposal, as in how a function might look]
-
-### Financial Action
-
-The main types of Vega proposals regard financial action on contract-held assets. Financial proposals are general in their implementation, simply requiring the following additional parameters:
+Most types of of Vega proposals should regard financial action on contract-held assets. Financial proposals are general in their implementation, simply requiring the following parameters:
 
 | Field    | Description                                                         | Data Type |
 |----------|---------------------------------------------------------------------|-----------|
@@ -59,11 +54,11 @@ The destination contract, independent from Vega, defines the exact method in whi
 
 For clarity, financial proposals are categorized into two types as specified by the "Request" parameter:
 
-**Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
+- **Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
 
-**Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation and define in vega open?] 
+- **Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation and define in vega open?] 
 
-### Internal Governance
+#### Internal Governance
 
 Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
 
@@ -85,18 +80,18 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 
 ### Voting Process
 
-Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of all Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine returns in a later step.
+Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of existing Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine returns in a later step.
 
 #### Variable Quorum
 
 Given the difficultly in predicting participation levels, the quorum must be able to adjust automatically over time. The following formula outlines how Vega adjusts the quorum each cycle:
 
-	New Quorum = 0.2*Q + 0.8*N 
+	New Quorum = 0.2Q + 0.8N 
 
 	Q = current quorum
 	N = average proposal participation in last Vega cycle
 
-The quorum calculation ignores proposals with less than 5% participation in `n` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which is unlikely to be reached. Voters have the option to disable this feature using the _Static Quorum_ structural proposal.
+The quorum calculation ignores proposals with less than 5% participation when finding `N` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which would be unlikely to be reached. Voters have the option to disable this feature using the _Static Quorum_ structural proposal.
 
 #### Token States
 
@@ -104,13 +99,13 @@ For clarity regarding their use in voting, tokens can be deemed to "exist" in th
 
 - **Passive** tokens are all tokens held outside the Vega contract.
 
-Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
+Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of _passive_ tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
 
 	deposit(uint _tokens)
 
-Where they specify the amount of tokens to deposit (note that a user may have some tokens in any state simultaneously).
+Where they specify the amount of tokens to deposit (note that an address may own tokens in every state simultaneously).
 
-- **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are eligible for use in voting.
+- **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are only eligible for use in voting.
 
 To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use
 
