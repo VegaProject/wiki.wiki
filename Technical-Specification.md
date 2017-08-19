@@ -57,7 +57,7 @@ The main types of Vega proposals regard financial action on contract-held assets
 
 The destination contract, independent from Vega, defines the exact method in which sent tokens are used. This could be any sort of financial action, for example an options contract, exchange contract, ICO contract, etc. Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
 
-For clarity, finacial proposals are categorized into two types as specified by the "Request" parameter:
+For clarity, financial proposals are categorized into two types as specified by the "Request" parameter:
 
 **Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
 
@@ -104,7 +104,7 @@ For clarity regarding their use in voting, tokens can be deemed to "exist" in th
 
 - **Passive** tokens are all tokens held outside the Vega contract.
 
-Any token holder not participating in voting will have _passive_ tokens, which are transferrable and useable like any other ERC-20 token. Any user holding any amount of tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
+Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
 
 	deposit(uint _tokens)
 
@@ -120,15 +120,15 @@ To vote on a proposal, depositors can use
 
 	vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)
 
-Where they must specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
+Where they must specify the ID of the offer, an amount of deposited tokens to stake, their position, and [whats this hash?].
 
 - **Staked** tokens are held by the Vega contract and are locked into a vote. This is the only state in which tokens may be created or destroyed.
 
-Tokens staked in a proposal are not eligible for withdrawl until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using
+Tokens staked in a proposal are not eligible for withdrawal until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using
 
 	withdrawFrom(uint _offerId)
 
-Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _Passive_ and _Deposited/Staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valueable.
+Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _Passive_ and _Deposited/Staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valuable.
 
 ## Information Requests
 
