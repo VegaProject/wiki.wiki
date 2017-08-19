@@ -6,7 +6,7 @@ The main functionality of Vega is driven by financial action, in which Vega soft
 
 2. **Information Requests:** Following the democratic decision on a proposal, Vega issues a request every so often for data metrics on a proposal. This data is used to attach values to proposals and determine their performance.
 
-3. **Continuous Decision Rewards:** Comparing the measured performance of proposals to user decisions, Vega rewards or penalizes voters in Vega Tokens by adding or subtracting from their initial deposits.
+3. **Continuous Decision Returns:** Comparing the measured performance of proposals to user decisions, Vega rewards or penalizes voters in Vega Tokens by adding or subtracting from their initial deposits.
 
 Additionally, Vega contains separate proposals for internal governance. This feature is added under the assumption that Vega implementations must have the ability to adapt to external change.
 
@@ -15,11 +15,11 @@ The following section provides an in-depth technical overview of each of these e
 -   [Vega Tokens](#vega-tokens)
 -   [Proposals and Votes](#proposals-and-votes)
 -   [Information Requests](#information-requests)
--   [Continuous Decision Rewards](#continuous-decision-rewards)
+-   [Continuous Decision Returns](#continuous-decision-returns)
 
 ## Vega Tokens
 
-At the core of every action in Vega software is an exchange of Vega smart-contract issued tokens. Tokens are cryptocurrency assets directly representative of proportional voting power in Vega, as a percentage of the total amount of tokens in existence. Creation of tokens begins with initial mass issuance during smart-contract launch, at a fixed amount and in any sort of distribution method. Following this, tokens used in voting will be both created as rewards and destroyed as penalties at a controllable rate as part of the Continuous Decision Rewards process.
+At the core of every action in Vega software is an exchange of Vega smart-contract issued tokens. Tokens are cryptocurrency assets directly representative of proportional voting power in Vega, as a percentage of the total amount of tokens in existence. Creation of tokens begins with initial mass issuance during smart-contract launch, at a fixed amount and in any sort of distribution method. Following this, tokens used in voting will be both created as rewards and destroyed as penalties at a controllable rate as part of the Continuous Decision Returns process.
 
 Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be follow a similar standard.
 
@@ -37,7 +37,7 @@ Various types of proposals are outlined in this section, each of which require s
 | Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
 | Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
 
-Any user is able to create proposals, as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same rewards system as all other votes.
+Any user is able to create proposals, as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam, and may be adjusted in value by vote. Vega treats proposal deposits as a "yes" vote subject to the same returns system as all other votes.
 
 #### Creating Proposals
 
@@ -65,7 +65,7 @@ For clarity, finacial proposals are categorized into two types as specified by t
 
 ### Internal Governance
 
-Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to information reporting or decision rewards. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
+Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
 
 | Value | Required Value | Initial Value |
 |-------------|----------------|-----------|
@@ -85,119 +85,81 @@ Structural proposals are used to redefine and improve the structure of the Vega.
 
 ### Voting Process
 
-Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of all Vega tokens). Successful proposals are executed by the Vega contract. Regardless of results votes are logged and linked to deposits in order to determine rewards in a later step.
+Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of all Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine returns in a later step.
 
 #### Variable Quorum
 
-Given the difficultly in predicting participation levels the quorum must be able to adjust automatically over time. The following formula outlines how Vega adjusts the quorum each cycle:
+Given the difficultly in predicting participation levels, the quorum must be able to adjust automatically over time. The following formula outlines how Vega adjusts the quorum each cycle:
 
-	new quorum = 0.2q + 0.8n 
+	New Quorum = 0.2*Q + 0.8*N 
 
-	where
-	q = current quorum
-	n = average of proposal participation in last Vega cycle
+	Q = current quorum
+	N = average proposal participation in last Vega cycle
 
-
-The quorum calculation ignores proposals with less than 5% participation in `n` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which is unlikely to be reached. Voters have the option to disable this feature and set a _Static Quorum_ through a structural proposal.
-
-[this next part will be integrated into token states]
-
-**3. Withdrawal** A participant may withdrawal tokens from the voting contract (*if allowed), which makes the tokens able to perform ERC-20 standard functions.
-`withdraw(address _who, uint _tokens)`
-
-Vega tokens can exist in three states: _passive_, _deposited_, and _staked_. A Vega Token in a Passive state allows access to all the functionality of an ERC-20 token. A Vega Token in a Deposited state is exposed to voting risk and is no longer transferable. When a token is in the Staked state it cannot be used for voting and cannot be transferred. A token is only in a Staked state when a participant casts a vote on a proposal, and the proposal is still in a Pending state. 
+The quorum calculation ignores proposals with less than 5% participation in `n` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which is unlikely to be reached. Voters have the option to disable this feature using the _Static Quorum_ structural proposal.
 
 #### Token States
 
-- Passive: ERC-20 MiniMe functionality
+For clarity regarding their use in voting, tokens can be deemed to "exist" in three states: _passive_, _deposited_, and _staked_.
 
-- Deposited: not transferable, voting functionality
+- **Passive** tokens are all tokens held outside the Vega contract.
 
-- Staked: not transferable, no voting functionality, staked for the duration a proposal is in the Pending state. (used for cumulative voting)
+Any token holder not participating in voting will have _passive_ tokens, which are transferrable and useable like any other ERC-20 token. Any user holding any amount of tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
+	deposit(uint _tokens)
+Where they specify the amount of tokens to deposit (note that a user may have some tokens in any state simultaneously).
 
-The design choice behind forcing token holders to deposit tokens in order to vote exists so voters, while subject to the possibility of rewards, are also exposed to the risk of penalties based on the performance of their decisions. This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
+- **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are eligible for use in voting.
 
-Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
+To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use
+	withdraw(address _who, uint _tokens)
 
-A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
+To vote on a proposal, depositors can use
+	vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)
+Where they must specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
 
-Vega uses a cumulative voting procedure. There are two important aspects of implementing a cumulative voting procedure: it forces voters to allocate their tokens proportionally and provides benefits for minority token holders through the reduction of voting power of any single token holder. When an actor stakes a token they are no longer able to use that token until the reporting period of that proposal is over, this is critical in that actors will vote for proposals and proposal positions they can achieve the highest expected value for every token they stake. This is an alternative to normal weight based voting schemes where the proposal at the end of its pending period looks at each of the voters and checks how many tokens they hold. This allows users to carelessly vote because each time they vote their weight remains the same. Cumulative voting through token stake voting removes these issues in normal weight based voting.
+- **Staked** tokens are held by the Vega contract and are locked into a vote. This is the only state in which tokens may be created or destroyed.
 
-#### User Voting
+Tokens staked in a proposal are not eligible for withdrawl until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using
+	withdrawFrom(uint _offerId)
 
-Any holder of any amount of Vega tokens is eligible to vote on all proposals. Voting on a proposal follows a fairly simple process:
-
-1. Vega tokens must first be deposited into the Vega contract through `deposit(uinit _tokens)`.
-
-2. Deposited tokens are eligible for staking as a proportionally weighted "yes" or "no" vote on active proposals. Through `vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)` users specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
-
-3. Staked tokens are held for a minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting.
-
+Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _Passive_ and _Deposited/Staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valueable.
 
 ## Information Requests
 
 Vega must have some way to report the value of the proposals in terms of its metric. In the future many blockchains will have decentralized exchanges which could allow pricing information to be on-chain, however, in the short term, Vega will need to use an oracle to receive information regarding the value of proposals. Because the core Vega product is not in the business of providing oracle services the development team believes it would be best to leverage an existing oracle service both centralized and decentralized. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information Vega will default to its own decentralized oracle system that leverages focal points to establish a consensus around outside information.
 
-Schelling points, sometimes called "focal points" in game theory,
-describe a solution for multiple actors to find a common point when
-there is a lack of communication.
-
-"Schelling himself illustrated this concept with the following problem:
-"Tomorrow you have to meet a stranger in NYC. Where and when do you meet
-them?" This is a coordination game, where any place and time in the city
-could be an equilibrium solution. Schelling asked a group of students
-this question, and found the most common answer was "noon at (the
-information booth at) Grand Central Terminal". There is nothing that
-makes Grand Central Terminal a location with a higher payoff (you could
-just as easily meet someone at a bar or the public library reading
-room), but its tradition as a meeting place raises its salience and
-therefore makes it a natural "focal point"." \[Wikipedia\]
-
-The idea of using Schelling points in various blockchain projects is not
-new. This solution is used in the SchellingCoin protocol defined by
-Vitalik Buterin. The prediction market platform Augur uses Schelling
-points to enable accurate reporting of event outcomes. Vega uses
-Schelling points as a way for participants to provide external data,
-without using a centralized oracle system. This design is highlighted in
-a blog post by Vitalik Buterin in 2014, describing a decentralized
-oracle system.
+Schelling points, sometimes called "focal points" in game theory, describe a solution for multiple actors to find a common point when there is a lack of communication. The idea of using Schelling points in various blockchain projects is not new. This solution is used in the SchellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses Schelling points to enable accurate reporting of event outcomes. Vega uses Schelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system.
 
 ### Reporting Process
 
-**1.** Reporters submit a hash for a given value of a proposal during
-the first 100 blocks of the reporting period.
-`sha3(10000000, 0x0125) = 153a3b..`
+**1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period. `sha3(10000000, 0x0125) = 153a3b..`
 
-**2.** Reporters submit the value in the second 100 blocks of the
-reporting phase to reveal the value they provided during the first 100
-block reporting period. `value = 10000000`
+**2.** Reporters submit the value in the second 100 blocks of the reporting phase to reveal the value they provided during the first 100 block reporting period. `value = 10000000`
 
-**3.** A contract validates the submitted values by looking at the
-corresponding hash and making sure there is no difference from the first
-hash in step (1).
-`validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
+**3.** A contract validates the submitted values by looking at the corresponding hash and making sure there is no difference from the first hash in step (1). `validValue = 10000000; if sha3(10000000, 0x0125) = 153a3b`
 
-**4.** Sort the valid values. The number of tokens deposited per address
-is used to weight the given value.
+**4.** Sort the valid values. The number of tokens deposited per address is used to weight the given value.
 
-**5.** Addresses that provided valid values in the "Range" are
-considered for voting rewards, addresses that submitted values outside
-of the "Range" are penalized and a portion of their rewards are burned.
+**5.** Addresses that provided valid values in the "Range" are considered for voting rewards, addresses that submitted values outside of the "Range" are penalized and a portion of their rewards are burned.
 
--   Users are randomly assigned the proposals they are allowed to report
-    on: this prevents collusion attacks.
+-   Users are randomly assigned the proposals they are allowed to report on: this prevents collusion attacks.
 
--   Users deposit tokens before they are allowed to report: this creates
-    a penalty for bad reporting.
+-   Users deposit tokens before they are allowed to report: this creates a penalty for bad reporting.
 
--   Every address that reported within the allowed range is able to
-    collect reporting rewards.
+-   Every address that reported within the allowed range is able to collect reporting rewards.
 
--   Rewards are proportionally distributed to the participants in the
-    reporting process based on how much each address deposited.
+-   Rewards are proportionally distributed to the participants in the reporting process based on how much each address deposited.
 
 
 ## Continuous Decision Rewards 
+
+**[integrate]**
+This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
+
+Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
+
+A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
+**[integrate]**
 
 Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
