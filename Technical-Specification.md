@@ -105,21 +105,27 @@ For clarity regarding their use in voting, tokens can be deemed to "exist" in th
 - **Passive** tokens are all tokens held outside the Vega contract.
 
 Any token holder not participating in voting will have _passive_ tokens, which are transferrable and useable like any other ERC-20 token. Any user holding any amount of tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
+
 	deposit(uint _tokens)
+
 Where they specify the amount of tokens to deposit (note that a user may have some tokens in any state simultaneously).
 
 - **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are eligible for use in voting.
 
 To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use
+
 	withdraw(address _who, uint _tokens)
 
 To vote on a proposal, depositors can use
+
 	vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)
+
 Where they must specify the ID of the offer, an amount of deposited tokens to stake, their position, and ? hash.
 
 - **Staked** tokens are held by the Vega contract and are locked into a vote. This is the only state in which tokens may be created or destroyed.
 
 Tokens staked in a proposal are not eligible for withdrawl until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using
+
 	withdrawFrom(uint _offerId)
 
 Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _Passive_ and _Deposited/Staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valueable.
