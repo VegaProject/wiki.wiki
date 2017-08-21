@@ -1,3 +1,5 @@
+**Note: This paper is a work in progress. For anyone reading this outside the development team, please note that we're working on translating the concepts here to easily readable form. The final version will be availible very soon.**
+
 # Vega Technical Specification
 
 The main functionality of Vega is driven by financial action, in which Vega software facilitates democracy and monitors user performance. Vega's method for processing financial action can be broken down into three distinct elements: 
@@ -169,13 +171,14 @@ Schelling points, sometimes called "focal points" in game theory, describe a sol
 
 ## Continuous Decision Rewards 
 
-**[integrate]**
+[integrate into section]
 This design follows the same idea of the Casper implementation of Proof-of-Stake; it is important for a system to have the ability to penalize bad behavior. 
 
 Deposited tokens may be staked which exposes a participant to risk equal to the number of tokens staked on that proposal at the time it is passed by the required quorum. If a proposal does not reach quorum or is in some other way not passed, then the only individual whose risk is realized is the proposals creator.
 
 A participant can simultaneously, with the creator, have the benefit of only being exposed to the participant's initial deposits risk during the voting period. As long as the participant's proposal passes, that participant is rewarded and no longer exposed to risk. This technique allows a confident participant to prevent duplicate proposals.
-**[integrate]**
+
+[integrate into section]
 
 Active participants are rewarded through the process of "Continuous Decision Rewards." Continuous Decision Rewards allow Vega to create a democratic voting structure that holds participants accountable for decisions made over time. The accountability of participants will create a decision model that will tend to perform better than group deliberations, opinion polls, and expert prognostications because the presence of monetary risk and reward provides a great motivation for voters to become informed about their decisions. You can think of voting in Vega as similar to betting: you are forced to take risks and either earn rewards or suffer from penalties based on the outcome of the event. In essence, it's an incentive structure to promote greater performance of the fund and create opportunity for individual profit.
 
@@ -188,6 +191,8 @@ a Gain or a "no" vote for a proposal resulting in a loss yields a positive rewar
 The following section will describe how Continuous Decision Rewards are calculated. 
 
 ### CDR Formulas
+
+**[the complete formulas are all here, but I'll need to edit this for reader clarity]**
 
 - Current Value = C<sub>v</sub>
 
@@ -255,6 +260,8 @@ Token Conversion = 120,000 = 10% of Total Deposit Balances
 
 
 ### Game Theory Behind CDR
+
+[put in paragraph form]
 
 - The group in total makes negative decisions, but I make positive ones.
 
