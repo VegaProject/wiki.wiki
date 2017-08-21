@@ -66,8 +66,7 @@ _Structural Proposals_ are used to redefine and improve the structure of the Veg
 
 The `_type` references the software element to adjust, followed by what `_value` it should be set to. The list of all possible structural changes is provided below:
 
-
-| `_type` | Type | Required Value | Initial Value |
+| `_type` | Change | Required Input | Initial Value |
 |---|---|---| --- |
 | 0 | Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
 | 1 | Reporting Length | Amount of Vega cycles  |  `1` (1/2 month) |
@@ -76,12 +75,23 @@ The `_type` references the software element to adjust, followed by what `_value`
 | 4 | Proposal Deposit | Amount of Vega tokens |  `5`  |
 | 5 | Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
 | 6 | Static Quorum | Should the quorum auto-adjust? | `false` |
-
-[Do we need these ones?]
-| Finders fee | ??? |  5 Vega tokens  |
-| Initial metric | ??? |  5 Vega tokens  |
+| 7 | Metric | ? | ? |
 
 #### Proposal Lifespan
+
+[unfinished section]
+
+Proposals exist as long as their vote-related data is relevant. Both Financial and Structural proposals follow the same initial process over their lifespan.
+
+1. **Voting** is the 7 to 30 day period in which voters decide the outcome of the proposal. 
+
+Voting begins immediately after proposal 
+
+2. **Execution** is an instant eve
+
+3. **Tracking** is the recording of proposal specific data
+
+[unfinished section]
 
 ### Voting Process
 
