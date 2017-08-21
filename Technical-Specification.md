@@ -29,58 +29,62 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are created and voted upon by token holders, meaning they are never subject to review by a central authority. 
 
-Various types of proposals are outlined in this section which each require specific parameters. Additionally, all proposals share these three common parameters:
+Various types of proposals are outlined in this section which each require specific parameters. Creation of both types of proposals begins with specifying a name and description using either
 
-| Field       | Description                                                                                                               | Data Type |
-|-------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
-| Name        | A way to identify the title of the offer.                                                                                 | `bytes32` |
-| Description | Any string, and or an IPFS path, URL, etc.                                                                                | `string`  |
-| Duration    | Time the offer will be available for. Must be a minimum of 7 days, and a maximum of 30 days (calculated in block numbers) | `uint`  |
+	[createProposal or createIssue](
+		bytes32 _name, 
+		string _description, 
+		unit _duration, 
+		...)
+
+Additionally, a duration in days must be specified to set how long voting lasts. This value is limited between a range of 7 to 30 days.
 
 Any user is able to create proposals as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam and may be adjusted in value by voters. Vega treats proposal deposits as the creator's "yes" vote, subject to the same returns system as all other votes.
 
 #### Financial Action
 
-Most types of of Vega proposals should regard financial action on contract-held assets. Financial proposals are general in their implementation, simply requiring the following parameters:
+Most types of of Vega proposals will regard financial action on contract-held assets. _Financial Proposals_ fulfill this role in a generalized fashion. Creating one can be done using
 
-| Field    | Description                                                         | Data Type |
-|----------|---------------------------------------------------------------------|-----------|
-| Contract | The contract the tokens will be sent to.                            | `address` |
-| Token    | The token used in the transaction. If not defined default to Ether. | `address` |
-| Amount   | The number of tokens to send.                                       | `uint`    |
-| Request  | Is the proposal a request? (used for categorization)				 | `bool`	 |
+	createProposal(bytes32 _name, string _description, _unit duration, 
+		address _contract,
+		uint _amount,
+		[address _token]
+		)
 
-The destination contract, independent from Vega, defines the exact method in which sent tokens are used. This could be any sort of financial action, for example an options contract, exchange contract, ICO contract, etc. Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
+The destination `_contract`, independent from Vega, defines the exact method in which sent tokens are used. The generalized element of financial proposals comes from this parameter, which can be used for any type of financial action. For example, the address could reference an options contract, exchange contract, ICO contract, etc. Therefore Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
 
-For clarity, financial proposals are categorized into two types as specified by the "Request" parameter:
-
-- **Allocation Proposals** This type is a proposal that allocates Vega-held tokens to a contract in any sort of exchange. Allocations should be the most common proposal as they encompass most types of financial action.
-
-- **Request** While technically operating in the same manner as an allocation, this type differs in that it requests rights to manage tokens on behalf of another entity. Presumably, the destination contract gives Vega [merge with allocation and define in vega open?] 
+`_amount`, along with the optional `_token` parameter specify how much of what type of asset to send to the destination contract. Not specifying a token defaults to using the blockchain's base token (ex. Ether, Tez).
 
 #### Internal Governance
 
-Structural proposals are used to redefine and improve the structure of the Vega. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. These proposals are used to make decisions regarding topics such as internal governance mechanisms, voting quorums, fees, inflation, metrics, etc.
+_Structural Proposals_ are used to redefine and improve the structure of the Vega for continued future use. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Creating one is done with
 
-| Value | Required Value | Initial Value |
+	createIssue(bytes32 _name, string _description, _unit duration, 
+		unit _type,
+		[datatype] _value
+		)
+
+The type references the software element to adjust, followed by what value it should be set to. The list of all possible structural changes is provided below:
+
+| `_type`| Type | Required Value | Initial Value |
 |-------------|----------------|-----------|
-| Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
-| Reporting Length | Amount of Vega cycles  |  `1` (1/2 month) |
-| Required Exposure | Amount of Vega cycles |  `6` (3 months) |
-| Token Mint | Percentage of total existing tokens  |  `0.1` (10%)  |
-| Proposal Deposit | Amount of Vega tokens |  `5`  |
-| Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
-| Static Quorum | Should the quorum auto-adjust? | `false` |
+| 0 | Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
+| 1 | Reporting Length | Amount of Vega cycles  |  `1` (1/2 month) |
+| 2 | Required Exposure | Amount of Vega cycles |  `6` (3 months) |
+| 3 | Token Mint | Percentage of total existing tokens  |  `0.1` (10%)  |
+| 4 | Proposal Deposit | Amount of Vega tokens |  `5`  |
+| 5 | Change Quorum | Percentage of total voter deposits |  `0.2` (20%)  |
+| 6 | Static Quorum | Should the quorum auto-adjust? | `false` |
 
 [Do we need these ones?]
 | Finders fee | ??? |  5 Vega tokens  |
-| Initial metric | Metric |  5 Vega tokens  |
+| Initial metric | ??? |  5 Vega tokens  |
 
-[Liquidation proposal, different quorum]
+#### Proposal Lifespan
 
 ### Voting Process
 
-Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of existing Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine returns in a later step.
+Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of existing Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine Continous Decision Returns.
 
 #### Variable Quorum
 
