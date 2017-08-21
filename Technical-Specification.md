@@ -29,7 +29,7 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are created and voted upon by token holders, meaning they are never subject to review by a central authority. 
 
-Various types of proposals are outlined in this section which each require specific parameters. Creation of both types of proposals begins with specifying a name and description using either
+Various types of proposals are outlined in this section which each require specific parameters. Creation of both types of proposals begins with specifying a name and description using:
 
 	[createProposal or createIssue](
 		bytes32 _name, 
@@ -37,13 +37,13 @@ Various types of proposals are outlined in this section which each require speci
 		unit _duration, 
 		...)
 
-Additionally, a duration in days must be specified to set how long voting lasts. This value is limited between a range of 7 to 30 days.
+Additionally, the `_duration` in days must be specified to set how long voting lasts. This value is limited between a range of 7 to 30 days.
 
-Any user is able to create proposals as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam and may be adjusted in value by voters. Vega treats proposal deposits as the creator's "yes" vote, subject to the same returns system as all other votes.
+Any user is able to create proposals using this method as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam and may be adjusted in value by voters. Vega treats proposal deposits as the creator's "yes" vote, subject to the same returns system as all other votes.
 
 #### Financial Action
 
-Most types of of Vega proposals will regard financial action on contract-held assets. _Financial Proposals_ fulfill this role in a generalized fashion. Creating one can be done using
+Most types of of Vega proposals will regard financial action on contract-held assets. _Financial Proposals_ fulfill this role in a generalized fashion. Creating one can be done using:
 
 	createProposal(bytes32 _name, string _description, _unit duration, 
 		address _contract,
@@ -53,18 +53,19 @@ Most types of of Vega proposals will regard financial action on contract-held as
 
 The destination `_contract`, independent from Vega, defines the exact method in which sent tokens are used. The generalized element of financial proposals comes from this parameter, which can be used for any type of financial action. For example, the address could reference an options contract, exchange contract, ICO contract, etc. Therefore Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
 
-`_amount`, along with the optional `_token` parameter specify how much of what type of asset to send to the destination contract. Not specifying a token defaults to using the blockchain's base token (ex. Ether, Tez).
+An `_amount`, along with the optional `_token` parameter specify how much of what type of asset to send to the destination contract. Not specifying a token defaults to using the blockchain's base token (ex. Ether, Tez).
 
 #### Internal Governance
 
-_Structural Proposals_ are used to redefine and improve the structure of the Vega for continued future use. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Creating one is done with
+_Structural Proposals_ are used to redefine and improve the structure of the Vega for continued future use. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Creating one is done with:
 
 	createIssue(bytes32 _name, string _description, _unit duration, 
 		unit _type,
 		[datatype] _value
 		)
 
-The type references the software element to adjust, followed by what value it should be set to. The list of all possible structural changes is provided below:
+The `_type` references the software element to adjust, followed by what `_value` it should be set to. The list of all possible structural changes is provided below:
+
 
 | `_type` | Type | Required Value | Initial Value |
 |---|---|---| --- |
@@ -103,7 +104,7 @@ For clarity regarding their use in voting, tokens can be deemed to "exist" in th
 
 - **Passive** tokens are all tokens held outside the Vega contract.
 
-Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of _passive_ tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using
+Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of _passive_ tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using:
 
 	deposit(uint _tokens)
 
@@ -111,11 +112,11 @@ Where they specify the amount of tokens to deposit (note that an address may own
 
 - **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are only eligible for use in voting.
 
-To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use
+To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use:
 
 	withdraw(address _who, uint _tokens)
 
-To vote on a proposal, depositors can use
+To vote on a proposal, depositors can use:
 
 	vote(uint _offerId, uint _tokens, bool _support, bytes32 _hash)
 
@@ -123,7 +124,7 @@ Where they must specify the ID of the offer, an amount of deposited tokens to st
 
 - **Staked** tokens are held by the Vega contract and are locked into a vote. This is the only state in which tokens may be created or destroyed.
 
-Tokens staked in a proposal are not eligible for withdrawal until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using
+Tokens staked in a proposal are not eligible for withdrawal until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using:
 
 	withdrawFrom(uint _offerId)
 
