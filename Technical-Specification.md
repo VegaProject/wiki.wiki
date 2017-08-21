@@ -67,7 +67,7 @@ _Structural Proposals_ are used to redefine and improve the structure of the Veg
 The type references the software element to adjust, followed by what value it should be set to. The list of all possible structural changes is provided below:
 
 | `_type` | Type | Required Value | Initial Value |
-|---|---|---|
+|---|---|---| --- |
 | 0 | Vega Cycle | Length in blocks of one Vega cycle |  `64800` (1/2 month) |
 | 1 | Reporting Length | Amount of Vega cycles  |  `1` (1/2 month) |
 | 2 | Required Exposure | Amount of Vega cycles |  `6` (3 months) |
