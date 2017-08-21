@@ -1,4 +1,4 @@
-**Note: This paper is a work in progress. For anyone reading this outside the development team, please note that we're working on translating the concepts here to easily readable form. The final version will be availible very soon.**
+**Note: This paper is a work in progress. For anyone reading this outside the development team, please note that we're working on translating the concepts here to an easily readable form. The final version will be availible very soon.**
 
 # Vega Technical Specification
 
