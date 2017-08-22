@@ -57,9 +57,11 @@ The destination `_contract`, independent from Vega, defines the exact method in 
 
 An `_amount`, along with the optional `_token` parameter specify how much of what type of asset to send to the destination contract. Not specifying a token defaults to using the blockchain's base token (ex. Ether, Tez).
 
+Financial proposals will be immediately executed upon passing a vote, however if an error occurs in interacting with the contract no action will occur.
+
 #### Internal Governance
 
-_Structural Proposals_ are used to redefine and improve the structure of the Vega for continued future use. Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Creating one is done with:
+_Structural Proposals_ are used to redefine and improve the structure of the Vega for continued future use. Creating one is done with:
 
 	createIssue(bytes32 _name, string _description, _unit duration, 
 		unit _type,
@@ -79,25 +81,11 @@ The `_type` references the software element to adjust, followed by what `_value`
 | 6 | Static Quorum | Should the quorum auto-adjust? | `false` |
 | 7 | Metric | ? | ? |
 
-#### Proposal Lifespan
-
-[unfinished section]
-
-Proposals exist as long as their vote-related data is relevant. Both Financial and Structural proposals follow the same initial process over their lifespan.
-
-1. **Voting** is the 7 to 30 day period in which voters decide the outcome of the proposal. 
-
-Voting begins immediately after proposal 
-
-2. **Execution** is an instant eve
-
-3. **Tracking** is the recording of proposal specific data
-
-[unfinished section]
+Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Successful structural propsals are effective immediately upon passing a vote, and are disregarded if failed. 
 
 ### Voting Process
 
-Voting on proposals begins immediately after proposal creation and ends after the specified duration. Following expiration, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of participation overall must be met (initially 20% of existing Vega tokens). Successful proposals are executed by the Vega contract. For financial proposals, votes are logged and linked to deposits in order to determine Continous Decision Returns.
+Voting begins immediately after proposal creation and ends after the specified period (between 7 - 30 days). After ending, votes are tallied as "yes" and "no" totals. In order to pass, total "yes" votes must exceed total "no" votes, and a quorum of voter participation overall must be met (initially 20% of existing Vega tokens).
 
 #### Variable Quorum
 
