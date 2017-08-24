@@ -1,3 +1,5 @@
+V. Buterin, “SchellingCoin: A Minimal-Trust Universal Data Feed,” Ethereum Blog, 22-Jul-2014. [Online]. Available: https://blog.ethereum.org/2014/03/28/schellingcoin-a-minimal-trust-universal-data-feed/. [Accessed: 23-Mar-2017].
+
 - [Decentralized Oracle (Vitalik) ]https://blog.ethereum.org/2014/03/28/schellingcoin-a-minimal-trust-universal-data-feed/
 - [Voting Problems (Vitalik)] https://github.com/ethereum/wiki/wiki/Problems
 - [Futarchy (Hanson)] http://mason.gmu.edu/~rhanson/BBCFocus-Aug09.html
