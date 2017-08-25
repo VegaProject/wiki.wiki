@@ -132,11 +132,17 @@ Essentially token states allow Vega to create a risk/reward structure while ensu
 
 ## Information Requests
 
-Vega must have some way to report the value of the proposals in terms of its metric. In the future many blockchains will have decentralized exchanges which could allow pricing information to be on-chain, however, in the short term, Vega will need to use an oracle to receive information regarding the value of proposals. Because the core Vega product is not in the business of providing oracle services the development team believes it would be best to leverage an existing oracle service both centralized and decentralized. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information Vega will default to its own decentralized oracle system that leverages focal points to establish a consensus around outside information.
+In order to determine the value of proposals over time, Vega must frequently collect pricing data on relevant assets. However, current blockchains lack on-chain pricing information, therefore Vega must rely on an oracle.
 
-Schelling points, sometimes called "focal points" in game theory, describe a solution for multiple actors to find a common point when there is a lack of communication. The idea of using Schelling points in various blockchain projects is not new. This solution is used in the SchellingCoin protocol defined by Vitalik Buterin. The prediction market platform Augur uses Schelling points to enable accurate reporting of event outcomes. Vega uses Schelling points as a way for participants to provide external data, without using a centralized oracle system. This design is highlighted in a blog post by Vitalik Buterin in 2014, describing a decentralized oracle system.
+Because the core Vega product is not in the business of providing oracle services the development team believes it would be best to mainly rely on an existing oracle system. In the event that Vega is not able to obtain information from a third party application such as Augur or Oraclize, or if there is some kind of dispute in the accuracy of the information, Vega will then default to its own decentralized oracle system.
 
-### Reporting Process
+### Centralized Oracle
+
+[We have yet to decide on a service]
+
+### Decentralized Oracle
+
+[Needs clarifying]
 
 **1.** Reporters submit a hash for a given value of a proposal during the first 100 blocks of the reporting period. `sha3(10000000, 0x0125) = 153a3b..`
 
