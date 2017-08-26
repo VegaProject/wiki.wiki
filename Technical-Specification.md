@@ -211,37 +211,6 @@ These values are used to translate Per Vote Return into token returns:
 Per Vote Reward = (Per Vote Return / Total Return) * Token Mint
 ```
 
-
-
-**[the complete formulas are all here, but I'll need to edit this for reader clarity]**
-
-- Current Value = C<sub>v</sub>
-
-- Starting Value = S<sub>v</sub>
-
-**1.** Return On Decision = ROD = S<sub>v</sub> - S<sub>v</sub>
-
-**2.** Compound Annual Growth Rate = CAGR = ROD<sup>(1 / `VegaPeriods`)</sup> - 1
-
-Compound Annual Growth Rate - "CAGR" is metric that reflects the decisions performance over time. While ROD is a good measurement for decision performance, it does not take into account the cost of time.
-
-**3.** Stake = the number of tokens moved from a Deposit state to a Staked state
- 
-  +stake = `toApprove`
-
-  -stake = `toDeny`
-
-The "stake" refers to how many tokens an actor used to vote for a specific proposal. If the stake is a positive number that means that the actor is staking tokens for the `toApprove` proposal position. If the stake is a negative number the actor is using the tokens to vote for the `toDeny` proposal position. Technically you do not make staking tokens negative, however for the purposes of demonstrating the CDR algorithm
-
-**4.** Reward = stake * CAGR
-
-The "Reward" is the number of tokens a given address will receive or lose after a reporting period. A Reward is not the number of tokens that a deposit account could gain or lose, it is rather a measurement of performance over time. 
-
-**5.** Tokens = (Reward / |Total Rewards|) * Token Conversion
-
-In order to get the current Deposit balance of a given account, the system divides the Reward of a single voter by the absolute value of the total Rewards for all current voters in the system and then multiplies that number by the Token Conversion number provided in a Rewards proposal.
-
-
 The following section will highlight how CDR works through a few examples.
 
 ### CDR Examples
