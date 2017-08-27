@@ -11,9 +11,9 @@
 	 - [Proposals and Votes](#proposals-and-votes)
 	 - [Information Requests](#information-requests)
 	 - [Continuous Decision Returns](#continuous-decision-returns)
-- [Softract.io](#softract\.io)
+- [Softract.io](#softractio)
 	 - [Vega Open](#vega-open)
-	 - [Vega.Fund](#vega\.fund)
+	 - [Vega.Fund](#vegafund)
 - [Conclusion](#conclusion)
 
 ## Introduction
