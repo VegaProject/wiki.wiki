@@ -199,15 +199,15 @@ Total Return is considered the sum of the absolute values of returns on all non-
 
 The above algorithms encourage a few types of positive behavior in Vega:
 
-- The "Token Mint" effectively acts as a cap on rewards/penalties for a _Required Exposure_-length interval, meaning max inflation/deflation is controllable for the interval. Additionally, both the _Required Exposure_ interval and Mint may be set by the voter base.
+- The "Token Mint" effectively acts as a cap on rewards/penalties for a _Required Exposure_-length interval, meaning max inflation/deflation is controllable in that interval.
 
-- CAGR devalues returns over time, encouraging generation of value at a set pace.
+- CAGR devalues returns over time, encouraging generation of value at a fast, controllable pace.
 
-- Additionally, this encourages rewarded voters to immediately withdraw and continue voting.
+- Return devaluation encourages rewarded voters to immediately withdraw and continue voting, but encourages penalized voters to either immediately withdraw and be fully penalized or wait to withdraw and pay in lost time.
 
-- On the other hand, this encourages penalized voters to either immediately withdraw and be fully penalized or wait to withdraw and pay in time lost.
+#### Example
 
-### CDR Example
+[clarify]
 
 We need to first establish some base variables that describe the current state:
 
