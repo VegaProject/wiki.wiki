@@ -2,13 +2,13 @@
 
 # Vega Technical Specification
 
-The main functionality of Vega is driven by financial action, in which Vega software facilitates democracy and monitors user performance. Vega's method for processing financial action can be broken down into three distinct elements: 
+Functionality in Vega is driven by financial action, where Vega software facilitates democracy and monitors user performance. Vega's method for processing action can be broken down into three distinct elements: 
 
 1. **Proposals and Votes:** Every action in Vega begins with the creation of a proposal by a user, specifying the details of the intended action and posting a deposit. Proposals are then voted on by other users through staking Vega tokens.
 
 2. **Information Requests:** Following the democratic decision on a proposal, Vega issues a request every so often for data metrics on a proposal. This data is used to attach values to proposals and determine their performance.
 
-3. **Continuous Decision Returns:** Comparing the measured performance of proposals to user decisions, Vega rewards or penalizes voters in Vega Tokens by adding or subtracting from their initial deposits.
+3. **Continuous Decision Returns:** To encourage greater particpation and smarter voting, Vega rewards or penalizes voters in Vega Tokens based on tracked performance.
 
 Additionally, Vega contains separate proposals for internal governance. This feature is added under the assumption that Vega implementations must have the ability to adapt to external change.
 
@@ -21,7 +21,7 @@ The following section provides an in-depth technical overview of each of these e
 
 ## Vega Tokens
 
-At the core of every action in Vega software is an exchange of Vega smart-contract issued tokens. Tokens are cryptocurrency assets directly representative of proportional voting power in Vega, as a percentage of the total amount of tokens in existence. Creation of tokens begins with initial mass issuance during smart-contract launch, at a fixed amount and in any sort of distribution method. Following this, tokens used in voting will be both created as rewards and destroyed as penalties at a controllable rate as part of the Continuous Decision Returns process.
+At the core of every action in Vega software is an exchange of Vega smart-contract issued tokens. Tokens are cryptocurrency assets directly representat proportional voting power in Vega, as a percentage of the total amount of tokens in existence. Creation of tokens begins with initial mass issuance during smart-contract launch, at a fixed amount and in any sort of distribution method. Following this, tokens used in voting will be both created as rewards and destroyed as penalties at a controllable rate as part of the Continuous Decision Returns process.
 
 Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 standard. Vega will use the MiniMe token provided by Giveth in order to ensure elements of upgradeability and a way to query historical account balances. We anticipate that Vega tokens for other blockchains will be follow a similar standard.
 
@@ -31,7 +31,7 @@ Concerning the Ethereum implementation of Vega, tokens will follow the ERC-20 st
 
 Proposals are the general method through which every democratic decision in the Vega system occurs. Proposals are created and voted upon by token holders, meaning they are never subject to review by a central authority. 
 
-Various types of proposals are outlined in this section which each require specific parameters. Creation of both types of proposals begins with specifying a name and description using:
+Both types of proposals are outlined in this section require specific parameters. Creation of both types of proposals begins with specifying a name and description using:
 
 	[createProposal or createIssue](
 		bytes32 _name, 
@@ -41,7 +41,7 @@ Various types of proposals are outlined in this section which each require speci
 
 Additionally, the `_duration` in days must be specified to set how long voting lasts. This value is limited between a range of 7 to 30 days.
 
-Any user is able to create proposals using this method as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are implemented in order to reduce proposal spam and may be adjusted in value by voters. Vega treats proposal deposits as the creator's "yes" vote, subject to the same returns system as all other votes.
+Any user is able to create proposals using this method as long as they are able to post the required Vega token deposit (initially set at 5 tokens). Proposal deposits are intended to reduce proposal spam, and may be adjusted in value by voters. Vega treats proposal deposits as a "yes" vote from the creator, subject to the same Continuous Decision Returns system as all other votes.
 
 #### Financial Action
 
@@ -53,11 +53,11 @@ Most types of of Vega proposals will regard financial action on contract-held as
 		[address _token]
 		)
 
-The destination `_contract`, independent from Vega, defines the exact method in which sent tokens are used. The generalized element of financial proposals comes from this parameter, which can be used for any type of financial action. For example, the address could reference an options contract, exchange contract, ICO contract, etc. Therefore Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
+The destination `_contract` (independent from Vega) defines the exact method in which sent tokens are used. The generalized element of financial proposals comes from this parameter, which can be used for any type of financial action. For example, the address could reference an options contract, exchange contract, ICO contract, etc. Therefore Vega itself is only concerned tracking performance of the tokens received in the exchange. This creates room for unlimited flexibility, however voters must take responsibility for verfying the security of destination contracts. 
 
 An `_amount`, along with the optional `_token` parameter specify how much of what type of asset to send to the destination contract. Not specifying a token defaults to using the blockchain's base token (ex. Ether, Tez).
 
-Financial proposals will be immediately executed upon passing a vote, however if an error occurs in interacting with the contract no action will occur.
+Financial proposals will be immediately executed upon passing a vote, however if an error occurs in interacting with the contract no action will occur and Continuous Decision Returns will not be calculated.
 
 #### Internal Governance
 
@@ -81,7 +81,7 @@ The `_type` references the software element to adjust, followed by what `_value`
 | 6 | Static Quorum | Should the quorum auto-adjust? | `false` |
 | 7 | Metric | ? | ? |
 
-Structural proposals follow the same voting process as financial proposals, however are not subject to Information Reporting or Continous Decision Returns. Successful structural propsals are effective immediately upon passing a vote, and are disregarded if failed. 
+Structural proposals follow the same voting process as financial proposals, however are not subject to Continous Decision Returns. Successful structural propsals are effective immediately upon passing a vote, and are disregarded if failed. 
 
 ### Voting Process
 
@@ -94,7 +94,7 @@ Given the difficultly in predicting participation levels, the quorum must be abl
 	New Quorum = 0.2Q + 0.8N 
 
 	Q = current quorum
-	N = average proposal participation in last Vega cycle
+	N = average proposal participation in last Vega cycle (initially 1/2 month)
 
 The quorum calculation ignores proposals with less than 5% participation when finding `N` to prevent influence by extremely low participation proposals. Additionally, this sets a minimum possible quorum at 5% which would be unlikely to be reached. Voters have the option to disable this feature using the _Static Quorum_ structural proposal.
 
@@ -104,17 +104,17 @@ For clarity regarding their use in voting, tokens can be deemed to "exist" in th
 
 - **Passive** tokens are all tokens held outside the Vega contract.
 
-Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of _passive_ tokens is eligible to vote on proposals. Firstly however, in order to vote, tokens must first be deposited into the Vega contract address using:
+Any token holder not participating in voting will have _passive_ tokens, which are transferable and usable like any other ERC-20 token. Any user holding any amount of _passive_ tokens is eligible to vote on proposals. In order to vote tokens must first be deposited into the Vega contract address using:
 
 	deposit(uint _tokens)
 
-Where they specify the amount of tokens to deposit (note that an address may own tokens in every state simultaneously).
+By specifying the amount of tokens to deposit (note that an address may own tokens in every state simultaneously).
 
 - **Deposited** tokens are held by the Vega contract but linked to their depositor. These tokens are only eligible for use in voting.
 
 To take deposited tokens out of the Vega contract, which can occur at any time, depositors can use:
 
-	withdraw(address _who, uint _tokens)
+	withdraw(address _recipient, uint _tokens)
 
 To vote on a proposal, depositors can use:
 
@@ -124,11 +124,11 @@ Where they must specify the ID of the offer, an amount of deposited tokens to st
 
 - **Staked** tokens are held by the Vega contract and are locked into a vote. This is the only state in which tokens may be created or destroyed.
 
-Tokens staked in a proposal are not eligible for withdrawal until after the minimum _Required Exposure_ period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _Deposited_ state on a per-proposal basis using:
+Tokens staked in a proposal are not eligible for withdrawal until after the minimum Required Exposure period (initially 3 months), in which they are exposed to Continous Decision Rewards and are unusable in further voting. Following this risk exposure period, staked tokens + their returns may be returned to _deposited_ state on a per-proposal basis using:
 
 	withdrawFrom(uint _offerId)
 
-Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _Passive_ and _Deposited/Staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valuable.
+Essentially token states allow Vega to create a risk/reward structure while ensuring that non-voters tokens are not controlled by the Vega contract. The distinction between _passive_ and _deposited/staked_ tokens is simply one of ownership. In addition, states force voters to prioritize staking proposals they find the most valuable.
 
 ## Information Requests
 
