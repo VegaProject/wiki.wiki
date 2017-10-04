@@ -13,12 +13,6 @@ Using smart contracts, the Vega Project can: **(a)** enable any participant to i
  - [Design Priorities](https://github.com/VegaProject/wiki/wiki/design-priorities)
  - [Reading Resources](https://github.com/VegaProject/wiki/wiki/reading-resources)
 
-
-## Applications
- - [Decentralized Hedge Fund](https://github.com/VegaProject/wiki/wiki/decentralized-hedge-fund)
- - [Alternative DPoS Voting](https://github.com/VegaProject/wiki/wiki/alternative-dpos-voting)
- - [Further Applications](https://github.com/VegaProject/wiki/wiki/further-applications)
-
 ## Conclusion
 
 _A system that enables participants to act in an individual capacity when harnessed as a collective is able to completely disrupt the existing hierarchical structures of management._
